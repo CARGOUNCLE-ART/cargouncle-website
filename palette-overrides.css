@@ -62,3 +62,9 @@ html body .lead{color:#493C45!important}
 html body .band .section-head h2{color:#FFF3EC!important}
 html body .band .section-head h2 em{color:#FFF3EC!important}
 html body .float .wa{background:#381932!important}
+
+/* Keep legacy accent borders and focus states inside the requested palette */
+html body .quote,html body .trust,html body .band,html body footer{border-top-color:#381932!important}
+html body .nav nav.show{border-top-color:#655762!important}
+html body .client-title:before,html body .client-title:after{background:#655762!important}
+html body .tracking-form .btn:focus,html body .tracking-form input:focus,html body .tracking-form select:focus,html body .quote input:focus,html body .quote select:focus,html body .quote textarea:focus{outline:2px solid #655762!important;border-color:#381932!important}
