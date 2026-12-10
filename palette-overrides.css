@@ -21,7 +21,7 @@ a:hover,.nav nav a:hover{color:#381932!important;opacity:.86}
 .nav nav a,.call-head strong,.menu{color:#381932!important}
 .call-head b{background:#381932!important;color:#FFF3EC!important}
 .hero{background:#381932!important}
-.hero-bg{background-image:linear-gradient(90deg,rgba(56,25,50,.90) 0%,rgba(56,25,50,.58) 48%,rgba(56,25,50,.18) 100%),url("assets/images/loading.jpg")!important}
+.hero-bg{background-image:none!important;background-color:#381932!important;opacity:.58!important}
 .hero-copy,.hero-copy p,.hero-copy ul,.hero h1,.hero h1 span,.hero-copy .eyebrow{color:#FFF3EC!important}
 .eyebrow,.section-head span,.tracking-copy span,.tracking-copy em,.section-head em{color:#381932!important}
 .section,.inner,.process,.tracking-section,.cta,.reference-about,.client-strip{background:#FFF3EC!important}
