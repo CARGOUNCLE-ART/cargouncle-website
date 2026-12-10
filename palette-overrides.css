@@ -56,3 +56,9 @@ body>main{background:#FFF3EC!important;color:#493C45!important}
 body>main h1,body>main h2,body>main h3{color:#381932!important}
 body>main p,body>main li,body>main nav{color:#493C45!important}
 body>main a{color:#381932!important}
+
+/* Higher-specificity colour fixes for legacy important rules in styles.css */
+html body .lead{color:#493C45!important}
+html body .band .section-head h2{color:#FFF3EC!important}
+html body .band .section-head h2 em{color:#FFF3EC!important}
+html body .float .wa{background:#381932!important}
