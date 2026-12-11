@@ -1,57 +1,83 @@
 # CargoUncle PAN-India SEO Architecture
 
 ## Objective
-Build organic visibility across India for logistics, goods transportation, FTL/PTL, truck booking, packers & movers, household shifting, office shifting, car transport and bike transport.
+Build organic visibility across India for logistics, goods transportation, FTL/PTL, truck booking, packers & movers, household shifting, office shifting, car transport and bike transport. Convert relevant visits into quote requests through call, WhatsApp and the quote form.
 
-## URL architecture
-- /services/ — national service hub
-- /services/<service>/ — core service pages
-- /locations/ — India coverage hub
-- /locations/<state>/ — state hubs
-- /locations/<state>/<city>/ — city pages only where useful, unique and service-relevant
-- /routes/<origin>-to-<destination>/ — high-demand route pages only
-- /blog/ — informational content clusters
+## Current URL architecture
+| Type | Pattern | Example |
+|---|---|---|
+| Home | `/` | `https://cargouncle.com/` |
+| Service pages | `/services/<service>.html` | `/services/full-truckload-ftl.html` |
+| National landing pages | `/<topic>.html` | `/packers-movers-india.html` |
+| Location hub | `/locations/` | |
+| City pages | `/locations/<city>.html` | `/locations/noida.html` |
+| Route pages | `/routes/<origin>-to-<destination>-goods-transport.html` | `/routes/delhi-to-mumbai-goods-transport.html` |
+| Blog | `/blog/` and `/blog/<slug>.html` | |
+
+Preferred host: `https://cargouncle.com` (no www). Configure redirects from www to non-www and HTTP to HTTPS. Do not change existing URL paths without appropriate 301 redirects.
 
 ## Page rules
-1. Every indexable page must have unique search intent and useful content.
-2. Do not generate thin city/state combinations merely by replacing place names.
-3. Every page gets one canonical URL, descriptive title/meta, one clear H1, useful internal links and relevant structured data.
-4. Location pages should explain actual coverage/services, not make unsupported claims about offices or facilities.
-5. Route pages should focus on transport options, planning factors, vehicle/load types, and quote conversion rather than fabricated prices or transit times.
-6. Keep WhatsApp CTA and website quote form available as separate conversion paths.
+1. Every indexable page should satisfy a distinct search intent and provide genuinely useful content.
+2. Do not create thin city/state/route pages by swapping place names.
+3. Use one self-referencing canonical, a unique title and meta description, and one clear H1 per page.
+4. Location pages must describe actual service coverage; do not invent offices, fleet sizes, prices, transit times or guarantees.
+5. Every important page should have relevant internal links in and out.
+6. Keep WhatsApp and the quote form as separate conversion paths.
+7. Use the brand name consistently. The Instagram profile URL in structured data and existing footer links is `https://www.instagram.com/cargouncle_/`.
+8. Use Bengaluru as the primary city name and mention Bangalore as an alternate where useful.
 
 ## Internal linking model
-National service hub -> service pages -> relevant state/city pages -> relevant route guides.
-Blog articles -> relevant service pages and location/route pages.
-Location pages -> relevant services and useful route pages.
-Breadcrumbs should reflect the hierarchy.
+Home -> service pages -> relevant city pages -> relevant route pages.
+Blog articles -> relevant service pages, location/route pages and other guides. This is implemented by `seo-internal-links.js` on blog pages.
+Service pages -> related services, `/locations/`, `/areas-we-serve.html` and relevant blog guides.
+City and route pages -> relevant services and each other.
 
-## Technical SEO gates before publishing
-- URL returns 200 and is internally linked.
-- No accidental noindex.
+## Structured data map
+The `seo-schema.js` script is included on all 59 sitemap URLs. It enriches existing JSON-LD nodes instead of blindly adding duplicate Organization, WebSite, Service or page-type entities. Missing types are added in a single `@graph`.
+
+| Page | Structured data |
+|---|---|
+| Every page | Organization, WebSite |
+| Home | + WebPage |
+| Service and national landing pages | + BreadcrumbList, Service |
+| Route pages | + BreadcrumbList, Service (origin and destination) |
+| City pages | + BreadcrumbList, Service (city) |
+| Blog articles | + BreadcrumbList, BlogPosting (dates only when supplied by the page) |
+| About / Contact | + BreadcrumbList, AboutPage / ContactPage |
+| Blog index, locations hub | + BreadcrumbList, CollectionPage |
+| Other pages (FAQ, areas, privacy) | + BreadcrumbList, WebPage |
+
+Do not add LocalBusiness, AggregateRating, Review or price/Offer markup until the underlying address, reviews and prices are real and verifiable. FAQPage markup is intentionally not included.
+
+## Technical SEO gates
+- URL returns HTTP 200 and is linked from at least one other page.
+- No accidental noindex directive (meta or X-Robots-Tag).
 - Canonical points to the preferred URL.
-- Sitemap includes only canonical indexable URLs.
-- robots.txt does not block important pages.
-- Valid JSON-LD for the page type.
-- Mobile layout and Core Web Vitals checked.
-- No broken internal links.
-- Images have descriptive alt text and reasonable file sizes.
+- Sitemaps contain only canonical, indexable URLs returning HTTP 200.
+- `robots.txt` lists the sitemap index only and does not block important pages.
+- JSON-LD is checked with Google's Rich Results Test / Schema Markup Validator.
+- Mobile layout and Core Web Vitals are checked separately.
+- Internal links resolve and images have descriptive alt text.
+- Run `python3 seo/check-seo.py` for offline consistency checks; use `--live` against a staging copy or after deployment.
+
+## Known follow-up work outside this package
+1. Expand thin service pages with useful service-specific information (audience, process, quote factors, preparation, FAQs and related links).
+2. Add only verified trust signals: business address, GST/registration details, years of operation, real reviews and claims/insurance policy.
+3. Add missing Open Graph image and Twitter card metadata to pages that lack it, using a real share image.
+4. Standardize navigation/footer across pages where needed.
+5. Differentiate possible overlapping page intents: national overview pages versus service detail pages for packers/movers, car transport and bike transport.
+6. Confirm www/HTTP redirects and configure a Google Business Profile and Bing Webmaster Tools if appropriate.
 
 ## Content clusters
-### Logistics
-Goods transportation, freight transport, truck booking, FTL, PTL, part-load, full-load, intercity transportation.
-### Relocation
-Packers and movers, house shifting, office shifting, household goods, packing/loading/unloading.
-### Vehicle movement
-Car transport and bike transport.
-### Route intent
-Only build route pages after validating demand and ensuring genuinely useful, route-specific content.
+- Logistics: goods transportation, freight transport, truck booking, FTL, PTL, part-load, full-load and intercity transportation.
+- Relocation: packers and movers, house shifting, office shifting, household goods, packing/loading/unloading.
+- Vehicle movement: car transport and bike transport. Consider adding dedicated guides only when useful content is available.
+- Route intent: build further route pages only after validating demand and writing genuinely route-specific content. Built and planned routes are tracked in `priority-routes.json`.
 
-## Launch order
-1. Stabilize existing technical SEO and indexing.
-2. Optimize existing service pages.
-3. Build state/city coverage from real service demand.
-4. Build priority route pages.
-5. Expand blog clusters and internal links.
-6. Submit/update sitemap and request indexing for important new/updated URLs.
-7. Monitor Search Console indexing, queries, CTR and conversions before expanding further.
+## Launch and measurement
+1. Review the technical changes and validate representative pages.
+2. Address redirects, trust signals, metadata and content gaps separately.
+3. Submit `sitemap-index.xml` in Google Search Console after deployment.
+4. Monitor indexed versus submitted pages, search queries, CTR by page type and call/WhatsApp/form conversions monthly.
+5. Review pages that remain "Crawled - currently not indexed" before expanding.
+
