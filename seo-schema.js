@@ -138,7 +138,7 @@
           if (key === 'sameAs') {
             var existing = Array.isArray(found.node.sameAs) ? found.node.sameAs : [];
             existing = existing.filter(function (value) {
-              return typeof value !== 'string' || !/instagram\\.com\\/cargouncle\\.(off|offical)\\//.test(value);
+              return typeof value !== 'string' || !/instagram\.com\/cargouncle\.(off|offical)\//.test(value);
             });
             found.node.sameAs = existing.concat(generated.sameAs || []);
           } else found.node[key] = generated[key];
