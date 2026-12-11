@@ -133,7 +133,7 @@
       var type = generated['@type'];
       var found = nodes.find(function (entry) { return types(entry.node).indexOf(type) !== -1; });
       if (found) {
-        Object.keys(generated).forEach(function (key) { found.node[key] = generated[key]; });
+        Object.keys(generated).forEach(function (key) { if (key !== '@type') found.node[key] = generated[key]; });
         found.script.textContent = JSON.stringify(found.parsed);
       } else additions.push(generated);
     }
