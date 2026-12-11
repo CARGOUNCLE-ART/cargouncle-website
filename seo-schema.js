@@ -44,8 +44,8 @@
     if (path === '/') return null;
     var items = [{ name: 'Home', url: ORIGIN + '/' }];
     if (/^\/services\/./.test(path)) items.push({ name: 'Services', url: ORIGIN + '/#services' });
-    else if (/^\/blog\/./.test(path)) items.push({ name: 'Blog', url: ORIGIN + '/blog/' });
-    else if (/^\/locations\/./.test(path)) items.push({ name: 'Locations', url: ORIGIN + '/locations/' });
+    else if (/^\/blog\//.test(path)) items.push({ name: 'Blog', url: ORIGIN + '/blog/' });
+    else if (/^\/locations\//.test(path)) items.push({ name: 'Locations', url: ORIGIN + '/locations/' });
     else if (/^\/routes\/./.test(path)) items.push({ name: 'Areas We Serve', url: ORIGIN + '/areas-we-serve.html' });
     items.push({ name: name, url: url });
     return {
