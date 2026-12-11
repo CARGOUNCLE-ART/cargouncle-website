@@ -124,7 +124,7 @@
       try {
         var parsed = JSON.parse(script.textContent);
         var list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed['@graph']) ? parsed['@graph'] : [parsed]);
-        list.forEach(function (node) { if (node && typeof node === 'object' && node['@type']) nodes.push({ node: node, script: script }); });
+        list.forEach(function (node) { if (node && typeof node === 'object' && node['@type']) nodes.push({ node: node, script: script, parsed: parsed }); });
       } catch (e) {}
     });
     var additions = [];
@@ -134,20 +134,7 @@
       var found = nodes.find(function (entry) { return types(entry.node).indexOf(type) !== -1; });
       if (found) {
         Object.keys(generated).forEach(function (key) { found.node[key] = generated[key]; });
-        found.script.textContent = found.script.textContent; // keep node object in the parsed structure
-        var source = JSON.parse(found.script.textContent);
-        function replaceNode(value) {
-          if (Array.isArray(value)) value.forEach(replaceNode);
-          else if (value && typeof value === 'object') {
-            if (value['@type'] && types(value).indexOf(type) !== -1 &&
-                (value['@id'] === found.node['@id'] || !found.node['@id'])) {
-              Object.keys(generated).forEach(function (key) { value[key] = generated[key]; });
-            }
-            if (Array.isArray(value['@graph'])) value['@graph'].forEach(replaceNode);
-          }
-        }
-        replaceNode(source);
-        found.script.textContent = JSON.stringify(source);
+        found.script.textContent = JSON.stringify(found.parsed);
       } else additions.push(generated);
     }
     upsert(organization());
