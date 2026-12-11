@@ -1,7 +1,8 @@
+# CargoUncle robots.txt
 User-agent: *
 Allow: /
+# Keep build tooling out of the public deploy folder; robots.txt is not a security control.
 Disallow: /build.py
-Sitemap: https://cargouncle.com/sitemap.xml
-Sitemap: https://cargouncle.com/sitemap-cities.xml
-Sitemap: https://cargouncle.com/sitemap-routes.xml
+
+# One sitemap index points to all child sitemaps.
 Sitemap: https://cargouncle.com/sitemap-index.xml
