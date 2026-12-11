@@ -2,24 +2,31 @@
   "country": "India",
   "purpose": "PAN-India logistics SEO expansion map",
   "states": [
-    "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh", "Goa", "Gujarat", "Haryana", "Himachal Pradesh", "Jharkhand", "Karnataka", "Kerala", "Madhya Pradesh", "Maharashtra", "Manipur", "Meghalaya", "Mizoram", "Nagaland", "Odisha", "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana", "Tripura", "Uttar Pradesh", "Uttarakhand", "West Bengal", "Delhi", "Jammu and Kashmir", "Ladakh", "Puducherry", "Chandigarh"
+    "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh", "Goa",
+    "Gujarat", "Haryana", "Himachal Pradesh", "Jharkhand", "Karnataka", "Kerala",
+    "Madhya Pradesh", "Maharashtra", "Manipur", "Meghalaya", "Mizoram", "Nagaland",
+    "Odisha", "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana", "Tripura",
+    "Uttar Pradesh", "Uttarakhand", "West Bengal", "Delhi", "Jammu and Kashmir",
+    "Ladakh", "Puducherry", "Chandigarh", "Andaman and Nicobar Islands",
+    "Lakshadweep", "Dadra and Nagar Haveli and Daman and Diu"
   ],
   "priority_services": [
-    "goods transportation",
-    "full truckload transport",
-    "part truckload transport",
-    "truck booking",
-    "packers and movers",
-    "house shifting",
-    "office shifting",
-    "car transport",
-    "bike transport"
+    "goods transportation", "full truckload transport", "part truckload transport",
+    "truck booking", "packers and movers", "house shifting", "office shifting",
+    "car transport", "bike transport"
   ],
+  "built_city_pages": [
+    "delhi", "noida", "gurgaon", "ghaziabad", "mumbai", "bangalore", "hyderabad",
+    "chennai", "kolkata", "faridabad", "ahmedabad", "jaipur", "lucknow", "pune",
+    "indore", "surat", "chandigarh"
+  ],
+  "city_naming": { "bangalore": "Bengaluru (Bangalore)" },
   "rules": {
     "state_pages": "Create only where CargoUncle has meaningful service coverage and unique content.",
     "city_pages": "Prioritize cities with real demand or existing service coverage; never mass-generate thin doorway pages.",
     "route_pages": "Create only for commercially useful origin-destination pairs and write route-specific content.",
     "canonical": "Every published page must self-canonicalize to one preferred URL.",
-    "sitemap": "Include only live, canonical, indexable URLs returning HTTP 200."
+    "sitemap": "Include only live, canonical, indexable URLs returning HTTP 200.",
+    "naming": "Use one primary name per city in titles/H1 and mention the alternate once in body copy (e.g. Bengaluru (Bangalore))."
   }
 }

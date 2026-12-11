@@ -1,1 +1,21 @@
-<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://cargouncle.com/locations/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url><url><loc>https://cargouncle.com/locations/delhi.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url><url><loc>https://cargouncle.com/locations/noida.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url><url><loc>https://cargouncle.com/locations/gurgaon.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url><url><loc>https://cargouncle.com/locations/ghaziabad.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url><url><loc>https://cargouncle.com/locations/mumbai.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url><url><loc>https://cargouncle.com/locations/bangalore.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url><url><loc>https://cargouncle.com/locations/hyderabad.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url><url><loc>https://cargouncle.com/locations/chennai.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url><url><loc>https://cargouncle.com/locations/kolkata.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url><url><loc>https://cargouncle.com/locations/faridabad.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url><url><loc>https://cargouncle.com/locations/ahmedabad.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url><url><loc>https://cargouncle.com/locations/jaipur.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url><url><loc>https://cargouncle.com/locations/lucknow.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url><url><loc>https://cargouncle.com/locations/pune.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url><url><loc>https://cargouncle.com/locations/indore.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url><url><loc>https://cargouncle.com/locations/surat.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url><url><loc>https://cargouncle.com/locations/chandigarh.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url></urlset>
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://cargouncle.com/locations/</loc></url>
+  <url><loc>https://cargouncle.com/locations/delhi.html</loc></url>
+  <url><loc>https://cargouncle.com/locations/noida.html</loc></url>
+  <url><loc>https://cargouncle.com/locations/gurgaon.html</loc></url>
+  <url><loc>https://cargouncle.com/locations/ghaziabad.html</loc></url>
+  <url><loc>https://cargouncle.com/locations/mumbai.html</loc></url>
+  <url><loc>https://cargouncle.com/locations/bangalore.html</loc></url>
+  <url><loc>https://cargouncle.com/locations/hyderabad.html</loc></url>
+  <url><loc>https://cargouncle.com/locations/chennai.html</loc></url>
+  <url><loc>https://cargouncle.com/locations/kolkata.html</loc></url>
+  <url><loc>https://cargouncle.com/locations/faridabad.html</loc></url>
+  <url><loc>https://cargouncle.com/locations/ahmedabad.html</loc></url>
+  <url><loc>https://cargouncle.com/locations/jaipur.html</loc></url>
+  <url><loc>https://cargouncle.com/locations/lucknow.html</loc></url>
+  <url><loc>https://cargouncle.com/locations/pune.html</loc></url>
+  <url><loc>https://cargouncle.com/locations/indore.html</loc></url>
+  <url><loc>https://cargouncle.com/locations/surat.html</loc></url>
+  <url><loc>https://cargouncle.com/locations/chandigarh.html</loc></url>
+</urlset>
