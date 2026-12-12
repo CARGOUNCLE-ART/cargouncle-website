@@ -7,3 +7,10 @@
 .hero-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(20,8,24,.78) 0%,rgba(20,8,24,.52) 44%,rgba(20,8,24,.12) 100%);pointer-events:none}
 .hero-grid{position:relative;z-index:2}
+
+/* Verified original Cargo Uncle hero artwork: full-bleed, uncropped asset proportions where possible */
+.hero{position:relative;isolation:isolate;background:#381932;overflow:hidden}
+.hero-media{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center 46%;z-index:0;filter:none;opacity:1}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(56,25,50,.58) 0%,rgba(56,25,50,.36) 42%,rgba(56,25,50,.08) 72%,rgba(56,25,50,0) 100%)}
+.hero-grid{position:relative;z-index:2}
+@media(max-width:760px){.hero-media{object-position:58% center}.hero::before{background:linear-gradient(90deg,rgba(56,25,50,.62) 0%,rgba(56,25,50,.40) 60%,rgba(56,25,50,.16) 100%)}}
