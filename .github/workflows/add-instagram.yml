@@ -12,7 +12,7 @@ jobs:
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          url='https://www.instagram.com/cargouncle.offical/'
+          url='https://www.instagram.com/cargouncle_/'
           anchor=f'<a href="{url}" target="_blank" rel="noopener">Instagram</a>'
           for p in Path('.').rglob('*.html'):
               s=p.read_text(encoding='utf-8')
