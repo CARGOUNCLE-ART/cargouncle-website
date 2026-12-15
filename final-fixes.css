@@ -155,3 +155,6 @@
 
 /* Center the hero artwork vertically on mobile */
 @media(max-width:760px){.hero-media{object-position:center center!important}}
+
+/* Homepage accent: one shade lighter than #5f3e51 */
+.hero-copy h1 span{color:#76566f!important}
