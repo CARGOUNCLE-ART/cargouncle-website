@@ -65,3 +65,32 @@
   border-color:#5f3ef1!important;
   color:#ffffff!important;
 }
+
+
+/* Final homepage quote preview palette and CTA hover animation */
+.quote-preview-card{
+  background-color:#fbefb1!important;
+}
+.quote-preview-card .btn.orange.quote-open-btn,
+.quote-preview-card .btn.orange.quote-open-btn:visited{
+  background-color:#5f3e51!important;
+  background-image:none!important;
+  border-color:#5f3e51!important;
+  color:#ffffff!important;
+  transition:background-color .25s ease,color .25s ease,border-color .25s ease,transform .25s ease,box-shadow .25s ease!important;
+}
+.quote-preview-card .btn.orange.quote-open-btn:hover,
+.quote-preview-card .btn.orange.quote-open-btn:focus-visible{
+  background-color:#fbefb1!important;
+  background-image:none!important;
+  border-color:#fbefb1!important;
+  color:#000000!important;
+  transform:translateY(-2px)!important;
+  box-shadow:0 7px 18px rgba(0,0,0,.16)!important;
+}
+.quote-preview-card .btn.orange.quote-open-btn:active{
+  transform:translateY(0)!important;
+}
+@media(prefers-reduced-motion:reduce){
+  .quote-preview-card .btn.orange.quote-open-btn{transition:none!important}
+}
