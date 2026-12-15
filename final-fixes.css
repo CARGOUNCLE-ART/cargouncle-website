@@ -53,3 +53,15 @@
   border-color:#5f3ef1!important;
   color:#fff!important;
 }
+
+
+/* Enforce the requested quote CTA colour over legacy .quote .orange rules */
+.quote-preview-card .btn.orange.quote-open-btn,
+.quote-preview-card .btn.orange.quote-open-btn:hover,
+.quote-preview-card .btn.orange.quote-open-btn:focus,
+.quote-preview-card .btn.orange.quote-open-btn:active{
+  background-color:#5f3ef1!important;
+  background-image:none!important;
+  border-color:#5f3ef1!important;
+  color:#ffffff!important;
+}
