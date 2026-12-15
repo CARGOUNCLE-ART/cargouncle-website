@@ -152,3 +152,6 @@
 
 /* Remove the slim information band above the main navigation */
 .topbar{display:none!important}
+
+/* Center the hero artwork vertically on mobile */
+@media(max-width:760px){.hero-media{object-position:center center!important}}
