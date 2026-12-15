@@ -113,3 +113,12 @@
   border-color:#5f3e51!important;
   color:#ffffff!important;
 }
+
+
+/* Hero supporting copy: keep eyebrow, paragraph and benefit list white */
+.hero .hero-copy .eyebrow,
+.hero .hero-copy p,
+.hero .hero-copy ul,
+.hero .hero-copy ul li{
+  color:#ffffff!important;
+}
