@@ -100,3 +100,16 @@
 .quote-preview-card{
   background-color:#ffffff!important;
 }
+
+
+/* Hero overlay accents: replace yellow/orange emphasis with Cargo Uncle plum */
+.hero .hero-copy h1 span{
+  color:#5f3e51!important;
+}
+.hero .hero-copy .actions .btn.orange,
+.hero .hero-copy .actions .btn.orange:hover,
+.hero .hero-copy .actions .btn.orange:focus-visible{
+  background-color:#5f3e51!important;
+  border-color:#5f3e51!important;
+  color:#ffffff!important;
+}
