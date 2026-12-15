@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded',()=>{const $=s=>document.querySelector(s);const theme=document.createElement('link');theme.rel='stylesheet';theme.href='theme-final.css';document.head.appendChild(theme);const fixes=document.createElement('link');fixes.rel='stylesheet';fixes.href='final-fixes.css?v=20261215-newlogo1';document.head.appendChild(fixes);const nav=$('.nav nav'),navWrap=$('.nav');if(nav&&navWrap){
+document.addEventListener('DOMContentLoaded',()=>{const $=s=>document.querySelector(s);const theme=document.createElement('link');theme.rel='stylesheet';theme.href='theme-final.css';document.head.appendChild(theme);const fixes=document.createElement('link');fixes.rel='stylesheet';fixes.href='final-fixes.css?v=20261215-navrefresh1';document.head.appendChild(fixes);const nav=$('.nav nav'),navWrap=$('.nav');if(nav&&navWrap){
  const links=[...nav.querySelectorAll('a')];
  const keep=a=>{const t=a.textContent.trim().toLowerCase();return t==='about us'||t==='faqs'||t==='faq'||t==='contact'||t==='contact us'};
  const primary=links.filter(keep);
