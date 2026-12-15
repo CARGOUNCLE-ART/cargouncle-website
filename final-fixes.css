@@ -24,7 +24,7 @@
 .quote-preview-card small{display:block!important;color:#655762!important;font-size:11px!important;margin-top:13px!important}
 .quote-modal{width:min(680px,calc(100vw - 32px))!important;height:min(88vh,820px)!important;max-width:none!important;max-height:none!important;padding:0!important;border:0!important;border-radius:16px!important;overflow:hidden!important;background:#fff!important;color:#381932!important;box-shadow:0 24px 80px rgba(0,0,0,.35)!important}
 .quote-modal::backdrop{background:rgba(8,14,28,.72)!important;backdrop-filter:blur(3px)!important}
-.quote-modal-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important;padding:16px 20px!important;background:#fff3ec!important;border-bottom:1px solid #eadde4!important}
+.quote-modal-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important;padding:16px 20px!important;background:#fbebe1!important;border-bottom:1px solid #eadde4!important}
 .quote-modal-head span{font-size:10px!important;letter-spacing:1.6px!important;font-weight:800!important;color:#76566f!important}
 .quote-modal-head h2{font-size:19px!important;line-height:1.2!important;margin:4px 0 0!important;color:#381932!important}
 .quote-modal-close{flex:0 0 38px!important;width:38px!important;height:38px!important;border:0!important;border-radius:50%!important;background:#381932!important;color:#fff!important;font-size:27px!important;line-height:1!important;cursor:pointer!important}
