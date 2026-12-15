@@ -188,3 +188,9 @@
  .header .nav-dropdown{margin-left:auto;margin-right:8px}
  .header .nav-dropdown-panel{top:calc(100% + 8px);right:8px;min-width:210px}
 }
+
+
+/* Centered Cargo Uncle wordmark in the navigation bar; preserve supplied artwork */
+.header .nav{position:relative!important}
+.header .nav .header-wordmark{position:absolute;left:50%;top:4px;transform:translateX(-50%);height:calc(100% - 8px);width:auto;max-width:320px;object-fit:contain;display:block;z-index:1;pointer-events:none}
+@media(max-width:760px){.header .nav .header-wordmark{max-width:220px}}
