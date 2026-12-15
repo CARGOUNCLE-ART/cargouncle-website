@@ -94,3 +94,9 @@
 @media(prefers-reduced-motion:reduce){
   .quote-preview-card .btn.orange.quote-open-btn{transition:none!important}
 }
+
+
+/* User-requested quote card background: white */
+.quote-preview-card{
+  background-color:#ffffff!important;
+}
