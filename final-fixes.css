@@ -229,3 +229,7 @@
  .quick-service-grid a b{font-size:11px!important}
  .quick-service-grid a .service-icon svg{width:25px!important;height:25px!important}
 }
+
+.quick-service-grid a:nth-child(9){background:#FFF8F5!important}
+.quick-service-grid a:nth-child(9) span.service-icon,
+.quick-service-grid a:nth-child(9) b{color:#5F3E51!important}
