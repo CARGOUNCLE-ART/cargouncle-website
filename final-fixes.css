@@ -32,3 +32,24 @@
 .quote-modal-body iframe{display:block!important;width:100%!important;height:100%!important;border:0!important;background:#fff!important}
 @media(max-width:1050px){.quote-preview{max-width:620px!important;margin:22px 0 42px!important}}
 @media(max-width:760px){.quote-preview{max-width:none!important;margin:18px 0 42px!important}.quote-preview-card{padding:24px!important}.quote-preview-card h2{font-size:24px!important}.quote-modal{width:calc(100vw - 16px)!important;height:calc(100dvh - 24px)!important;max-height:none!important;border-radius:12px!important}.quote-modal-head{padding:13px 15px!important}.quote-modal-head h2{font-size:17px!important}.quote-modal-body{height:calc(100% - 70px)!important}}
+
+
+/* Quote card refinement: remove the nested white panel and match the hero backdrop */
+.quote-preview{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  padding:0!important;
+}
+.quote-preview-card{
+  background:#D0BAC1!important;
+  border:1px solid rgba(56,25,50,.16)!important;
+  box-shadow:0 18px 48px rgba(9,20,40,.12)!important;
+}
+.quote-open-btn,
+.quote-open-btn:hover,
+.quote-open-btn:focus{
+  background:#5f3ef1!important;
+  border-color:#5f3ef1!important;
+  color:#fff!important;
+}
