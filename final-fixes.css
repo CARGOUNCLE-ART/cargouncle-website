@@ -149,3 +149,6 @@
 @media(hover:none){
   .float a:active{background-color:#5f3e51!important}
 }
+
+/* Quote popup header background */
+dialog.quote-modal .quote-modal-head{background-color:#fbebe1!important}
