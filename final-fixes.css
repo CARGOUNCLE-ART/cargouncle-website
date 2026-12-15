@@ -204,24 +204,3 @@
 .header .nav-dropdown .menu span{background:#5f3e51!important}
 .header .nav-dropdown-panel a:hover,
 .header .nav-dropdown-panel a:focus{color:#5f3e51!important}
-
-
-/* Service shortcut band: Cargo Uncle's advertised services */
-.quick-service-strip{background:#FFF8F5!important}
-.quick-service-grid{grid-template-columns:repeat(9,minmax(0,1fr))!important}
-.quick-service-grid a{background:#FFF8F5!important;color:#5F3E51!important;border-right:1px solid rgba(95,62,81,.16)!important}
-.quick-service-grid a span.service-icon{display:flex!important;align-items:center!important;justify-content:center!important;color:#5F3E51!important;width:100%;height:34px;margin-bottom:8px}
-.quick-service-grid a span.service-icon svg{width:28px;height:28px;display:block}
-.quick-service-grid a b{color:#5F3E51!important}
-.quick-service-grid a:nth-child(9){background:#FFF8F5!important}
-.quick-service-grid a:nth-child(9) span.service-icon,.quick-service-grid a:nth-child(9) b{color:#5F3E51!important}
-@media(max-width:760px){
- .quick-service-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
- .quick-service-grid a{height:112px!important;border-right:1px solid rgba(95,62,81,.16)!important;border-bottom:1px solid rgba(95,62,81,.16)!important}
- .quick-service-grid a:nth-child(3n){border-right:0!important}
- .quick-service-grid a:nth-child(n+7){border-bottom:0!important}
- .quick-service-grid a span.service-icon{height:30px;margin-bottom:7px}
- .quick-service-grid a span.service-icon svg{width:26px;height:26px}
- .quick-service-grid a b{color:#5F3E51!important}
- .quick-service-grid a:nth-child(9){background:#FFF8F5!important}
-}
