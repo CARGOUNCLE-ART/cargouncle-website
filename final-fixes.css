@@ -149,3 +149,6 @@
 @media(hover:none){
   .float a:active{background-color:#5f3e51!important}
 }
+
+/* Remove the slim information band above the main navigation */
+.topbar{display:none!important}
