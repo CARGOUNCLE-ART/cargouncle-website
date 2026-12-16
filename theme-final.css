@@ -89,3 +89,28 @@
  .client-logo b,
  .client-logo:nth-child(n) b{font-size:17px!important}
 }
+
+
+/* Force true two-axis centering for names-only client tiles */
+.client-strip .client-grid .client-logo{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr)!important;
+ grid-template-rows:minmax(0,1fr)!important;
+ place-items:center!important;
+ align-content:center!important;
+ justify-items:center!important;
+ align-items:center!important;
+ text-align:center!important;
+}
+.client-strip .client-grid .client-logo > b{
+ display:block!important;
+ grid-column:1!important;
+ grid-row:1!important;
+ width:100%!important;
+ margin:0!important;
+ padding:0!important;
+ align-self:center!important;
+ justify-self:center!important;
+ text-align:center!important;
+ line-height:1.1!important;
+}
