@@ -114,3 +114,13 @@
  text-align:center!important;
  line-height:1.1!important;
 }
+
+
+/* Subtle premium overlay and minimal shadow for client tiles */
+.client-strip .client-grid .client-logo{
+ background:linear-gradient(145deg,rgba(255,248,245,.98) 0%,rgba(245,235,230,.58) 100%)!important;
+ box-shadow:0 2px 7px rgba(95,62,81,.07)!important;
+}
+.client-strip .client-grid .client-logo:hover{
+ box-shadow:0 3px 9px rgba(95,62,81,.09)!important;
+}
