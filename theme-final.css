@@ -56,3 +56,8 @@
  .client-logo-mark{height:44px!important;width:44px!important;min-width:44px!important;flex-basis:44px!important}
  .client-logo-mark svg{width:38px!important;height:38px!important}
 }
+
+
+/* Text-only client tiles */
+.client-logo{background:#FFF8F5!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;padding:18px 12px!important}
+.client-logo b{display:block!important;width:100%!important;text-align:center!important;color:#5F3E51!important;font-size:16px!important;line-height:1.25!important;font-weight:700!important}
