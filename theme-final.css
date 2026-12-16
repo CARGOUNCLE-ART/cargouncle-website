@@ -61,3 +61,15 @@
 /* Text-only client tiles */
 .client-logo{background:#FFF8F5!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;padding:18px 12px!important}
 .client-logo b{display:block!important;width:100%!important;text-align:center!important;color:#5F3E51!important;font-size:16px!important;line-height:1.25!important;font-weight:700!important}
+
+
+/* Restore compact client tile dimensions and typography */
+.client-grid{gap:10px!important}
+.client-logo{height:78px!important;min-height:78px!important;padding:7px!important;border-radius:7px!important}
+.client-logo b,
+.client-logo:nth-child(n) b{font-size:17px!important;line-height:1.05!important;font-weight:700!important}
+@media(max-width:760px){
+ .client-logo{height:72px!important;min-height:72px!important;padding:7px!important}
+ .client-logo b,
+ .client-logo:nth-child(n) b{font-size:17px!important;line-height:1.05!important}
+}
