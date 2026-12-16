@@ -73,3 +73,19 @@
  .client-logo b,
  .client-logo:nth-child(n) b{font-size:17px!important;line-height:1.05!important}
 }
+
+
+/* Compact, edge-aligned client tile layout */
+.client-strip{padding:30px 0 32px!important}
+.client-strip>.wrap,
+.client-strip .wrap{width:calc(100% - 16px)!important;max-width:none!important;margin-left:8px!important;margin-right:8px!important;padding-left:0!important;padding-right:0!important;box-sizing:border-box!important}
+.client-grid{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px!important;width:100%!important;margin:0!important}
+.client-logo{height:78px!important;min-height:78px!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;padding:6px!important;border:1px solid rgba(95,62,81,.5)!important}
+.client-logo b,
+.client-logo:nth-child(n) b{display:block!important;width:100%!important;margin:0!important;text-align:center!important;align-self:center!important;font-size:17px!important;line-height:1.1!important;font-weight:700!important;color:#5F3E51!important}
+@media(max-width:760px){
+ .client-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px!important}
+ .client-logo{height:72px!important;min-height:72px!important}
+ .client-logo b,
+ .client-logo:nth-child(n) b{font-size:17px!important}
+}
