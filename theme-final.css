@@ -33,3 +33,16 @@
  .client-logo b{font-size:13px!important}
  .client-title:before,.client-title:after{width:35px!important}
 }
+
+
+/* Client tiles: cream surface with logo beside readable brand name */
+.client-logo{background:#FFF8F5!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;text-align:left!important;padding:14px 16px!important}
+.client-logo-mark{height:56px!important;width:56px!important;min-width:56px!important;flex:0 0 56px!important;display:flex!important;align-items:center!important;justify-content:center!important}
+.client-logo-mark img{display:block!important;width:48px!important;height:48px!important;max-width:48px!important;max-height:48px!important;object-fit:contain!important}
+.client-logo b{flex:1 1 auto!important;text-align:left!important;font-size:15px!important;line-height:1.25!important;color:#5F3E51!important;overflow-wrap:anywhere!important}
+@media(max-width:760px){
+ .client-logo{height:94px!important;padding:10px!important;gap:9px!important}
+ .client-logo-mark{height:46px!important;width:46px!important;min-width:46px!important;flex-basis:46px!important}
+ .client-logo-mark img{width:40px!important;height:40px!important;max-width:40px!important;max-height:40px!important}
+ .client-logo b{font-size:13px!important}
+}
