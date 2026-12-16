@@ -11,3 +11,25 @@
 .reference-about-cards div{background:#FFFFFF!important}
 .reference-about-cards b,
 .reference-about-cards span{color:#5F3E51!important}
+
+
+/* Cargo Uncle client logo grid */
+.client-strip{background:#FFF8F5!important}
+.client-title{color:#5F3E51!important}
+.client-title:before,
+.client-title:after{background:#5F3E51!important}
+.client-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:14px!important}
+.client-logo{height:132px!important;box-sizing:border-box!important;background:#FFFFFF!important;border:1px solid #5F3E51!important;border-radius:9px!important;color:#5F3E51!important;padding:14px 10px!important;box-shadow:0 3px 12px rgba(95,62,81,.07)!important;gap:9px!important;transform:none!important}
+.client-logo:hover{border-color:#5F3E51!important;box-shadow:0 6px 16px rgba(95,62,81,.13)!important;transform:translateY(-2px)!important}
+.client-logo-mark{height:64px;width:100%;display:flex;align-items:center;justify-content:center}
+.client-logo-mark img{display:block;max-width:150px;max-height:56px;width:auto;height:auto;object-fit:contain}
+.client-logo b{display:block!important;color:#5F3E51!important;font-size:14px!important;line-height:1.15!important;font-weight:800!important}
+@media(max-width:1050px){.client-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+@media(max-width:760px){
+ .client-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ .client-logo{height:118px!important;padding:10px 8px!important}
+ .client-logo-mark{height:58px}
+ .client-logo-mark img{max-width:125px;max-height:50px}
+ .client-logo b{font-size:13px!important}
+ .client-title:before,.client-title:after{width:35px!important}
+}
