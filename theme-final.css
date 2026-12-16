@@ -46,3 +46,13 @@
  .client-logo-mark img{width:40px!important;height:40px!important;max-width:40px!important;max-height:40px!important}
  .client-logo b{font-size:13px!important}
 }
+
+/* Monochrome outline brand marks beside client names */
+.client-logo{background:#FFF8F5!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;text-align:left!important}
+.client-logo-mark{height:52px!important;width:52px!important;min-width:52px!important;flex:0 0 52px!important;display:flex!important;align-items:center!important;justify-content:center!important;color:#5F3E51!important}
+.client-logo-mark svg{display:block!important;width:44px!important;height:44px!important;fill:none!important;stroke:#5F3E51!important;stroke-width:2.1!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.client-logo b{color:#5F3E51!important;text-align:left!important}
+@media(max-width:760px){
+ .client-logo-mark{height:44px!important;width:44px!important;min-width:44px!important;flex-basis:44px!important}
+ .client-logo-mark svg{width:38px!important;height:38px!important}
+}
