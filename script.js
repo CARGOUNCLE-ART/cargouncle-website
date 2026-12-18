@@ -1,7 +1,8 @@
 // Keep the browser-tab favicon identical across every page that loads this shared script.
 (()=>{const href='/assets/cargo-uncle-favicon.png?v=20261218';document.querySelectorAll('link[rel~="icon"],link[rel="apple-touch-icon"]').forEach(link=>link.remove());const icon=document.createElement('link');icon.rel='icon';icon.type='image/png';icon.href=href;document.head.appendChild(icon);})();
-document.addEventListener('DOMContentLoaded',()=>{const $=s=>document.querySelector(s);const theme=document.createElement('link');theme.rel='stylesheet';theme.href='/theme-final.css?v=20261218-whyplum1';document.head.appendChild(theme);const fixes=document.createElement('link');fixes.rel='stylesheet';fixes.href='/final-fixes.css?v=20261218-desktopopacity50';document.head.appendChild(fixes);const nav=$('.nav nav'),navWrap=$('.nav');
+document.addEventListener('DOMContentLoaded',()=>{const $=s=>document.querySelector(s);const theme=document.createElement('link');theme.rel='stylesheet';theme.href='/theme-final.css?v=20261218-whyplum1';document.head.appendChild(theme);const fixes=document.createElement('link');fixes.rel='stylesheet';fixes.href='/final-fixes.css?v=mobile-nav-review-20261218';document.head.appendChild(fixes);const nav=$('.nav nav'),navWrap=$('.nav');
 if(navWrap){
+  navWrap.classList.add('cu-global-nav');
   const brand=navWrap.querySelector('.brand');
   if(brand&&!navWrap.querySelector('.header-wordmark')){
     const wordmark=document.createElement('img');
@@ -53,20 +54,19 @@ if(navWrap){
   const panel=document.createElement('div');
   panel.className='nav-dropdown-panel';
   panel.setAttribute('aria-label','More site navigation');
-  // Secondary links appear in the dropdown on every viewport.
-  menuLinks.forEach(([label,url])=>{
-    const a=document.createElement('a');
-    a.href=url;
-    a.textContent=label;
-    panel.appendChild(a);
-  });
-  // Duplicate the three desktop-primary links as mobile-only dropdown items.
-  // CSS keeps these hidden on desktop so the PC navigation remains unchanged.
+  // On phones, the dropdown contains every navigation destination.
+  // The three primary links are hidden from the dropdown on desktop.
   primaryLinks.forEach(([label,url])=>{
     const a=document.createElement('a');
     a.href=url;
     a.textContent=label;
     a.className='mobile-only-nav-link';
+    panel.appendChild(a);
+  });
+  menuLinks.forEach(([label,url])=>{
+    const a=document.createElement('a');
+    a.href=url;
+    a.textContent=label;
     panel.appendChild(a);
   });
   dropdown.append(menu,panel);
