@@ -21,9 +21,7 @@ if(navWrap){
     ['Contact','/contact.html']
   ];
   const menuLinks=[
-    ['Home','/'],
     ['Services','/services/transportation.html'],
-    ['Why Us','/#why-us'],
     ['Areas We Serve','/areas-we-serve.html'],
     ['Blog','/blog/'],
     ['Privacy Policy','/privacy-policy.html']
