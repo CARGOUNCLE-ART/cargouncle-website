@@ -1,24 +1,24 @@
 // Keep the browser-tab favicon identical across every page that loads this shared script.
 (()=>{const href='/assets/cargo-uncle-logo.webp?v=20261218-newlogo';document.querySelectorAll('link[rel~="icon"],link[rel="apple-touch-icon"]').forEach(link=>link.remove());const icon=document.createElement('link');icon.rel='icon';icon.type='image/webp';icon.href=href;document.head.appendChild(icon);})();
 document.addEventListener('DOMContentLoaded',()=>{const $=s=>document.querySelector(s);const theme=document.createElement('link');theme.rel='stylesheet';theme.href='/theme-final.css?v=20261218-whyplum1';document.head.appendChild(theme);const fixes=document.createElement('link');fixes.rel='stylesheet';fixes.href='/final-fixes.css?v=20261218-desktopopacity50';document.head.appendChild(fixes);const nav=$('.nav nav'),navWrap=$('.nav');if(nav&&navWrap){
- const wordmark=document.createElement('img');wordmark.className='header-wordmark';wordmark.src='/assets/cargo-uncle-wordmark-v2.webp?v=20261215-2';wordmark.alt='Cargo Uncle';wordmark.decoding='async';wordmark.fetchPriority='high';const brand=navWrap.querySelector('.brand');if(brand)brand.insertAdjacentElement('afterend',wordmark); const links=[...nav.querySelectorAll('a')];
- const keep=a=>{const t=a.textContent.trim().toLowerCase();return t==='about us'||t==='faqs'||t==='faq'||t==='contact'||t==='contact us'};
- const primary=links.filter(keep);
- const extras=links.filter(a=>{const t=a.textContent.trim().toLowerCase();return !keep(a)&&t!=='why us'&&t!=='why cargo uncle'&&t!=='home'});
+ const brand=navWrap.querySelector('.brand');
+ if(brand&&!navWrap.querySelector('.header-wordmark')){const wordmark=document.createElement('img');wordmark.className='header-wordmark';wordmark.src='/assets/cargo-uncle-wordmark-v2.webp?v=20261215-2';wordmark.alt='Cargo Uncle';wordmark.decoding='async';wordmark.fetchPriority='high';brand.insertAdjacentElement('afterend',wordmark);}
  nav.innerHTML='';
- primary.forEach(a=>{const t=a.textContent.trim().toLowerCase();if(t==='faq')a.textContent='FAQs';if(t==='contact')a.textContent='Contact Us';nav.appendChild(a)});
+ const links=[['Home','/'],['About Us','/about.html'],['Services','/#services'],['Areas We Serve','/areas-we-serve.html'],['Why Us','/#why-us'],['Blog','/blog/'],['FAQs','/faq.html'],['Contact Us','/contact.html'],['Privacy Policy','/privacy-policy.html']];
+ const primaryNames=new Set(['About Us','FAQs','Contact Us']);
+ links.filter(([label])=>primaryNames.has(label)).forEach(([label,href])=>{const a=document.createElement('a');a.textContent=label;a.href=href;nav.appendChild(a);});
  const oldMenu=navWrap.querySelector('.menu');if(oldMenu)oldMenu.remove();
  const call=navWrap.querySelector('.call-head');if(call)call.remove();
+ const oldDropdown=navWrap.querySelector('.nav-dropdown');if(oldDropdown)oldDropdown.remove();
  const dropdown=document.createElement('div');dropdown.className='nav-dropdown';
  const menu=document.createElement('button');menu.className='menu';menu.type='button';menu.setAttribute('aria-label','Open navigation menu');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-haspopup','true');menu.innerHTML='<span></span><span></span><span></span>';
  const panel=document.createElement('div');panel.className='nav-dropdown-panel';
- extras.forEach(a=>panel.appendChild(a));
- const mobilePrimary=primary.map(a=>{const clone=a.cloneNode(true);panel.appendChild(clone);return clone});
+ links.filter(([label])=>!primaryNames.has(label)).forEach(([label,href])=>{const a=document.createElement('a');a.textContent=label;a.href=href;panel.appendChild(a);});
  dropdown.append(menu,panel);navWrap.appendChild(dropdown);
- menu.addEventListener('click',()=>{const open=dropdown.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});
- panel.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{dropdown.classList.remove('open');menu.setAttribute('aria-expanded','false')}));
- document.addEventListener('click',e=>{if(!dropdown.contains(e.target)){dropdown.classList.remove('open');menu.setAttribute('aria-expanded','false')}});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'){dropdown.classList.remove('open');menu.setAttribute('aria-expanded','false')}});
+ menu.addEventListener('click',()=>{const open=dropdown.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
+ panel.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{dropdown.classList.remove('open');menu.setAttribute('aria-expanded','false');}));
+ document.addEventListener('click',e=>{if(!dropdown.contains(e.target)){dropdown.classList.remove('open');menu.setAttribute('aria-expanded','false');}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){dropdown.classList.remove('open');menu.setAttribute('aria-expanded','false');}});
 }const f=$('#quoteForm');if(f)f.onsubmit=e=>{e.preventDefault();const d=new FormData(f),m=`Hello CargoUncle, I need a quote.%0AName: ${encodeURIComponent(d.get('name')||'')}%0AMobile: ${encodeURIComponent(d.get('phone')||'')}%0AService: ${encodeURIComponent(d.get('service')||'')}%0AFrom: ${encodeURIComponent(d.get('from')||'')}%0ATo: ${encodeURIComponent(d.get('to')||'')}%0ADetails: ${encodeURIComponent(d.get('details')||'')}`;window.open('https://wa.me/918700345722?text='+m,'_blank')};const t=$('#trackingForm');if(t)t.onsubmit=e=>{e.preventDefault();const c=$('#trackingCourier')?.value,n=encodeURIComponent($('#trackingNumber')?.value.trim()||'');const u={delhivery:'https://www.delhivery.com/tracking?uniqueIdentifier='+n,xpressbees:'https://www.xpressbees.com/track-shipment.aspx?tracking_id='+n,gati:'https://www.gati.com/gems_order_track2.jsp?dktNo='+n,scorpion:'https://tms.scorpiongroup.in/GUI/Tracking_New1/Website/Track.Aspx?CONSIGNMENT='+n+'&TenantName=scorpion',dtdc:'https://www.dtdc.in/track-your-shipment/'}[c];if(u)window.open(u,'_blank')};if(!$('.quick-service-strip')){const q=document.createElement('section');q.className='quick-service-strip';q.innerHTML=`<div class="wrap quick-service-grid">
 <a href="services/full-truckload-ftl.html"><span class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h11v11H3z"/><path d="M14 10h4l3 3v4h-7z"/><circle cx="7.5" cy="18" r="1.8"/><circle cx="18" cy="18" r="1.8"/></svg></span><b>Full Truckload (FTL)<br>Transport</b></a>
 <a href="services/part-truckload-ptl.html"><span class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h11v11H3z"/><path d="M14 10h4l3 3v4h-7z"/><path d="m7 9 2 2 2-2M7 6V4h5v3"/><circle cx="7.5" cy="18" r="1.8"/><circle cx="18" cy="18" r="1.8"/></svg></span><b>Part Truckload (PTL)<br>Transport</b></a>
