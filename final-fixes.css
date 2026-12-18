@@ -495,3 +495,16 @@
     transform:none!important;
   }
 }
+
+
+/* Homepage quote card: 50% background opacity on desktop and laptop; retain 70% on mobile */
+@media(min-width:761px){
+  .home-page .quote-preview-card{
+    background:rgba(255,248,245,.50)!important;
+  }
+}
+@media(max-width:760px){
+  .home-page .quote-preview-card{
+    background:rgba(255,248,245,.70)!important;
+  }
+}
