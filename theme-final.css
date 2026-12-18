@@ -137,3 +137,9 @@
 }
 .process .steps h3,
 .process .steps p{color:#5F3E51!important}
+
+
+/* Reduce excess vertical whitespace in How We Work */
+.process.section{padding-top:28px!important;padding-bottom:28px!important}
+.process .section-head{margin-top:0!important}
+.process .steps{margin-top:0!important;padding-top:0!important;padding-bottom:0!important}
