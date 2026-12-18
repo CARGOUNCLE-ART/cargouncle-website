@@ -342,3 +342,60 @@
 @media(max-width:1050px) and (min-width:761px){
   .home-page .quote-preview{bottom:46px!important;width:min(300px,38%)!important;max-width:300px!important}
 }
+
+
+/* Homepage mobile layout repair: restore a single full-width content column */
+@media(max-width:760px){
+  .home-page .hero{min-height:0!important}
+  .home-page .hero-grid{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-auto-flow:row!important;
+    gap:0!important;
+    min-height:0!important;
+    align-items:start!important;
+  }
+  .home-page .hero-copy{
+    width:100%!important;
+    max-width:none!important;
+    min-width:0!important;
+    box-sizing:border-box!important;
+    align-self:auto!important;
+    padding:42px 0 12px!important;
+  }
+  .home-page .hero-copy .eyebrow{
+    max-width:none!important;
+    white-space:normal!important;
+    overflow-wrap:normal!important;
+  }
+  .home-page .hero h1{
+    max-width:100%!important;
+    font-size:clamp(36px,9vw,44px)!important;
+    line-height:1.04!important;
+    letter-spacing:-1.5px!important;
+    overflow-wrap:normal!important;
+  }
+  .home-page .hero-copy p{
+    width:100%!important;
+    max-width:620px!important;
+    font-size:16px!important;
+    line-height:1.55!important;
+    overflow-wrap:normal!important;
+  }
+  .home-page .quote-preview{
+    position:relative!important;
+    inset:auto!important;
+    display:block!important;
+    grid-column:1!important;
+    justify-self:end!important;
+    width:min(100%,440px)!important;
+    max-width:440px!important;
+    margin:18px 0 34px!important;
+    transform:none!important;
+    align-self:auto!important;
+  }
+  .home-page .quote-preview-card{
+    width:100%!important;
+    box-sizing:border-box!important;
+  }
+}
