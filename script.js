@@ -53,10 +53,20 @@ if(navWrap){
   const panel=document.createElement('div');
   panel.className='nav-dropdown-panel';
   panel.setAttribute('aria-label','More site navigation');
+  // Secondary links appear in the dropdown on every viewport.
   menuLinks.forEach(([label,url])=>{
     const a=document.createElement('a');
     a.href=url;
     a.textContent=label;
+    panel.appendChild(a);
+  });
+  // Duplicate the three desktop-primary links as mobile-only dropdown items.
+  // CSS keeps these hidden on desktop so the PC navigation remains unchanged.
+  primaryLinks.forEach(([label,url])=>{
+    const a=document.createElement('a');
+    a.href=url;
+    a.textContent=label;
+    a.className='mobile-only-nav-link';
     panel.appendChild(a);
   });
   dropdown.append(menu,panel);

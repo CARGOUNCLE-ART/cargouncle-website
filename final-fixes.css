@@ -542,3 +542,36 @@
  .header .nav .nav-dropdown{margin-left:2px}
  .header .nav .nav-dropdown .menu{width:36px;height:36px}
 }
+
+
+/* Phone-only navigation: all site links live inside the dropdown.
+   Desktop and laptop navigation above this breakpoint remains unchanged. */
+@media(max-width:760px){
+  .header .nav nav[aria-label="Main navigation"]{
+    display:none!important;
+  }
+  .header .nav .nav-dropdown{
+    margin-left:auto!important;
+    flex:0 0 auto!important;
+  }
+  .header .nav .nav-dropdown-panel{
+    position:absolute!important;
+    top:calc(100% + 10px)!important;
+    right:0!important;
+    left:auto!important;
+    width:min(300px,calc(100vw - 28px))!important;
+    min-width:0!important;
+    max-height:calc(100dvh - 100px)!important;
+    overflow-y:auto!important;
+    box-sizing:border-box!important;
+    padding:9px!important;
+  }
+  .header .nav .nav-dropdown-panel .mobile-only-nav-link{
+    display:block!important;
+  }
+}
+@media(min-width:761px){
+  .header .nav .nav-dropdown-panel .mobile-only-nav-link{
+    display:none!important;
+  }
+}
