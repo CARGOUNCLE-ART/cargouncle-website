@@ -575,3 +575,63 @@
     display:none!important;
   }
 }
+
+
+/* REVIEW FIX: phone header uses one menu for every navigation destination.
+   Desktop/laptop rules are deliberately untouched. */
+@media screen and (max-width: 760px) {
+  header.header .wrap.nav.cu-global-nav > nav[aria-label="Main navigation"] {
+    display: none !important;
+    visibility: hidden !important;
+  }
+  header.header .wrap.nav.cu-global-nav > .nav-dropdown {
+    display: flex !important;
+    position: relative !important;
+    margin-left: auto !important;
+    flex: 0 0 auto !important;
+    visibility: visible !important;
+  }
+  header.header .wrap.nav.cu-global-nav > .nav-dropdown > .menu {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-direction: column !important;
+    gap: 5px !important;
+    width: 44px !important;
+    height: 44px !important;
+    padding: 8px !important;
+    visibility: visible !important;
+  }
+  header.header .wrap.nav.cu-global-nav .nav-dropdown-panel {
+    display: none !important;
+    position: absolute !important;
+    top: calc(100% + 10px) !important;
+    right: 0 !important;
+    left: auto !important;
+    width: min(300px, calc(100vw - 28px)) !important;
+    min-width: 0 !important;
+    max-height: calc(100dvh - 110px) !important;
+    overflow-y: auto !important;
+    box-sizing: border-box !important;
+    padding: 9px !important;
+    z-index: 9999 !important;
+  }
+  header.header .wrap.nav.cu-global-nav .nav-dropdown.open > .nav-dropdown-panel {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  header.header .wrap.nav.cu-global-nav .nav-dropdown-panel a {
+    display: block !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 12px 13px !important;
+  }
+  header.header .wrap.nav.cu-global-nav .nav-dropdown-panel .mobile-only-nav-link {
+    display: block !important;
+  }
+}
+@media screen and (min-width: 761px) {
+  header.header .wrap.nav.cu-global-nav .nav-dropdown-panel .mobile-only-nav-link {
+    display: none !important;
+  }
+}
