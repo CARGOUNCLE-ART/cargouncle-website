@@ -2,7 +2,7 @@ document.addEventListener('DOMContentLoaded',()=>{const $=s=>document.querySelec
  const wordmark=document.createElement('img');wordmark.className='header-wordmark';wordmark.src='/assets/cargo-uncle-wordmark-v2.webp?v=20261215-2';wordmark.alt='Cargo Uncle';wordmark.decoding='async';wordmark.fetchPriority='high';const brand=navWrap.querySelector('.brand');if(brand)brand.insertAdjacentElement('afterend',wordmark); const links=[...nav.querySelectorAll('a')];
  const keep=a=>{const t=a.textContent.trim().toLowerCase();return t==='about us'||t==='faqs'||t==='faq'||t==='contact'||t==='contact us'};
  const primary=links.filter(keep);
- const extras=links.filter(a=>{const t=a.textContent.trim().toLowerCase();return !keep(a)&&t!=='why us'&&t!=='why cargo uncle'});
+ const extras=links.filter(a=>{const t=a.textContent.trim().toLowerCase();return !keep(a)&&t!=='why us'&&t!=='why cargo uncle'&&t!=='home'});
  nav.innerHTML='';
  primary.forEach(a=>{const t=a.textContent.trim().toLowerCase();if(t==='faq')a.textContent='FAQs';if(t==='contact')a.textContent='Contact Us';nav.appendChild(a)});
  const oldMenu=navWrap.querySelector('.menu');if(oldMenu)oldMenu.remove();
