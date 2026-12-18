@@ -124,3 +124,16 @@
 .client-strip .client-grid .client-logo:hover{
  box-shadow:0 3px 9px rgba(95,62,81,.09)!important;
 }
+
+
+/* How We Work section: Cargo Uncle cream and plum palette */
+.process{background:#FFF8F5!important}
+.process .section-head h2,
+.process .section-head h2 em{color:#5F3E51!important}
+.process .steps i{
+ background:#FBEBE1!important;
+ border:2px solid #5F3E51!important;
+ color:#5F3E51!important;
+}
+.process .steps h3,
+.process .steps p{color:#5F3E51!important}
