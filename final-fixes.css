@@ -326,3 +326,19 @@
   .home-page .quote-preview-card{padding:16px 17px!important}
   .home-page .header{background:rgba(255,248,245,.98)!important}
 }
+
+
+/* Homepage-only quote card adjustment: raise card to align with hero copy and give it more room */
+.home-page .quote-preview{
+  bottom:52px!important;
+  width:min(320px,33%)!important;
+  max-width:320px!important;
+}
+.home-page .quote-preview-card{padding:16px 18px!important}
+.home-page .quote-preview-card h2{margin:0 0 5px!important;font-size:19px!important}
+.home-page .quote-preview-card p{margin:0 0 10px!important;font-size:12px!important;line-height:1.45!important}
+.home-page .quote-preview-card .quote-open-btn{min-height:35px!important;padding:8px 13px!important;font-size:12px!important}
+.home-page .quote-preview-card small{margin-top:6px!important;font-size:10px!important}
+@media(max-width:1050px) and (min-width:761px){
+  .home-page .quote-preview{bottom:46px!important;width:min(300px,38%)!important;max-width:300px!important}
+}
