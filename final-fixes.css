@@ -635,3 +635,18 @@
     display: none !important;
   }
 }
+
+
+/* Mobile header logo: increase its visible size and retain 4px vertical breathing room.
+   Scoped to phone widths; desktop and laptop header are unaffected. */
+@media screen and (max-width: 760px) {
+  header.header .wrap.nav.cu-global-nav > a.brand > img {
+    width: 124px !important;
+    max-width: 124px !important;
+    height: auto !important;
+    box-sizing: content-box !important;
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+    object-fit: contain !important;
+  }
+}
