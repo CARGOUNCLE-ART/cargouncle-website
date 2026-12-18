@@ -13,24 +13,26 @@ if(navWrap){
     brand.insertAdjacentElement('afterend',wordmark);
   }
 
-  // Use one canonical, root-relative navigation map on every page.
-  const links=[
-    ['Home','/'],
+  // Keep only the three requested primary links in the header.
+  // The menu contains the remaining links that were already part of the site navigation.
+  const primaryLinks=[
     ['About Us','/about.html'],
+    ['FAQs','/faq.html'],
+    ['Contact','/contact.html']
+  ];
+  const menuLinks=[
+    ['Home','/'],
     ['Services','/services/transportation.html'],
     ['Why Us','/#why-us'],
     ['Areas We Serve','/areas-we-serve.html'],
-    ['Locations','/locations/'],
     ['Blog','/blog/'],
-    ['FAQs','/faq.html'],
-    ['Contact','/contact.html'],
     ['Privacy Policy','/privacy-policy.html']
   ];
   let desktopNav=nav;
   if(!desktopNav){desktopNav=document.createElement('nav');navWrap.insertBefore(desktopNav,navWrap.querySelector('.nav-dropdown')||null);}
   desktopNav.setAttribute('aria-label','Main navigation');
   desktopNav.innerHTML='';
-  links.forEach(([label,url])=>{
+  primaryLinks.forEach(([label,url])=>{
     const a=document.createElement('a');
     a.href=url;
     a.textContent=label;
@@ -52,8 +54,8 @@ if(navWrap){
   menu.innerHTML='<span></span><span></span><span></span>';
   const panel=document.createElement('div');
   panel.className='nav-dropdown-panel';
-  panel.setAttribute('aria-label','Site navigation');
-  links.forEach(([label,url])=>{
+  panel.setAttribute('aria-label','More site navigation');
+  menuLinks.forEach(([label,url])=>{
     const a=document.createElement('a');
     a.href=url;
     a.textContent=label;
