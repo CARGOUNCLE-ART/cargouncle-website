@@ -247,10 +247,19 @@
 
 /* Homepage hero refinement v2: compact square quote card, lower-left placement, lighter header */
 .home-page .hero-grid{position:relative!important}
+.home-page .hero-grid{
+  grid-template-columns:minmax(0,1fr) minmax(280px,340px)!important;
+  align-items:end!important;
+}
+.home-page .hero-copy{
+  align-self:end!important;
+  padding:50px 0 58px!important;
+}
 .home-page .quote-preview{
   position:absolute!important;
-  left:43%!important;
+  right:0!important;
   bottom:26px!important;
+  left:auto!important;
   width:min(340px,36%)!important;
   max-width:340px!important;
   margin:0!important;
@@ -300,7 +309,9 @@
   box-shadow:0 2px 8px rgba(56,25,50,.035)!important;
 }
 @media(max-width:1050px) and (min-width:761px){
-  .home-page .quote-preview{left:40%!important;bottom:20px!important;width:min(330px,42%)!important}
+  .home-page .hero-grid{grid-template-columns:minmax(0,1fr) minmax(260px,310px)!important;gap:22px!important}
+  .home-page .hero-copy{padding-bottom:48px!important}
+  .home-page .quote-preview{right:0!important;bottom:20px!important;width:min(310px,40%)!important}
 }
 @media(max-width:760px){
   .home-page .quote-preview{
