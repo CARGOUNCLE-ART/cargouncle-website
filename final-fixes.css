@@ -233,3 +233,13 @@
 .quick-service-grid a:nth-child(9){background:#FFF8F5!important}
 .quick-service-grid a:nth-child(9) span.service-icon,
 .quick-service-grid a:nth-child(9) b{color:#5F3E51!important}
+
+
+/* Homepage-only hero refinement: keep inner-page layouts and headers untouched */
+.home-page .hero{isolation:isolate!important}
+.home-page .hero-media{inset:2.5%!important;width:95%!important;height:95%!important;object-fit:contain!important;object-position:center center!important}
+.home-page .quote-preview{transform:translate(20px,24px)!important;align-self:center!important}
+.home-page .quote-preview-card{background:rgba(255,248,245,.78)!important;-webkit-backdrop-filter:blur(14px) saturate(115%)!important;backdrop-filter:blur(14px) saturate(115%)!important;border:1px solid rgba(255,248,245,.52)!important;box-shadow:0 14px 38px rgba(20,13,27,.16)!important}
+.home-page .header{background:rgba(208,186,193,.78)!important;-webkit-backdrop-filter:blur(12px) saturate(115%)!important;backdrop-filter:blur(12px) saturate(115%)!important;border-bottom:1px solid rgba(95,62,81,.12)!important;box-shadow:0 2px 12px rgba(56,25,50,.06)!important}
+@media(max-width:1050px){.home-page .quote-preview{transform:translate(12px,12px)!important}}
+@media(max-width:760px){.home-page .hero-media{inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center top!important}.home-page .quote-preview{transform:none!important}.home-page .header{background:rgba(208,186,193,.9)!important}}
