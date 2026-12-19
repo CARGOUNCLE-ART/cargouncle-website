@@ -1,6 +1,6 @@
 // Keep the browser-tab favicon identical across every page that loads this shared script.
 (()=>{const href='/assets/cargo-uncle-favicon.png?v=20261218';document.querySelectorAll('link[rel~="icon"],link[rel="apple-touch-icon"]').forEach(link=>link.remove());const icon=document.createElement('link');icon.rel='icon';icon.type='image/png';icon.href=href;document.head.appendChild(icon);})();
-document.addEventListener('DOMContentLoaded',()=>{const $=s=>document.querySelector(s);const theme=document.createElement('link');theme.rel='stylesheet';theme.href='/theme-final.css?v=20261218-whyplum1';document.head.appendChild(theme);const fixes=document.createElement('link');fixes.rel='stylesheet';fixes.href='/final-fixes.css?v=mobile-logo-fill-nav-height-20261219';document.head.appendChild(fixes);const nav=$('.nav nav'),navWrap=$('.nav');
+document.addEventListener('DOMContentLoaded',()=>{const $=s=>document.querySelector(s);const theme=document.createElement('link');theme.rel='stylesheet';theme.href='/theme-final.css?v=20261218-whyplum1';document.head.appendChild(theme);const fixes=document.createElement('link');fixes.rel='stylesheet';fixes.href='/final-fixes.css?v=mobile-wordmark-spacing-20261219';document.head.appendChild(fixes);const nav=$('.nav nav'),navWrap=$('.nav');
 if(navWrap){
   navWrap.classList.add('cu-global-nav');
   const brand=navWrap.querySelector('.brand');
