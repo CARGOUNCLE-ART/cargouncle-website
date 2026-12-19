@@ -97,3 +97,21 @@
 #homepage-faqs .homepage-faq-all:hover,#homepage-faqs .homepage-faq-all:focus-visible{color:#fff8f5!important;background:#5f3e51;border-radius:5px;padding-left:9px;padding-right:9px;transform:translateY(-1px);outline:none}
 
 @media(max-width:760px){#homepage-faqs .section-head h2{font-size:26px}}
+
+/* Cargo Uncle footer refresh */
+.site-footer{background:#fff8f5!important;color:#5f3e51!important;border-top:4px solid #5f3e51!important;padding-top:55px}
+.site-footer .footbrand img{width:190px;height:auto}
+.site-footer .footgrid{padding-bottom:40px}
+.site-footer .footgrid h4{color:#5f3e51!important;margin-top:0}
+.site-footer .footgrid div>a{color:#5f3e51!important}
+.site-footer .footgrid div>a:hover{color:#381932!important;text-decoration:underline;text-underline-offset:3px}
+.site-footer .copyright{border-top:1px solid rgba(95,62,81,.2)!important;color:#5f3e51!important}
+.site-footer .footer-social-buttons{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:15px}
+.site-footer .footer-social{width:44px;height:44px;border-radius:11px;display:grid;place-items:center;box-shadow:0 3px 10px rgba(95,62,81,.12);transition:transform .18s ease,box-shadow .18s ease}
+.site-footer .footer-social:hover{transform:translateY(-3px);box-shadow:0 7px 16px rgba(95,62,81,.2)}
+.site-footer .footer-social svg{width:23px;height:23px;display:block}
+.site-footer .footer-gmail{background:#fff;border:1px solid #e5e5e5}
+.site-footer .footer-instagram{background:linear-gradient(45deg,#feda75,#fa7e1e 35%,#d62976 65%,#962fbf 82%,#4f5bd5)}
+.site-footer .footer-whatsapp{background:#25D366}
+.site-footer .footer-linkedin{background:#0A66C2}
+@media(max-width:760px){.site-footer{padding-top:38px}.site-footer .footgrid{gap:24px}.site-footer .footer-social-buttons{gap:10px}}
