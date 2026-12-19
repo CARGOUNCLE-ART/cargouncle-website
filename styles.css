@@ -91,10 +91,15 @@
 #homepage-faqs .homepage-faq-item summary:after{content:"+";position:absolute;right:0;top:0;font-weight:700}
 #homepage-faqs .homepage-faq-item[open] summary:after{content:"−"}
 #homepage-faqs .homepage-faq-item>p{display:none;margin:12px 0 0;color:#5f3e51;letter-spacing:.12px;line-height:1.75}
-#homepage-faqs .homepage-faq-item:hover>p,
-#homepage-faqs .homepage-faq-item:focus-within>p,
 #homepage-faqs .homepage-faq-item[open]>p{display:block}
+@media (hover:hover) and (pointer:fine){
+  #homepage-faqs .homepage-faq-item:hover>p{display:block}
+}
 #homepage-faqs .homepage-faq-item:hover{background:rgba(95,62,81,.035)}
 #homepage-faqs .homepage-faq-item a{color:#5f3e51;text-decoration:underline;text-underline-offset:2px}
-@media(max-width:900px){#homepage-faqs .homepage-faq-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){#homepage-faqs .homepage-faq-list{grid-template-columns:1fr;gap:10px}}
+
+
+#homepage-faqs .homepage-faq-all{display:inline-block;margin-top:12px;color:#5f3e51!important;font-weight:800;letter-spacing:.15px;line-height:1.5}
+@media (hover:hover) and (pointer:fine){
+  #homepage-faqs .homepage-faq-item:hover .homepage-faq-all{display:inline-block}
+}
