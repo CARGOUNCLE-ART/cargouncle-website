@@ -14,3 +14,20 @@
 .hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(56,25,50,.58) 0%,rgba(56,25,50,.36) 42%,rgba(56,25,50,.08) 72%,rgba(56,25,50,0) 100%)}
 .hero-grid{position:relative;z-index:2}
 @media(max-width:760px){.hero-media{object-position:58% center}.hero::before{background:linear-gradient(90deg,rgba(56,25,50,.62) 0%,rgba(56,25,50,.40) 60%,rgba(56,25,50,.16) 100%)}}
+
+
+/* Shipment tracking palette refinement */
+.tracking-section{background:#fff8f5!important}
+.tracking-card,.trust{background:#5f3e51!important;color:#fbebe1!important;border-top:3px solid #fbebe1!important}
+.tracking-card{border-color:#fbebe1!important}
+.tracking-copy span,.tracking-copy h2,.tracking-copy p,
+.tracking-form label span,.trust strong,.trust span,.trust b{color:#fbebe1!important}
+.tracking-copy h2{letter-spacing:.25px;line-height:1.22}
+.tracking-copy p{line-height:1.75;letter-spacing:.12px}
+.tracking-form label{gap:9px}
+.tracking-form label span{letter-spacing:.35px}
+.tracking-form select,.tracking-form input{background:#fff8f5!important;color:#5f3e51!important;letter-spacing:.2px}
+.trust div{border-right-color:rgba(251,235,225,.28)!important}
+.trust strong{line-height:1.45;letter-spacing:.2px}
+.trust span{line-height:1.55;letter-spacing:.15px}
+@media(max-width:760px){.tracking-card{padding:23px 18px!important}.tracking-copy p{line-height:1.7}.trust{margin-top:18px!important;grid-template-columns:1fr 1fr!important;gap:16px!important}.trust div{border-right:0!important;padding:8px 10px!important}.trust div:last-child{grid-column:1/-1}}
