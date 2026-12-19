@@ -791,3 +791,6 @@
 @media(prefers-reduced-motion:reduce){
   .insights-track,.insights-feature-image img,.insights-card-image img,.insights-arrow{transition:none!important}
 }
+
+/* Keep the section boundaries tight on both sides of Insights. */
+.blog-preview.section + .cta{padding-top:10px!important}
