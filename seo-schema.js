@@ -157,6 +157,23 @@
       document.head.appendChild(tag);
     }
   }
+  function ensureFavicons() {
+    var links = [
+      { rel: 'icon', type: 'image/png', sizes: '48x48', href: '/favicon.png?v=5' },
+      { rel: 'icon', type: 'image/png', sizes: '96x96', href: '/favicon-96.png?v=5' },
+      { rel: 'apple-touch-icon', sizes: '192x192', href: '/favicon-192.png?v=5' },
+      { rel: 'shortcut icon', href: '/favicon.png?v=5' }
+    ];
+    document.querySelectorAll('link[rel~="icon"], link[rel="apple-touch-icon"]').forEach(function (link) {
+      link.parentNode.removeChild(link);
+    });
+    links.forEach(function (item) {
+      var link = document.createElement('link');
+      Object.keys(item).forEach(function (key) { link.setAttribute(key, item[key]); });
+      document.head.appendChild(link);
+    });
+  }
+  ensureFavicons();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
   else run();
 })();
