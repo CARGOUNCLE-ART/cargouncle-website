@@ -260,15 +260,18 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
-/* Keep only one homepage FAQ item expanded on tap/click devices */
+/* Homepage FAQ interaction: hover on pointer devices, tap on touch devices. */
 document.addEventListener('DOMContentLoaded', () => {
-  const faqItems = document.querySelectorAll('#homepage-faqs .homepage-faq-item');
+  const faqItems = Array.from(document.querySelectorAll('#homepage-faqs .homepage-faq-item'));
+  const hoverDevice = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   faqItems.forEach(item => {
+    if (hoverDevice) {
+      item.addEventListener('pointerenter', () => { item.open = true; });
+      item.addEventListener('pointerleave', () => { item.open = false; });
+    }
     item.addEventListener('toggle', () => {
-      if (item.open) {
-        faqItems.forEach(other => {
-          if (other !== item) other.open = false;
-        });
+      if (item.open && !hoverDevice) {
+        faqItems.forEach(other => { if (other !== item) other.open = false; });
       }
     });
   });
