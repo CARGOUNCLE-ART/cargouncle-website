@@ -93,7 +93,8 @@
 #homepage-faqs .homepage-faq-item>p{display:none;margin:12px 0 0;color:#5f3e51;letter-spacing:.12px;line-height:1.75}
 #homepage-faqs .homepage-faq-item[open]>p{display:block}
 @media (hover:hover) and (pointer:fine){
-  #homepage-faqs .homepage-faq-item:hover>p{display:block}
+  #homepage-faqs .homepage-faq-item>p{display:none!important}
+  #homepage-faqs .homepage-faq-item:hover>p{display:block!important}
 }
 #homepage-faqs .homepage-faq-item:hover{background:rgba(95,62,81,.035)}
 #homepage-faqs .homepage-faq-item a{color:#5f3e51;text-decoration:underline;text-underline-offset:2px}
