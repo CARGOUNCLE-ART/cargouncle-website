@@ -52,3 +52,9 @@
 .trust div:nth-child(3) b{color:#20a45a!important}
 .trust div:nth-child(4) b{color:#38bdf8!important}
 .trust div:nth-child(5) b{color:#20a45a!important}
+
+
+/* Keep shipment tracking and trust strip as distinct tiles */
+.tracking-card{border:1px solid #5f3e51!important;border-radius:18px!important;box-shadow:none!important}
+.trust{border:0!important;border-top:0!important;border-radius:14px!important;margin-top:14px!important}
+@media(max-width:760px){.trust{margin-top:14px!important}}
