@@ -68,3 +68,16 @@
 .tracking-card{border:0!important;box-shadow:none!important}
 .trust{margin-top:8px!important;border:0!important;border-top:0!important}
 @media(max-width:760px){.tracking-section:before,.tracking-section:after{left:18px!important;right:18px!important}.trust{margin-top:8px!important}}
+
+
+/* Homepage FAQ section palette and readability */
+#homepage-faqs{background:#fff8f5!important}
+#homepage-faqs .section-head h2,
+#homepage-faqs .whygrid h3,
+#homepage-faqs .whygrid p,
+#homepage-faqs .whygrid a{color:#5f3e51!important}
+#homepage-faqs .section-head h2 em{color:#5f3e51!important;font-style:normal!important}
+#homepage-faqs .section-head h2{letter-spacing:.25px;line-height:1.25}
+#homepage-faqs .whygrid h3{letter-spacing:.15px;line-height:1.55}
+#homepage-faqs .whygrid p{letter-spacing:.12px;line-height:1.75}
+#homepage-faqs .whygrid a{letter-spacing:.12px}
