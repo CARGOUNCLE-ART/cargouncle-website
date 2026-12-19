@@ -258,3 +258,18 @@ document.addEventListener('DOMContentLoaded', () => {
   render();
   start();
 });
+
+
+/* Keep only one homepage FAQ item expanded on tap/click devices */
+document.addEventListener('DOMContentLoaded', () => {
+  const faqItems = document.querySelectorAll('#homepage-faqs .homepage-faq-item');
+  faqItems.forEach(item => {
+    item.addEventListener('toggle', () => {
+      if (item.open) {
+        faqItems.forEach(other => {
+          if (other !== item) other.open = false;
+        });
+      }
+    });
+  });
+});
