@@ -77,14 +77,14 @@
 #homepage-faqs .whygrid p,
 #homepage-faqs .whygrid a{color:#5f3e51!important}
 #homepage-faqs .section-head h2 em{color:#5f3e51!important;font-style:normal!important}
-#homepage-faqs .section-head h2{letter-spacing:.25px;line-height:1.25}
+#homepage-faqs .section-head h2{font-size:30px;letter-spacing:.25px;line-height:1.25}
 #homepage-faqs .whygrid h3{letter-spacing:.15px;line-height:1.55}
 #homepage-faqs .whygrid p{letter-spacing:.12px;line-height:1.75}
 #homepage-faqs .whygrid a{letter-spacing:.12px}
 
 
 /* Homepage FAQ: vertical stack, reliable hover reveal, and link feedback */
-#homepage-faqs .homepage-faq-list{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+#homepage-faqs .homepage-faq-list{display:flex;flex-direction:column;gap:0.5px;align-items:stretch}
 #homepage-faqs .homepage-faq-item{display:block;width:100%;border:0.5px solid #5f3e51;border-radius:10px;padding:16px 14px;background:transparent;min-width:0;transition:background-color .18s ease,box-shadow .18s ease}
 #homepage-faqs .homepage-faq-item summary{list-style:none;cursor:pointer;color:#5f3e51;font-weight:800;letter-spacing:.18px;line-height:1.55;position:relative;padding-right:20px}
 #homepage-faqs .homepage-faq-item summary::-webkit-details-marker{display:none}
@@ -95,3 +95,5 @@
 #homepage-faqs .homepage-faq-item:hover{background:rgba(95,62,81,.055);box-shadow:0 4px 14px rgba(95,62,81,.08)}
 #homepage-faqs .homepage-faq-all{display:inline-block;margin-top:16px;color:#5f3e51!important;font-weight:800;letter-spacing:.15px;line-height:1.5;transition:color .18s ease,background-color .18s ease,transform .18s ease;text-decoration:underline;text-underline-offset:4px;padding:5px 2px}
 #homepage-faqs .homepage-faq-all:hover,#homepage-faqs .homepage-faq-all:focus-visible{color:#fff8f5!important;background:#5f3e51;border-radius:5px;padding-left:9px;padding-right:9px;transform:translateY(-1px);outline:none}
+
+@media(max-width:760px){#homepage-faqs .section-head h2{font-size:26px}}
