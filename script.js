@@ -215,7 +215,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let timer = null;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const visibleCards = () => window.innerWidth <= 600 ? 1 : window.innerWidth <= 900 ? 2 : 3;
+  const visibleCards = () => window.innerWidth <= 600 ? 2 : window.innerWidth <= 900 ? 2 : 3;
   const render = () => {
     const visible = Math.min(visibleCards(), cards.length);
     maxIndex = Math.max(0, cards.length - visible);
@@ -236,7 +236,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const start = () => {
     stop();
     if (!reducedMotion && maxIndex > 0 && !document.hidden) {
-      timer = window.setInterval(() => move(1), 5200);
+      timer = window.setInterval(() => move(1), 3000);
     }
   };
 
