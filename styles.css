@@ -37,3 +37,18 @@
 .tracking-form .btn{background:#fbebe1!important;color:#5f3e51!important;border:1px solid #fbebe1!important;transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .2s ease!important;cursor:pointer!important}
 .tracking-form .btn:hover{background:#5f3e51!important;color:#fbebe1!important;border-color:#fbebe1!important}
 .tracking-form .btn:focus-visible{outline:2px solid #fbebe1!important;outline-offset:3px}
+
+
+/* Final shipment tracking contrast and spacing */
+.tracking-section{padding:14px 0!important;background:#fff8f5!important}
+.tracking-card{border:1px solid #5f3e51!important;box-shadow:none!important}
+.tracking-copy h2 em{color:#fbebe1!important}
+.tracking-form .btn{background:#fff!important;color:#5f3e51!important;border:1px solid #fff!important}
+.tracking-form .btn:hover{background:#5f3e51!important;color:#fff!important;border-color:#fff!important}
+.tracking-form .btn:focus-visible{outline:2px solid #fbebe1!important;outline-offset:3px}
+.trust b{color:#fbebe1!important}
+.trust div:nth-child(1) b{color:#e53935!important}
+.trust div:nth-child(2) b{color:#20a45a!important}
+.trust div:nth-child(3) b{color:#20a45a!important}
+.trust div:nth-child(4) b{color:#38bdf8!important}
+.trust div:nth-child(5) b{color:#20a45a!important}
