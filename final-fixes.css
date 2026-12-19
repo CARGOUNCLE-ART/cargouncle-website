@@ -655,16 +655,20 @@
   }
 }
 
-/* Central CARGO UNCLE wordmark: preserve its proportions and leave 4px clearance
-   at the top and bottom on phone layouts. */
-@media screen and (max-width: 760px) {
-  header.header .wrap.nav.cu-global-nav > .header-wordmark {
+/* Central CARGO UNCLE wordmark only: size from the nav height, preserve aspect ratio,
+   and keep 4px clearance above and below on phones and tablets. */
+@media screen and (max-width: 820px) {
+  header.header .wrap.nav.cu-global-nav > img.header-wordmark {
     top: 4px !important;
-    bottom: 4px !important;
-    height: auto !important;
+    bottom: auto !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    height: calc(100% - 8px) !important;
     max-height: calc(100% - 8px) !important;
     width: auto !important;
-    max-width: 220px !important;
+    max-width: min(220px, 44vw) !important;
     object-fit: contain !important;
+    object-position: center !important;
+    display: block !important;
   }
 }
