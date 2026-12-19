@@ -785,7 +785,7 @@
   .insights-feature-copy h3{font-size:21px!important}
   .insights-carousel{grid-template-columns:34px minmax(0,1fr) 34px!important;gap:7px!important}
   .insights-arrow{width:34px!important;height:34px!important;font-size:25px!important}
-  .insights-card{flex-basis:100%!important}
+  .insights-card{flex-basis:calc((100% - 18px)/2)!important}
   .insights-card-image{height:185px!important}
 }
 @media(prefers-reduced-motion:reduce){
