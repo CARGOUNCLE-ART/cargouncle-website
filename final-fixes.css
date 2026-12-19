@@ -639,18 +639,16 @@
 
 
 
-/* Restore the Cargo Uncle emblem to its previous mobile sizing.
-   The central CARGO UNCLE wordmark is styled separately below. */
+/* Restore the emblem to its original compact mobile size and nudge it left.
+   Do not modify the separate central CARGO UNCLE wordmark. */
 @media screen and (max-width: 760px) {
   header.header .wrap.nav.cu-global-nav > a.brand > img {
-    width: 124px !important;
-    max-width: 124px !important;
-    height: auto !important;
-    box-sizing: content-box !important;
-    padding-top: 4px !important;
-    padding-bottom: 4px !important;
-    margin-top: 0 !important;
-    margin-bottom: 0 !important;
+    height: 62px !important;
+    width: auto !important;
+    max-width: 100px !important;
+    box-sizing: border-box !important;
+    padding: 0 !important;
+    margin: 0 0 0 -8px !important;
     object-fit: contain !important;
   }
 }
