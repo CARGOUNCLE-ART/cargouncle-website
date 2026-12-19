@@ -58,3 +58,13 @@
 .tracking-card{border:1px solid #5f3e51!important;border-radius:18px!important;box-shadow:none!important}
 .trust{border:0!important;border-top:0!important;border-radius:14px!important;margin-top:14px!important}
 @media(max-width:760px){.trust{margin-top:14px!important}}
+
+
+/* Final spacing and divider correction for tracking section */
+.tracking-section{position:relative!important;padding:14px 0!important;background:#fff8f5!important}
+.tracking-section:before,.tracking-section:after{content:""!important;position:absolute!important;left:max(20px,calc((100% - 1220px)/2))!important;right:max(20px,calc((100% - 1220px)/2))!important;height:1px!important;background:#5f3e51!important;pointer-events:none!important}
+.tracking-section:before{top:0!important}
+.tracking-section:after{bottom:0!important}
+.tracking-card{border:0!important;box-shadow:none!important}
+.trust{margin-top:8px!important;border:0!important;border-top:0!important}
+@media(max-width:760px){.tracking-section:before,.tracking-section:after{left:18px!important;right:18px!important}.trust{margin-top:8px!important}}
