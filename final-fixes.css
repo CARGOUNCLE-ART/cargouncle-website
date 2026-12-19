@@ -639,29 +639,32 @@
 
 
 
-/* Mobile logo: fill the navigation bar vertically, leaving exactly 1px above and below.
-   Applied through the shared stylesheet on every page; desktop/laptop are unchanged. */
+/* Restore the Cargo Uncle emblem to its previous mobile sizing.
+   The central CARGO UNCLE wordmark is styled separately below. */
 @media screen and (max-width: 760px) {
-  header.header .wrap.nav.cu-global-nav {
-    height: 70px !important;
-    min-height: 70px !important;
-    align-items: center !important;
-  }
-  header.header .wrap.nav.cu-global-nav > a.brand {
-    height: 70px !important;
-    display: flex !important;
-    align-items: center !important;
-  }
   header.header .wrap.nav.cu-global-nav > a.brand > img {
-    display: block !important;
+    width: 124px !important;
+    max-width: 124px !important;
+    height: auto !important;
+    box-sizing: content-box !important;
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    object-fit: contain !important;
+  }
+}
+
+/* Central CARGO UNCLE wordmark: preserve its proportions and leave 4px clearance
+   at the top and bottom on phone layouts. */
+@media screen and (max-width: 760px) {
+  header.header .wrap.nav.cu-global-nav > .header-wordmark {
+    top: 4px !important;
+    bottom: 4px !important;
+    height: auto !important;
+    max-height: calc(100% - 8px) !important;
     width: auto !important;
-    height: 68px !important;
-    max-width: 205px !important;
-    max-height: 68px !important;
-    padding: 0 !important;
-    margin-top: 1px !important;
-    margin-bottom: 1px !important;
-    box-sizing: border-box !important;
+    max-width: 220px !important;
     object-fit: contain !important;
   }
 }
