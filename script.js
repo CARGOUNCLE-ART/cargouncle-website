@@ -1,6 +1,6 @@
 // Keep the browser-tab favicon identical across every page that loads this shared script.
 (()=>{const href='/assets/cargo-uncle-favicon.png?v=20261218';document.querySelectorAll('link[rel~="icon"],link[rel="apple-touch-icon"]').forEach(link=>link.remove());const icon=document.createElement('link');icon.rel='icon';icon.type='image/png';icon.href=href;document.head.appendChild(icon);})();
-document.addEventListener('DOMContentLoaded',()=>{const $=s=>document.querySelector(s);const theme=document.createElement('link');theme.rel='stylesheet';theme.href='/theme-final.css?v=20261218-whyplum1';document.head.appendChild(theme);const fixes=document.createElement('link');fixes.rel='stylesheet';fixes.href='/final-fixes.css?v=mobile-emblem-original-size-20261219';document.head.appendChild(fixes);const nav=$('.nav nav'),navWrap=$('.nav');
+document.addEventListener('DOMContentLoaded',()=>{const $=s=>document.querySelector(s);const theme=document.createElement('link');theme.rel='stylesheet';theme.href='/theme-final.css?v=20261218-whyplum1';document.head.appendChild(theme);const fixes=document.createElement('link');fixes.rel='stylesheet';fixes.href='/final-fixes.css?v=cargo-uncle-insights-carousel-20261219';document.head.appendChild(fixes);const nav=$('.nav nav'),navWrap=$('.nav');
 if(navWrap){
   navWrap.classList.add('cu-global-nav');
   const brand=navWrap.querySelector('.brand');
@@ -194,4 +194,67 @@ document.addEventListener('DOMContentLoaded', () => {
   // Keep the original statistics strip working and initialise the About cards independently.
   initialiseCounters(document.querySelector('.stats-strip'), '.stat strong');
   initialiseCounters(document.querySelector('.reference-about-cards'), 'b');
+});
+
+
+/* Homepage Cargo Uncle Insights carousel: advances one article per move. */
+document.addEventListener('DOMContentLoaded', () => {
+  const carousel = document.querySelector('.insights-carousel');
+  if (!carousel || carousel.dataset.initialised === 'true') return;
+  const viewport = carousel.querySelector('.insights-viewport');
+  const track = carousel.querySelector('.insights-track');
+  const cards = Array.from(track?.querySelectorAll('.insights-card') || []);
+  const previous = carousel.querySelector('.insights-prev');
+  const next = carousel.querySelector('.insights-next');
+  const position = document.querySelector('.insights-position');
+  if (!viewport || !track || !cards.length || !previous || !next) return;
+
+  carousel.dataset.initialised = 'true';
+  let index = 0;
+  let maxIndex = 0;
+  let timer = null;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const visibleCards = () => window.innerWidth <= 600 ? 1 : window.innerWidth <= 900 ? 2 : 3;
+  const render = () => {
+    const visible = Math.min(visibleCards(), cards.length);
+    maxIndex = Math.max(0, cards.length - visible);
+    index = Math.min(index, maxIndex);
+    const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 0;
+    const distance = index * (cards[0].getBoundingClientRect().width + gap);
+    track.style.transform = 'translate3d(' + (-distance) + 'px,0,0)';
+    previous.disabled = maxIndex === 0;
+    next.disabled = maxIndex === 0;
+    if (position) position.textContent = String(index + 1).padStart(2, '0') + ' / ' + String(maxIndex + 1).padStart(2, '0');
+  };
+  const move = direction => {
+    if (maxIndex === 0) return;
+    index = (index + direction + maxIndex + 1) % (maxIndex + 1);
+    render();
+  };
+  const stop = () => { if (timer) window.clearInterval(timer); timer = null; };
+  const start = () => {
+    stop();
+    if (!reducedMotion && maxIndex > 0 && !document.hidden) {
+      timer = window.setInterval(() => move(1), 5200);
+    }
+  };
+
+  previous.addEventListener('click', () => { move(-1); start(); });
+  next.addEventListener('click', () => { move(1); start(); });
+  carousel.addEventListener('mouseenter', stop);
+  carousel.addEventListener('mouseleave', start);
+  carousel.addEventListener('focusin', stop);
+  carousel.addEventListener('focusout', event => {
+    if (!carousel.contains(event.relatedTarget)) start();
+  });
+  document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+  let resizeFrame = 0;
+  window.addEventListener('resize', () => {
+    window.cancelAnimationFrame(resizeFrame);
+    resizeFrame = window.requestAnimationFrame(() => { render(); start(); });
+  });
+
+  render();
+  start();
 });
