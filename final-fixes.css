@@ -673,11 +673,11 @@
 
 
 /* Cargo Uncle Insights: featured article and responsive one-card carousel */
-.process.section{padding-bottom:10px!important}
+.process.section{padding-bottom:14px!important}
 .blog-preview.section{
   background:#fff8f5!important;
-  padding-top:10px!important;
-  padding-bottom:10px!important;
+  padding-top:14px!important;
+  padding-bottom:14px!important;
   color:#5f3e51!important;
 }
 .blog-preview.section .wrap{color:#5f3e51!important}
@@ -690,6 +690,20 @@
   font-size:clamp(28px,3.2vw,38px)!important;
   line-height:1.15!important;
   margin:0 0 8px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:clamp(12px,2.2vw,26px)!important;
+  width:100%!important;
+}
+.blog-preview .insights-head h2::before,
+.blog-preview .insights-head h2::after{
+  content:""!important;
+  display:block!important;
+  flex:1 1 90px!important;
+  max-width:180px!important;
+  height:1px!important;
+  background:rgba(95,62,81,.48)!important;
 }
 .blog-preview .insights-head p{
   color:#5f3e51!important;
@@ -777,6 +791,9 @@
   .insights-feature{grid-template-columns:1fr 1fr!important}
 }
 @media(max-width:600px){
+  .blog-preview .insights-head h2{gap:9px!important;font-size:clamp(23px,6vw,28px)!important}
+  .blog-preview .insights-head h2::before,
+  .blog-preview .insights-head h2::after{max-width:54px!important;flex-basis:28px!important}
   .blog-preview .insights-head{margin-bottom:16px!important}
   .blog-preview .insights-head p{font-size:14px!important}
   .insights-feature{grid-template-columns:1fr!important;margin-bottom:14px!important}
@@ -821,4 +838,4 @@
 }
 
 /* Keep the section boundaries tight on both sides of Insights. */
-.blog-preview.section + .cta{padding-top:10px!important}
+.blog-preview.section + .cta{padding-top:14px!important}
