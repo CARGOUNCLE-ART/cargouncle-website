@@ -12,6 +12,28 @@ if(navWrap){
     wordmark.decoding='async';
     wordmark.fetchPriority='high';
     brand.insertAdjacentElement('afterend',wordmark);
+    // Apply critical sizing inline so cached stylesheets cannot leave the image at its intrinsic size.
+    const sizeHeaderWordmark=()=>{
+      const mobile=window.innerWidth<=760;
+      const maxWidth=mobile?Math.min(window.innerWidth*0.34,130):Math.min(window.innerWidth*0.28,300);
+      Object.assign(navWrap.style,{position:'relative',minWidth:'0'});
+      Object.assign(wordmark.style,{
+        position:'absolute',
+        left:'50%',
+        top:'50%',
+        transform:'translate(-50%,-50%)',
+        display:'block',
+        width:maxWidth+'px',
+        height:'auto',
+        maxWidth:'100%',
+        maxHeight:'calc(100% - 8px)',
+        objectFit:'contain',
+        zIndex:'1',
+        pointerEvents:'none'
+      });
+    };
+    sizeHeaderWordmark();
+    window.addEventListener('resize',sizeHeaderWordmark,{passive:true});
   }
 
   // Keep only the three requested primary links in the header.
