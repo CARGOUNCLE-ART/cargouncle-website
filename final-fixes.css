@@ -839,3 +839,7 @@
 
 /* Keep the section boundaries tight on both sides of Insights. */
 .blog-preview.section + .cta{padding-top:14px!important}
+
+/* Reduce vertical whitespace around the homepage FAQ section by 50%. */
+#homepage-faqs.section{padding-top:39px!important;padding-bottom:39px!important}
+@media(max-width:760px){#homepage-faqs.section{padding-top:27.5px!important;padding-bottom:27.5px!important}}
