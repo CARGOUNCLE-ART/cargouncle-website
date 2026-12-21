@@ -140,3 +140,31 @@
   display: none !important;
   visibility: hidden !important;
 }
+
+
+/* Mobile-only How We Work layout: number beside heading, description below heading */
+@media (max-width: 760px) {
+  .process .steps > div {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr);
+    column-gap: 16px;
+    align-items: center;
+    text-align: left;
+  }
+  .process .steps > div > i {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    margin: 0;
+    flex: none;
+  }
+  .process .steps > div > h3 {
+    grid-column: 2;
+    margin: 0 0 4px;
+    align-self: end;
+  }
+  .process .steps > div > p {
+    grid-column: 2;
+    margin: 0;
+    align-self: start;
+  }
+}
