@@ -130,3 +130,13 @@
 /* Halve vertical spacing around the dynamically injected Who We Are section on every viewport. */
 .reference-about.section{padding-top:39px!important;padding-bottom:39px!important}
 @media(max-width:760px){.reference-about.section{padding-top:27.5px!important;padding-bottom:27.5px!important}}
+
+
+/* Prevent legacy navigation from flashing before shared navigation initialization. */
+.header .nav:not(.cu-global-nav) > nav,
+.header .nav:not(.cu-global-nav) > .call-head,
+.header .nav:not(.cu-global-nav) > .menu,
+.header .nav:not(.cu-global-nav) > .nav-dropdown {
+  display: none !important;
+  visibility: hidden !important;
+}
