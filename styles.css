@@ -126,3 +126,7 @@
 .home-page #why-us .why-intro-head{text-align:center}
 .home-page #why-us .why-intro-head h2{margin-left:auto;margin-right:auto}
 .home-page #why-us .why-intro-copy{max-width:900px;margin:22px auto 0;text-align:center;color:#fbebe1;font-size:16px;line-height:1.75}
+
+/* Halve vertical spacing around the dynamically injected Who We Are section on every viewport. */
+.reference-about.section{padding-top:39px!important;padding-bottom:39px!important}
+@media(max-width:760px){.reference-about.section{padding-top:27.5px!important;padding-bottom:27.5px!important}}
