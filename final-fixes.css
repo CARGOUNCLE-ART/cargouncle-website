@@ -843,14 +843,3 @@
 /* Reduce vertical whitespace around the homepage FAQ section by 50%. */
 #homepage-faqs.section{padding-top:39px!important;padding-bottom:39px!important}
 @media(max-width:760px){#homepage-faqs.section{padding-top:27.5px!important;padding-bottom:27.5px!important}}
-
-
-/* Prevent the legacy, pre-JavaScript navigation from flashing before the shared
-   script replaces it with the three-link navigation and secondary menu. */
-.header .nav:not(.cu-global-nav) > nav,
-.header .nav:not(.cu-global-nav) > .call-head,
-.header .nav:not(.cu-global-nav) > .menu,
-.header .nav:not(.cu-global-nav) > .nav-dropdown {
-  display: none !important;
-  visibility: hidden !important;
-}
