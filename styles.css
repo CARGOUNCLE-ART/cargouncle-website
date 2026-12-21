@@ -121,3 +121,8 @@
 
 /* Further halve Why Cargo Uncle spacing on mobile only. */
 @media(max-width:760px){.home-page #why-us.band{padding-top:17.5px!important;padding-bottom:17.5px!important}}
+
+
+/* Center the revised Why Cargo Uncle story and use standard body copy sizing. */
+.home-page #why-us .section-head{text-align:center}
+.home-page #why-us .why-us-description{max-width:900px;margin:18px auto 0;font-size:16px;line-height:1.75;color:#c6d0df;text-align:center}
