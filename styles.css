@@ -99,7 +99,7 @@
 @media(max-width:760px){#homepage-faqs .section-head h2{font-size:26px}}
 
 /* Shared compact footer layout */
-footer,.site-footer{padding-top:4px}
+footer,.site-footer{padding-top:27.5px}
 .footgrid{align-items:center;padding-bottom:20px}
 .footgrid>div:first-child{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .footgrid .footbrand{justify-content:center;min-width:0}
