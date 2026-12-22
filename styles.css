@@ -241,3 +241,40 @@ img,svg,video,iframe{
   .header .nav > .header-wordmark{max-width:30vw}
 }
 
+
+
+/* Shared internal-page navigation styling.
+   Scoped away from the homepage so its existing header remains untouched. */
+body:not(.home-page) .header{background:#FFF8F5!important}
+body:not(.home-page) .header .nav{position:relative;min-width:0;gap:24px}
+body:not(.home-page) .header .nav nav{display:flex!important;align-items:center;gap:24px;margin-left:auto}
+body:not(.home-page) .header .nav nav a{display:inline-flex!important;align-items:center;white-space:nowrap;color:#5f3e51!important;font-weight:700}
+body:not(.home-page) .header .nav .call-head{display:none!important}
+body:not(.home-page) .header .nav .brand{flex:0 0 auto;min-width:0;flex-shrink:0;overflow:visible}
+body:not(.home-page) .header .nav .brand img{display:block!important;visibility:visible!important;opacity:1!important;height:74px!important;width:auto!important;max-width:205px!important;object-fit:contain!important}
+body:not(.home-page) .header .nav .header-wordmark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:calc(100% - 8px);width:auto;max-width:320px;object-fit:contain;display:block;z-index:1;pointer-events:none}
+body:not(.home-page) .header .nav-dropdown{position:relative;display:flex;align-items:center;flex:0 0 auto;margin-left:8px;margin-right:8px}
+body:not(.home-page) .header .nav-dropdown .menu{display:flex!important;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:42px;height:42px;padding:8px;background:transparent;border:1px solid rgba(95,62,81,.22);border-radius:9px;cursor:pointer}
+body:not(.home-page) .header .nav-dropdown .menu span{display:block;width:21px;height:2px;background:#5f3e51!important;border-radius:2px}
+body:not(.home-page) .header .nav-dropdown-panel{display:none;position:absolute;top:calc(100% + 12px);right:0;min-width:230px;max-height:min(75vh,620px);overflow:auto;padding:8px;background:#FFF8F5;border:1px solid rgba(95,62,81,.18);border-radius:12px;box-shadow:0 14px 36px rgba(56,25,50,.18);z-index:120}
+body:not(.home-page) .header .nav-dropdown.open .nav-dropdown-panel{display:flex;flex-direction:column}
+body:not(.home-page) .header .nav-dropdown-panel a{display:block;padding:11px 13px;color:#5f3e51!important;font-size:14px;font-weight:700;white-space:nowrap;border-radius:7px}
+body:not(.home-page) .header .nav-dropdown-panel a:hover,
+body:not(.home-page) .header .nav-dropdown-panel a:focus-visible{background:rgba(95,62,81,.09);text-decoration:none}
+body:not(.home-page) .header .nav-dropdown-panel .mobile-only-nav-link{display:none}
+@media(max-width:1050px) and (min-width:761px){
+ body:not(.home-page) .header .nav{gap:12px}
+ body:not(.home-page) .header .nav nav{gap:12px}
+ body:not(.home-page) .header .nav nav a{font-size:14px}
+ body:not(.home-page) .header .nav .brand{min-width:0;flex:0 0 auto}
+ body:not(.home-page) .header .nav .brand img{max-width:165px!important}
+}
+@media(max-width:760px){
+ body:not(.home-page) .header .nav{height:70px;gap:8px}
+ body:not(.home-page) .header .nav nav{display:none!important}
+ body:not(.home-page) .header .nav-dropdown{margin-left:auto;margin-right:8px}
+ body:not(.home-page) .header .nav-dropdown-panel{top:calc(100% + 8px);right:0;min-width:min(260px,calc(100vw - 28px))}
+ body:not(.home-page) .header .nav-dropdown-panel .mobile-only-nav-link{display:block}
+ body:not(.home-page) .header .nav .brand img{height:62px!important;max-width:100px!important}
+ body:not(.home-page) .header .nav .header-wordmark{max-width:220px}
+}
