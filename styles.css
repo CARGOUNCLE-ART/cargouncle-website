@@ -283,3 +283,19 @@ body:not(.home-page) .header .nav-dropdown-panel .mobile-only-nav-link{display:n
 /* Internal pages: remove the legacy contact strip and breadcrumb trails. Keep homepage header untouched. */
 body:not(.home-page)>.topbar,body:not(.home-page) .topbar{display:none!important}
 body:not(.home-page) .crumb,body:not(.home-page) .breadcrumb,body:not(.home-page) .breadcrumbs,body:not(.home-page) [aria-label="Breadcrumb"],body:not(.home-page) nav[aria-label="Breadcrumb"]{display:none!important}
+
+
+/* Site-wide navigation continuity: identical translucent glass header on home and internal pages. */
+.header{
+  position:sticky!important;
+  top:0!important;
+  z-index:100!important;
+  background:rgba(255,248,245,.96)!important;
+  -webkit-backdrop-filter:blur(6px) saturate(102%)!important;
+  backdrop-filter:blur(6px) saturate(102%)!important;
+  border-bottom:1px solid rgba(95,62,81,.12)!important;
+  box-shadow:0 2px 12px rgba(56,25,50,.06)!important;
+}
+body:not(.home-page) .header{background:rgba(255,248,245,.96)!important}
+.header .nav>.brand img{content:none!important;display:block!important;visibility:visible!important;opacity:1!important;width:auto!important;height:74px!important;max-width:205px!important;object-fit:contain!important}
+@media(max-width:760px){.header .nav>.brand img{height:62px!important;max-width:175px!important}}
