@@ -125,7 +125,7 @@ footer,.site-footer{padding-top:27.5px}
   .footgrid>div:nth-child(2),.footgrid>div:nth-child(3),.footgrid>div:last-child{text-align:center}
   .footgrid>div:first-child{align-items:center}
   .footgrid .footbrand{justify-content:center}
-  .footbrand img,.site-footer .footbrand img{width:190px;height:auto}
+  .footbrand img,.site-footer .footbrand img{width:175px;height:auto}
   .site-footer .footer-connect .footer-social-buttons{justify-content:center;gap:10px}
 }
 
