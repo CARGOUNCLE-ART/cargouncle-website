@@ -278,3 +278,8 @@ body:not(.home-page) .header .nav-dropdown-panel .mobile-only-nav-link{display:n
  body:not(.home-page) .header .nav .brand img{height:62px!important;max-width:100px!important}
  body:not(.home-page) .header .nav .header-wordmark{max-width:220px}
 }
+
+
+/* Internal pages: remove the legacy contact strip and breadcrumb trails. Keep homepage header untouched. */
+body:not(.home-page)>.topbar,body:not(.home-page) .topbar{display:none!important}
+body:not(.home-page) .crumb,body:not(.home-page) .breadcrumb,body:not(.home-page) .breadcrumbs,body:not(.home-page) [aria-label="Breadcrumb"],body:not(.home-page) nav[aria-label="Breadcrumb"]{display:none!important}
