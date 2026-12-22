@@ -1,6 +1,7 @@
 // Keep the browser-tab favicon identical across every page that loads this shared script.
 (()=>{const href='/assets/cargo-uncle-favicon.png?v=20261218';document.querySelectorAll('link[rel~="icon"],link[rel="apple-touch-icon"]').forEach(link=>link.remove());const icon=document.createElement('link');icon.rel='icon';icon.type='image/png';icon.href=href;document.head.appendChild(icon);})();
 document.addEventListener('DOMContentLoaded',()=>{const $=s=>document.querySelector(s);const nav=$('.nav nav'),navWrap=$('.nav');
+// Route legacy standalone service-page links to the consolidated /services hub.\ndocument.querySelectorAll('a[href]').forEach(link=>{try{const url=new URL(link.getAttribute('href'),window.location.href);if(/^\\/services\\/[^/]+\\.html$/.test(url.pathname)){link.href='/services';}}catch(_){}});
 // Use the current Cargo Uncle logo asset consistently on every page, including the homepage.
 document.querySelectorAll('.header .brand img').forEach(logo=>{logo.src='/assets/cargo-uncle-logo.webp?v=20261222';logo.alt='Cargo Uncle Logo';});
 if(!document.body.classList.contains('home-page')){
@@ -171,7 +172,7 @@ if(document.body.classList.contains('home-page')){
       tile.href='/services';
       tile.addEventListener('click',event=>{
         event.preventDefault();
-        const heading=tile.querySelector('b')?.innerText.replace(/\\s+/g,' ').trim()||'CargoUncle Service';
+        const heading=tile.querySelector('b')?.innerText.replace(/\s+/g,' ').trim()||'CargoUncle Service';
         title.textContent=heading;
         description.textContent=serviceDescriptions[heading]||'Explore CargoUncle transportation and logistics support across India.';
         if(typeof dialog.showModal==='function')dialog.showModal();
