@@ -843,3 +843,8 @@
 /* Reduce vertical whitespace around the homepage FAQ section by 50%. */
 #homepage-faqs.section{padding-top:39px!important;padding-bottom:39px!important}
 @media(max-width:760px){#homepage-faqs.section{padding-top:27.5px!important;padding-bottom:27.5px!important}}
+
+
+/* Current shared header logo and glass treatment must win over legacy page-specific rules. */
+.header .nav > .brand img{content:url('/assets/cargo-uncle-logo.webp?v=20261222-logo-fix')!important}
+.header{background:rgba(255,248,245,.96)!important;-webkit-backdrop-filter:blur(6px) saturate(102%)!important;backdrop-filter:blur(6px) saturate(102%)!important;border-bottom:1px solid rgba(95,62,81,.12)!important;box-shadow:0 2px 12px rgba(56,25,50,.06)!important}
