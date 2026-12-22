@@ -299,3 +299,7 @@ body:not(.home-page) .crumb,body:not(.home-page) .breadcrumb,body:not(.home-page
 body:not(.home-page) .header{background:rgba(255,248,245,.96)!important}
 .header .nav>.brand img{content:none!important;display:block!important;visibility:visible!important;opacity:1!important;width:auto!important;height:74px!important;max-width:205px!important;object-fit:contain!important}
 @media(max-width:760px){.header .nav>.brand img{height:62px!important;max-width:175px!important}}
+
+
+/* Force the approved current logo asset on the shared header; do not depend on JS src swapping. */
+.header .nav > .brand img{content:url('/assets/cargo-uncle-logo.webp?v=20261222-logo-fix')!important}
