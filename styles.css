@@ -104,20 +104,20 @@ footer,.site-footer{padding-top:27.5px}
 .footgrid>div:first-child{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .footgrid .footbrand{justify-content:center;min-width:0}
 .footbrand img{width:230px;height:auto}
-.site-footer{background:#fff8f5!important;color:#5f3e51!important;border-top:4px solid #5f3e51!important}
-
-.site-footer .footgrid h4{color:#5f3e51!important;margin-top:0}
-.site-footer .footgrid div>a{color:#5f3e51!important}
-.site-footer .footgrid div>a:hover{color:#381932!important;text-decoration:underline;text-underline-offset:3px}
-.site-footer .copyright{border-top:1px solid rgba(95,62,81,.2)!important;color:#5f3e51!important}
-.site-footer .footer-social-buttons{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:15px}
-.site-footer .footer-social{width:44px;height:44px;border-radius:11px;display:grid;place-items:center;box-shadow:0 3px 10px rgba(95,62,81,.12);transition:transform .18s ease,box-shadow .18s ease}
-.site-footer .footer-social:hover{transform:translateY(-3px);box-shadow:0 7px 16px rgba(95,62,81,.2)}
-.site-footer .footer-social svg{width:23px;height:23px;display:block}
-.site-footer .footer-gmail{background:#fff;border:1px solid #e5e5e5}
-.site-footer .footer-instagram{background:linear-gradient(45deg,#feda75,#fa7e1e 35%,#d62976 65%,#962fbf 82%,#4f5bd5)}
-.site-footer .footer-whatsapp{background:#25D366}
-.site-footer .footer-linkedin{background:#0A66C2}
+footer,.site-footer{background:#fff8f5!important;color:#5f3e51!important;border-top:4px solid #5f3e51!important}
+footer a,.site-footer a{color:#5f3e51!important}
+footer .footgrid h4,.site-footer .footgrid h4{color:#5f3e51!important;margin-top:0}
+footer .footgrid div>a,.site-footer .footgrid div>a{color:#5f3e51!important}
+footer .footgrid div>a:hover,.site-footer .footgrid div>a:hover{color:#381932!important;text-decoration:underline;text-underline-offset:3px}
+footer .copyright,.site-footer .copyright{border-top:1px solid rgba(95,62,81,.2)!important;color:#5f3e51!important}
+footer .footer-social-buttons,.site-footer .footer-social-buttons{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:15px}
+footer .footer-social,.site-footer .footer-social{width:44px;height:44px;border-radius:11px;display:grid;place-items:center;box-shadow:0 3px 10px rgba(95,62,81,.12);transition:transform .18s ease,box-shadow .18s ease}
+footer .footer-social:hover,.site-footer .footer-social:hover{transform:translateY(-3px);box-shadow:0 7px 16px rgba(95,62,81,.2)}
+footer .footer-social svg,.site-footer .footer-social svg{width:23px;height:23px;display:block}
+footer .footer-gmail,.site-footer .footer-gmail{background:#fff;border:1px solid #e5e5e5}
+footer .footer-instagram,.site-footer .footer-instagram{background:linear-gradient(45deg,#feda75,#fa7e1e 35%,#d62976 65%,#962fbf 82%,#4f5bd5)}
+footer .footer-whatsapp,.site-footer .footer-whatsapp{background:#25D366}
+footer .footer-linkedin,.site-footer .footer-linkedin{background:#0A66C2}
 @media(max-width:760px){
   footer,.site-footer{padding-top:4px}
   .footgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px;padding-bottom:20px}
@@ -126,7 +126,7 @@ footer,.site-footer{padding-top:27.5px}
   .footgrid>div:first-child{align-items:center}
   .footgrid .footbrand{justify-content:center}
   .footbrand img,.site-footer .footbrand img{width:100px;height:auto}
-  .site-footer .footer-connect .footer-social-buttons{justify-content:center;gap:10px}
+  footer .footer-connect .footer-social-buttons,.site-footer .footer-connect .footer-social-buttons{justify-content:center;gap:10px}
 }
 
 /* Halve vertical spacing around the homepage Why Cargo Uncle section only. */
@@ -316,3 +316,22 @@ body:not(.home-page) .header{background:rgba(255,248,245,.96)!important}
 
 /* Force the approved current logo asset on the shared header; do not depend on JS src swapping. */
 .header .nav > .brand img{content:url('/assets/cargo-uncle-logo.webp?v=20261222-logo-fix')!important}
+
+
+/* Shared mobile wordmark sizing: match the homepage on every internal page.
+   Preserve the original artwork and leave desktop sizing unchanged. */
+@media screen and (max-width: 820px) {
+  header.header .wrap.nav.cu-global-nav > img.header-wordmark {
+    top: 4px !important;
+    bottom: auto !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    height: calc(100% - 8px) !important;
+    max-height: calc(100% - 8px) !important;
+    width: auto !important;
+    max-width: min(220px, 44vw) !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    display: block !important;
+  }
+}
