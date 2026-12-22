@@ -335,3 +335,16 @@ body:not(.home-page) .header{background:rgba(255,248,245,.96)!important}
     display: block !important;
   }
 }
+
+
+/* Canonical floating WhatsApp and Call controls — shared by every page. */
+.float{position:fixed!important;right:22px!important;bottom:22px!important;display:flex!important;flex-direction:column!important;gap:12px!important;z-index:999!important}
+.float a{width:56px!important;height:56px!important;min-width:56px!important;min-height:56px!important;border:0!important;border-radius:50%!important;display:grid!important;place-items:center!important;overflow:hidden!important;padding:0!important;color:#fff!important;box-shadow:0 8px 22px rgba(0,0,0,.2)!important;transition:transform .2s ease,box-shadow .2s ease!important}
+.float .wa{background:#25D366!important}
+.float .wa span{display:block!important;width:44px!important;height:44px!important;background:url('/assets/whatsapp.svg') center/contain no-repeat!important}
+.float .wa span:before,.float .wa span:after{content:none!important}
+.float .tel{background:#ff6b0a!important}
+.float .tel svg{width:27px!important;height:27px!important;display:block!important;fill:none!important;stroke:#fff!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.float a:hover{transform:translateY(-2px)!important;box-shadow:0 10px 26px rgba(0,0,0,.25)!important}
+.float a:focus-visible{outline:3px solid #381932!important;outline-offset:3px!important}
+@media(max-width:760px){.float{right:14px!important;bottom:14px!important;gap:10px!important}.float a{width:50px!important;height:50px!important;min-width:50px!important;min-height:50px!important}.float .wa span{width:40px!important;height:40px!important}}
