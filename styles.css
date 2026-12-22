@@ -98,10 +98,14 @@
 
 @media(max-width:760px){#homepage-faqs .section-head h2{font-size:26px}}
 
-/* Cargo Uncle footer refresh */
-.site-footer{background:#fff8f5!important;color:#5f3e51!important;border-top:4px solid #5f3e51!important;padding-top:55px}
-.site-footer .footbrand img{width:190px;height:auto}
-.site-footer .footgrid{padding-bottom:40px}
+/* Shared compact footer layout */
+footer,.site-footer{padding-top:27.5px}
+.footgrid{align-items:center;padding-bottom:20px}
+.footgrid>div:first-child{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.footgrid .footbrand{justify-content:center;min-width:0}
+.footbrand img{width:230px;height:auto}
+.site-footer{background:#fff8f5!important;color:#5f3e51!important;border-top:4px solid #5f3e51!important}
+.site-footer .footbrand img{width:230px;height:auto}
 .site-footer .footgrid h4{color:#5f3e51!important;margin-top:0}
 .site-footer .footgrid div>a{color:#5f3e51!important}
 .site-footer .footgrid div>a:hover{color:#381932!important;text-decoration:underline;text-underline-offset:3px}
@@ -114,7 +118,16 @@
 .site-footer .footer-instagram{background:linear-gradient(45deg,#feda75,#fa7e1e 35%,#d62976 65%,#962fbf 82%,#4f5bd5)}
 .site-footer .footer-whatsapp{background:#25D366}
 .site-footer .footer-linkedin{background:#0A66C2}
-@media(max-width:760px){.site-footer{padding-top:38px}.site-footer .footgrid{gap:24px}.site-footer .footer-social-buttons{gap:10px}}
+@media(max-width:760px){
+  footer,.site-footer{padding-top:27.5px}
+  .footgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px;padding-bottom:20px}
+  .footgrid>div:first-child,.footgrid>div:last-child{grid-column:1/-1}
+  .footgrid>div:nth-child(2),.footgrid>div:nth-child(3),.footgrid>div:last-child{text-align:center}
+  .footgrid>div:first-child{align-items:center}
+  .footgrid .footbrand{justify-content:center}
+  .footbrand img,.site-footer .footbrand img{width:190px;height:auto}
+  .site-footer .footer-connect .footer-social-buttons{justify-content:center;gap:10px}
+}
 
 /* Halve vertical spacing around the homepage Why Cargo Uncle section only. */
 .home-page #why-us.band{padding-top:35px!important;padding-bottom:35px!important}
