@@ -1,6 +1,29 @@
 // Keep the browser-tab favicon identical across every page that loads this shared script.
 (()=>{const href='/assets/cargo-uncle-favicon.png?v=20261218';document.querySelectorAll('link[rel~="icon"],link[rel="apple-touch-icon"]').forEach(link=>link.remove());const icon=document.createElement('link');icon.rel='icon';icon.type='image/png';icon.href=href;document.head.appendChild(icon);})();
 document.addEventListener('DOMContentLoaded',()=>{const $=s=>document.querySelector(s);const nav=$('.nav nav'),navWrap=$('.nav');
+if(!document.body.classList.contains('home-page')){
+  // Remove the legacy contact-information band from every internal page.
+  document.querySelectorAll('body > .topbar, body .topbar').forEach(el=>el.remove());
+  // Remove breadcrumb trails, including older route-page nav markup without a breadcrumb class.
+  document.querySelectorAll('.crumb,.breadcrumb,.breadcrumbs,[aria-label="Breadcrumb"],nav[aria-label="Breadcrumb"]').forEach(el=>el.remove());
+  document.querySelectorAll('main > nav, main nav').forEach(el=>{
+    const label=(el.textContent||'').replace(/\s+/g,' ').trim();
+    const hasHome=Array.from(el.querySelectorAll('a')).some(a=>/^home$/i.test(a.textContent.trim()));
+    if(hasHome && (label.includes('/') || /areas we serve|services/i.test(label))) el.remove();
+  });
+  // Match the homepage's left-hand brand lockup on all internal-page headers.
+  const brand=navWrap?.querySelector('.brand');
+  if(brand){
+    const logo=brand.querySelector('img');
+    if(logo){logo.src='/assets/logo.svg';logo.alt='Cargo Uncle Logo';}
+    if(!brand.querySelector('.brand-copy')){
+      const copy=document.createElement('span');
+      copy.className='brand-copy';
+      copy.innerHTML='<strong>CargoUncle</strong><small>Logistics at Your Fingertips</small>';
+      brand.appendChild(copy);
+    }
+  }
+}
 if(navWrap){
   navWrap.classList.add('cu-global-nav');
   const brand=navWrap.querySelector('.brand');
