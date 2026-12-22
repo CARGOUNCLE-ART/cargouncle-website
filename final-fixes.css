@@ -159,9 +159,9 @@
 /* Homepage accent: one shade lighter than #5f3e51 */
 .hero-copy h1 span{color:#76566f!important}
 
-/* Site-wide Cargo Uncle emblem logo; keep 4px clearance inside header */
-.brand img{content:url('/assets/cargo-uncle-logo.webp')!important;height:74px!important;width:auto!important;max-width:205px!important;object-fit:contain!important}
-@media(max-width:760px){.brand img{height:62px!important;max-width:175px!important}}
+/* Header logo treatment only; footer logo sizing is controlled by the footer layout. */
+.header .nav > .brand img{content:url('/assets/cargo-uncle-logo.webp')!important;height:74px!important;width:auto!important;max-width:205px!important;object-fit:contain!important}
+@media(max-width:760px){.header .nav > .brand img{height:62px!important;max-width:175px!important}}
 
 
 /* Site-wide navigation refresh */
