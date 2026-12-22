@@ -1,6 +1,8 @@
 // Keep the browser-tab favicon identical across every page that loads this shared script.
 (()=>{const href='/assets/cargo-uncle-favicon.png?v=20261218';document.querySelectorAll('link[rel~="icon"],link[rel="apple-touch-icon"]').forEach(link=>link.remove());const icon=document.createElement('link');icon.rel='icon';icon.type='image/png';icon.href=href;document.head.appendChild(icon);})();
 document.addEventListener('DOMContentLoaded',()=>{const $=s=>document.querySelector(s);const nav=$('.nav nav'),navWrap=$('.nav');
+// Route legacy standalone service-page links to the consolidated /services hub.
+document.querySelectorAll('a[href]').forEach(link=>{try{const url=new URL(link.getAttribute('href'),window.location.href);if(/^\/services\/[^/]+\.html$/.test(url.pathname)){link.href='/services';}}catch(_){}});
 // Use the current Cargo Uncle logo asset consistently on every page, including the homepage.
 document.querySelectorAll('.header .brand img').forEach(logo=>{logo.src='/assets/cargo-uncle-logo.webp?v=20261222';logo.alt='Cargo Uncle Logo';});
 if(!document.body.classList.contains('home-page')){
@@ -69,7 +71,7 @@ if(navWrap){
     ['Contact','/contact.html']
   ];
   const menuLinks=[
-    ['Services','/services/transportation.html'],
+    ['Services','/services'],
     ['Areas We Serve','/areas-we-serve.html'],
     ['Blog','/blog/'],
     ['Privacy Policy','/privacy-policy.html']
@@ -132,16 +134,53 @@ if(navWrap){
   document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
 }
 const f=$('#quoteForm');if(f)f.onsubmit=e=>{e.preventDefault();const d=new FormData(f),m=`Hello CargoUncle, I need a quote.%0AName: ${encodeURIComponent(d.get('name')||'')}%0AMobile: ${encodeURIComponent(d.get('phone')||'')}%0AService: ${encodeURIComponent(d.get('service')||'')}%0AFrom: ${encodeURIComponent(d.get('from')||'')}%0ATo: ${encodeURIComponent(d.get('to')||'')}%0ADetails: ${encodeURIComponent(d.get('details')||'')}`;window.open('https://wa.me/918700345722?text='+m,'_blank')};const t=$('#trackingForm');if(t)t.onsubmit=e=>{e.preventDefault();const c=$('#trackingCourier')?.value,n=encodeURIComponent($('#trackingNumber')?.value.trim()||'');const u={delhivery:'https://www.delhivery.com/tracking?uniqueIdentifier='+n,xpressbees:'https://www.xpressbees.com/track-shipment.aspx?tracking_id='+n,gati:'https://www.gati.com/gems_order_track2.jsp?dktNo='+n,scorpion:'https://tms.scorpiongroup.in/GUI/Tracking_New1/Website/Track.Aspx?CONSIGNMENT='+n+'&TenantName=scorpion',dtdc:'https://www.dtdc.in/track-your-shipment/'}[c];if(u)window.open(u,'_blank')};if(document.body.classList.contains('home-page')&&!$('.quick-service-strip')){const q=document.createElement('section');q.className='quick-service-strip';q.innerHTML=`<div class="wrap quick-service-grid">
-<a href="services/full-truckload-ftl.html"><span class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h11v11H3z"/><path d="M14 10h4l3 3v4h-7z"/><circle cx="7.5" cy="18" r="1.8"/><circle cx="18" cy="18" r="1.8"/></svg></span><b>Full Truckload (FTL)<br>Transport</b></a>
-<a href="services/part-truckload-ptl.html"><span class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h11v11H3z"/><path d="M14 10h4l3 3v4h-7z"/><path d="m7 9 2 2 2-2M7 6V4h5v3"/><circle cx="7.5" cy="18" r="1.8"/><circle cx="18" cy="18" r="1.8"/></svg></span><b>Part Truckload (PTL)<br>Transport</b></a>
-<a href="services/transportation.html"><span class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4.5 7.5 7.5 4 7.5-4M12 12v9"/><path d="m9 15 2 2 4-4"/></svg></span><b>Transport Services</b></a>
-<a href="services/packers-and-movers.html"><span class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 7 6-3 6 3-6 3-6-3Z"/><path d="M3 7v7l6 3 6-3V7"/><path d="m15 10 3-1.5 3 1.5-3 1.5-3-1.5Z"/><path d="M15 10v6l3 1.5 3-1.5v-6"/></svg></span><b>Packers & Movers</b></a>
-<a href="services/house-shifting.html"><span class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9"/><path d="M9 21v-7h6v7"/></svg></span><b>House Shifting</b></a>
-<a href="services/office-shifting.html"><span class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h1m4 0h1M9 11h1m4 0h1M9 15h1m4 0h1M10 21v-3h4v3"/></svg></span><b>Office Shifting</b></a>
-<a href="services/household-transportation.html"><span class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4.5 7.5 7.5 4 7.5-4M12 12v9"/></svg></span><b>Household<br>Transportation</b></a>
-<a href="services/bike-transport.html"><span class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M5.5 17.5 10 9h4l4.5 8.5M9 12h6m-4-3-2-2H6"/></svg></span><b>Bike Transport</b></a>
-<a href="services/car-transport.html"><span class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 11 1.5-5h11L19 11"/><path d="M3 11h18v7H3z"/><circle cx="7" cy="18" r="1.5"/><circle cx="17" cy="18" r="1.5"/><path d="M6.5 11h11"/></svg></span><b>Car Transport</b></a>
-</div>`;$('.hero')?.after(q)}if(document.body.classList.contains('home-page')&&!$('.client-strip')){const c=document.createElement('section');c.className='client-strip';c.innerHTML='<div class="wrap"><div class="client-title">OUR CLIENTS</div><div class="client-grid"><div class="client-logo"><b>KFC</b></div><div class="client-logo"><b>IndiGo Airlines</b></div><div class="client-logo"><b>Burger King</b></div><div class="client-logo"><b>BlueStone</b></div><div class="client-logo"><b>Havells</b></div><div class="client-logo"><b>Fresco Casa</b></div><div class="client-logo"><b>Cool Home India</b></div><div class="client-logo"><b>Saffola</b></div><div class="client-logo"><b>Livon</b></div><div class="client-logo"><b>Beardo</b></div></div></div>';$('[id="why-us"]')?.closest('.band')?.before(c)}if(document.body.classList.contains('home-page')&&!$('.reference-about')){const a=document.createElement('section');a.className='reference-about section';a.innerHTML='<div class="wrap reference-about-grid"><div><h2>Who We Are</h2><p>At Cargo Uncle, we believe logistics is about delivering reliability, and building trust. From business freight to personal relocations, we bring together dependable transportation solutions designed around your needs, backed by a commitment to transparency and accountability.</p><a class="btn dark" href="about.html">KNOW MORE ABOUT US</a></div><div class="reference-about-cards"><div><b>29,000+</b><span>PIN CODES<br>SERVED</span></div><div><b>1 Lakh+</b><span>DELIVERIES<br>COMPLETED</span></div><div><b>10,000+</b><span>HAPPY<br>CUSTOMERS</span></div><div><b>500+</b><span>BUSINESS<br>PARTNERS</span></div></div></div>';$('.quick-service-strip')?.after(a)}const a=$('.reference-about'),c=$('.client-strip'),w=$('#why-us')?.closest('.band'),p=$('.process'),b=$('.blog-preview'),tr=$('.tracking-section');if(document.body.classList.contains('home-page')&&a&&c&&w&&p&&b){a.after(c);c.after(w);w.after(p);p.after(b);if(tr)b.after(tr)}if(!$('.float')){const x=document.createElement('div');x.className='float';x.innerHTML='<a class="wa" href="https://wa.me/918700345722" aria-label="WhatsApp"><span aria-hidden="true"></span></a><a class="tel" href="tel:08062177188" aria-label="Call"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.2 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.35 1.9.7 2.8a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.35 1.84.58 2.8.7A2 2 0 0 1 22 16.92z"/></svg></a>';document.body.appendChild(x)}});
+<a href="/services"><span class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h11v11H3z"/><path d="M14 10h4l3 3v4h-7z"/><circle cx="7.5" cy="18" r="1.8"/><circle cx="18" cy="18" r="1.8"/></svg></span><b>Full Truckload (FTL)<br>Transport</b></a>
+<a href="/services"><span class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h11v11H3z"/><path d="M14 10h4l3 3v4h-7z"/><path d="m7 9 2 2 2-2M7 6V4h5v3"/><circle cx="7.5" cy="18" r="1.8"/><circle cx="18" cy="18" r="1.8"/></svg></span><b>Part Truckload (PTL)<br>Transport</b></a>
+<a href="/services"><span class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4.5 7.5 7.5 4 7.5-4M12 12v9"/><path d="m9 15 2 2 4-4"/></svg></span><b>Transport Services</b></a>
+<a href="/services"><span class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 7 6-3 6 3-6 3-6-3Z"/><path d="M3 7v7l6 3 6-3V7"/><path d="m15 10 3-1.5 3 1.5-3 1.5-3-1.5Z"/><path d="M15 10v6l3 1.5 3-1.5v-6"/></svg></span><b>Packers & Movers</b></a>
+<a href="/services"><span class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9"/><path d="M9 21v-7h6v7"/></svg></span><b>House Shifting</b></a>
+<a href="/services"><span class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h1m4 0h1M9 11h1m4 0h1M9 15h1m4 0h1M10 21v-3h4v3"/></svg></span><b>Office Shifting</b></a>
+<a href="/services"><span class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4.5 7.5 7.5 4 7.5-4M12 12v9"/></svg></span><b>Household<br>Transportation</b></a>
+<a href="/services"><span class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M5.5 17.5 10 9h4l4.5 8.5M9 12h6m-4-3-2-2H6"/></svg></span><b>Bike Transport</b></a>
+<a href="/services"><span class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 11 1.5-5h11L19 11"/><path d="M3 11h18v7H3z"/><circle cx="7" cy="18" r="1.5"/><circle cx="17" cy="18" r="1.5"/><path d="M6.5 11h11"/></svg></span><b>Car Transport</b></a>
+</div>`;$('.hero')?.after(q)}
+// Service tiles open a focused detail card instead of navigating to individual service pages.
+if(document.body.classList.contains('home-page')){
+  const serviceDescriptions={
+    'Full Truckload (FTL) Transport':'Dedicated truck capacity for large shipments that need a vehicle reserved for the load.',
+    'Part Truckload (PTL) Transport':'Cost-conscious shared-truck movement for consignments that do not need a full vehicle.',
+    'Transport Services':'Pan-India road freight coordination for commercial goods and general cargo.',
+    'Packers & Movers':'Packing, loading, transportation and delivery coordination for household and business relocations.',
+    'House Shifting':'Door-to-door household relocation support, planned around your pickup, destination and belongings.',
+    'Office Shifting':'Organised office relocation support for furniture, equipment, files and workplace assets.',
+    'Household Transportation':'Transportation for household goods and personal belongings between cities across India.',
+    'Bike Transport':'Two-wheeler transportation with suitable pickup, handling and delivery coordination.',
+    'Car Transport':'Car movement between cities using suitable vehicle carriers and planned pickup and delivery.'
+  };
+  const grid=document.querySelector('.quick-service-grid');
+  if(grid){
+    const dialog=document.createElement('dialog');
+    dialog.className='service-popover';
+    dialog.setAttribute('aria-labelledby','service-popover-title');
+    dialog.innerHTML='<button class="service-popover-close" type="button" aria-label="Close service details">×</button><div class="service-popover-content"><span class="service-popover-kicker">CARGO UNCLE SERVICES</span><h2 id="service-popover-title"></h2><p class="service-popover-description"></p><a class="service-popover-link" href="/services">Learn more</a></div>';
+    document.body.appendChild(dialog);
+    const title=dialog.querySelector('#service-popover-title');
+    const description=dialog.querySelector('.service-popover-description');
+    const close=()=>dialog.close();
+    dialog.querySelector('.service-popover-close').addEventListener('click',close);
+    dialog.addEventListener('click',event=>{if(event.target===dialog)close()});
+    grid.querySelectorAll('a').forEach(tile=>{
+      tile.href='/services';
+      tile.addEventListener('click',event=>{
+        event.preventDefault();
+        const heading=tile.querySelector('b')?.innerText.replace(/\s+/g,' ').trim()||'CargoUncle Service';
+        title.textContent=heading;
+        description.textContent=serviceDescriptions[heading]||'Explore CargoUncle transportation and logistics support across India.';
+        if(typeof dialog.showModal==='function')dialog.showModal();
+      });
+    });
+  }
+}if(document.body.classList.contains('home-page')&&!$('.client-strip')){const c=document.createElement('section');c.className='client-strip';c.innerHTML='<div class="wrap"><div class="client-title">OUR CLIENTS</div><div class="client-grid"><div class="client-logo"><b>KFC</b></div><div class="client-logo"><b>IndiGo Airlines</b></div><div class="client-logo"><b>Burger King</b></div><div class="client-logo"><b>BlueStone</b></div><div class="client-logo"><b>Havells</b></div><div class="client-logo"><b>Fresco Casa</b></div><div class="client-logo"><b>Cool Home India</b></div><div class="client-logo"><b>Saffola</b></div><div class="client-logo"><b>Livon</b></div><div class="client-logo"><b>Beardo</b></div></div></div>';$('[id="why-us"]')?.closest('.band')?.before(c)}if(document.body.classList.contains('home-page')&&!$('.reference-about')){const a=document.createElement('section');a.className='reference-about section';a.innerHTML='<div class="wrap reference-about-grid"><div><h2>Who We Are</h2><p>At Cargo Uncle, we believe logistics is about delivering reliability, and building trust. From business freight to personal relocations, we bring together dependable transportation solutions designed around your needs, backed by a commitment to transparency and accountability.</p><a class="btn dark" href="about.html">KNOW MORE ABOUT US</a></div><div class="reference-about-cards"><div><b>29,000+</b><span>PIN CODES<br>SERVED</span></div><div><b>1 Lakh+</b><span>DELIVERIES<br>COMPLETED</span></div><div><b>10,000+</b><span>HAPPY<br>CUSTOMERS</span></div><div><b>500+</b><span>BUSINESS<br>PARTNERS</span></div></div></div>';$('.quick-service-strip')?.after(a)}const a=$('.reference-about'),c=$('.client-strip'),w=$('#why-us')?.closest('.band'),p=$('.process'),b=$('.blog-preview'),tr=$('.tracking-section');if(document.body.classList.contains('home-page')&&a&&c&&w&&p&&b){a.after(c);c.after(w);w.after(p);p.after(b);if(tr)b.after(tr)}if(!$('.float')){const x=document.createElement('div');x.className='float';x.innerHTML='<a class="wa" href="https://wa.me/918700345722" aria-label="WhatsApp"><span aria-hidden="true"></span></a><a class="tel" href="tel:08062177188" aria-label="Call"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.2 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.35 1.9.7 2.8a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.35 1.84.58 2.8.7A2 2 0 0 1 22 16.92z"/></svg></a>';document.body.appendChild(x)}});
 
 /* Cargo Uncle reusable statistics count-up animation */
 document.addEventListener('DOMContentLoaded', () => {
