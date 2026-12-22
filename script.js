@@ -1,6 +1,8 @@
 // Keep the browser-tab favicon identical across every page that loads this shared script.
 (()=>{const href='/assets/cargo-uncle-favicon.png?v=20261218';document.querySelectorAll('link[rel~="icon"],link[rel="apple-touch-icon"]').forEach(link=>link.remove());const icon=document.createElement('link');icon.rel='icon';icon.type='image/png';icon.href=href;document.head.appendChild(icon);})();
 document.addEventListener('DOMContentLoaded',()=>{const $=s=>document.querySelector(s);const nav=$('.nav nav'),navWrap=$('.nav');
+// Use the current Cargo Uncle logo asset consistently on every page, including the homepage.
+document.querySelectorAll('.header .brand img').forEach(logo=>{logo.src='/assets/cargo-uncle-logo.webp?v=20261222';logo.alt='Cargo Uncle Logo';});
 if(!document.body.classList.contains('home-page')){
   // Remove the legacy contact-information band from every internal page.
   document.querySelectorAll('body > .topbar, body .topbar').forEach(el=>el.remove());
