@@ -362,3 +362,78 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 });
+
+
+/* One-shot blue logistics truck journey through the clear space in the shared header. */
+document.addEventListener('DOMContentLoaded', () => {
+  const headerNav = document.querySelector('header.header .nav.cu-global-nav, header.header .nav');
+  const brand = headerNav?.querySelector(':scope > .brand');
+  const desktopLinks = headerNav?.querySelector(':scope > nav');
+  const dropdown = headerNav?.querySelector(':scope > .nav-dropdown');
+  if (!headerNav || !brand || headerNav.querySelector('.cu-nav-truck')) return;
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reducedMotion) return;
+
+  const truck = document.createElement('div');
+  truck.className = 'cu-nav-truck';
+  truck.setAttribute('aria-hidden', 'true');
+  truck.innerHTML = '<svg viewBox="0 0 132 58" role="presentation" focusable="false"><g fill="#145A9E" stroke="#0C467F" stroke-width="1.4" stroke-linejoin="round"><path d="M3 9h77v33H3z"/><path d="M80 20h25l20 15v7H80z"/><path d="M91 23h12l13 11H91z" fill="#DCEAF7" stroke="#0C467F"/><path d="M4 13h75v5H4z" fill="#2D75B7" stroke="none"/><path d="M8 22h65v2H8z" fill="#DCEAF7" stroke="none" opacity=".75"/><path d="M8 28h52v2H8z" fill="#DCEAF7" stroke="none" opacity=".55"/><path d="M80 39h46v4H80z"/></g><g fill="#24313D" stroke="#F4F7FA" stroke-width="2"><circle cx="28" cy="44" r="8"/><circle cx="28" cy="44" r="3" fill="#C8D5E2"/><circle cx="103" cy="44" r="8"/><circle cx="103" cy="44" r="3" fill="#C8D5E2"/></g></svg>';
+  headerNav.appendChild(truck);
+
+  const runJourney = () => {
+    const navRect = headerNav.getBoundingClientRect();
+    const brandRect = brand.getBoundingClientRect();
+    const linksRect = desktopLinks && getComputedStyle(desktopLinks).display !== 'none'
+      ? desktopLinks.getBoundingClientRect()
+      : dropdown?.getBoundingClientRect();
+    if (!linksRect || !navRect.width || !brandRect.width) {
+      truck.remove();
+      return;
+    }
+
+    const truckWidth = Math.min(112, Math.max(76, navRect.height * 1.48));
+    const truckHeight = truckWidth * 58 / 132;
+    const startX = Math.max(0, brandRect.left - navRect.left + Math.min(18, brandRect.width * .08));
+    let finishX = linksRect.left - navRect.left - truckWidth - 10;
+    const travelSpace = finishX - startX;
+    // If the header has no clear lane (typically narrow screens), keep the animation:
+    // let the truck pass over the navigation area rather than suppressing it.
+    if (travelSpace < 72) {
+      finishX = Math.max(startX + 72, navRect.width - truckWidth * 0.6);
+    }
+
+    Object.assign(truck.style, {
+      width: truckWidth + 'px',
+      height: truckHeight + 'px',
+      top: '50%',
+      left: '0',
+      transform: 'translate3d(' + startX + 'px,-50%,0)',
+      opacity: '1'
+    });
+
+    const outsideLeft = -navRect.left - truckWidth - 8;
+    const travelDuration = Math.min(2100, Math.max(1050, travelSpace * 5.2));
+    const outward = truck.animate([
+      { transform: 'translate3d(' + startX + 'px,-50%,0)' },
+      { transform: 'translate3d(' + finishX + 'px,-50%,0)' }
+    ], { duration: travelDuration, easing: 'cubic-bezier(.42,0,.58,1)', fill: 'forwards' });
+
+    outward.finished.then(() => new Promise(resolve => window.setTimeout(resolve, 220)))
+      .then(() => truck.animate([
+        { transform: 'translate3d(' + outsideLeft + 'px,-50%,0)' },
+        { transform: 'translate3d(' + startX + 'px,-50%,0)' }
+      ], { duration: travelDuration, easing: 'cubic-bezier(.42,0,.58,1)', fill: 'forwards' }).finished)
+      .then(() => truck.remove())
+      .catch(() => truck.remove());
+  };
+
+  // Wait for the logo and header fonts/assets to settle before measuring the clear travel lane.
+  const logoImage = brand.querySelector('img');
+  if (logoImage && !logoImage.complete) {
+    logoImage.addEventListener('load', () => window.requestAnimationFrame(runJourney), { once: true });
+    logoImage.addEventListener('error', () => window.requestAnimationFrame(runJourney), { once: true });
+  } else {
+    window.requestAnimationFrame(() => window.requestAnimationFrame(runJourney));
+  }
+});
