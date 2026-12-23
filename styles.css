@@ -411,23 +411,21 @@ body:not(.home-page) .header{background:rgba(255,248,245,.96)!important}
 @media(max-width:760px){#faq-page .faq-help-button{width:max-content;}}
 
 
-/* Brand artwork is always painted above the moving truck. */
+/* Truck layers dynamically: behind logo on emergence, above nav in transit, behind wordmark at finish. */
 header.header .nav.cu-global-nav{position:relative!important;overflow:visible!important}
-header.header .nav .brand{
+header.header .nav .brand,
+header.header .nav .header-wordmark{
   position:relative!important;
   z-index:30!important;
 }
-header.header .nav .header-wordmark{
-  position:absolute!important;
-  z-index:30!important;
-}
+header.header .nav .header-wordmark{position:absolute!important}
 header.header .nav .cu-nav-truck{
   position:absolute;
   display:block;
-  z-index:5!important;
+  z-index:5;
   pointer-events:none;
   line-height:0;
-  will-change:transform,opacity;
+  will-change:transform;
 }
 header.header .nav .cu-nav-truck svg{
   display:block;
