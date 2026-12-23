@@ -422,9 +422,17 @@ header.header .nav .header-wordmark{position:absolute!important}
 header.header .nav .cu-nav-truck{
   position:absolute;
   display:block;
+  width:112px;
+  height:49.22px;
+  left:0;
+  top:50%;
   z-index:5;
   pointer-events:none;
   line-height:0;
+  visibility:hidden;
+  opacity:0;
+  transform:translate3d(-160px,-50%,0) scale(.36);
+  transform-origin:50% 50%;
   will-change:transform;
 }
 header.header .nav .cu-nav-truck svg{
