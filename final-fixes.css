@@ -832,3 +832,12 @@
 /* Current shared header logo and glass treatment must win over legacy page-specific rules. */
 .header .nav > .brand img{content:url('/assets/cargo-uncle-logo.webp?v=20261222-logo-fix')!important}
 .header{background:rgba(255,248,245,.96)!important;-webkit-backdrop-filter:blur(6px) saturate(102%)!important;backdrop-filter:blur(6px) saturate(102%)!important;border-bottom:1px solid rgba(95,62,81,.12)!important;box-shadow:0 2px 12px rgba(56,25,50,.06)!important}
+
+
+/* Homepage hero quote card: enlarge by 50% while preserving its aspect ratio and anchored position on desktop/laptop. */
+@media(min-width:761px){
+  .home-page .quote-preview-card{
+    transform:scale(1.5)!important;
+    transform-origin:right bottom!important;
+  }
+}
