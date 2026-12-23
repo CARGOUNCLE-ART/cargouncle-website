@@ -403,12 +403,22 @@ document.addEventListener('DOMContentLoaded', () => {
     const rightExit = navRect.width + truckWidth + 32;
     const leftEntry = -truckWidth - 32;
 
+    const isPhoneLayout = window.matchMedia('(max-width: 760px)').matches;
+    // On narrow headers, keep the logo above the truck but place the wordmark
+    // below it during emergence. The logo and wordmark can overlap horizontally
+    // on phones, so a single shared brand layer makes the truck appear to pop
+    // from behind the wordmark when its z-index changes after emergence.
+    if (isPhoneLayout) {
+      brand.style.zIndex = '50';
+      wordmark.style.zIndex = '30';
+    }
+
     Object.assign(truck.style, {
       width: truckWidth + 'px',
       height: truckHeight + 'px',
       top: '50%',
       left: '0',
-      zIndex: '5',
+      zIndex: isPhoneLayout ? '40' : '5',
       transformOrigin: '50% 50%',
       transform: 'translate3d(' + logoStart + 'px,-50%,0) scale(.36)',
       opacity: '1'
@@ -434,7 +444,7 @@ document.addEventListener('DOMContentLoaded', () => {
           { ...frame(wordmarkCenter - truckWidth / 2, 1) },
           { ...frame(linksRect.right - navRect.left + truckWidth * .25, 1) },
           { ...frame(rightExit, 1) }
-        ], { duration: 2700, easing: 'linear', fill: 'forwards' }).finished;
+        ], { duration: 1900, easing: 'linear', fill: 'forwards' }).finished;
       })
       .then(() => new Promise(resolve => window.setTimeout(resolve, 140)))
       // Phase 3: return from the left above the logo and all navigation.
@@ -447,7 +457,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return truck.animate([
           { ...frame(leftEntry, 1) },
           { ...frame(concealStart, 1) }
-        ], { duration: 2050, easing: 'linear', fill: 'forwards' }).finished;
+        ], { duration: 1450, easing: 'linear', fill: 'forwards' }).finished;
       })
       .then(() => {
         truck.style.zIndex = '5';
@@ -458,7 +468,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return truck.animate([
           { ...frame(wordmarkRect.left - navRect.left - truckWidth, 1) },
           { ...frame(concealedPosition, 1) }
-        ], { duration: 260, easing: 'linear', fill: 'forwards' }).finished;
+        ], { duration: 180, easing: 'linear', fill: 'forwards' }).finished;
       })
       .then(() => truck.remove())
       .catch(() => truck.remove());
