@@ -364,16 +364,14 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
-/* One-shot blue logistics truck journey through the clear space in the shared header. */
+/* One-shot blue logistics truck journey through the shared header. */
 document.addEventListener('DOMContentLoaded', () => {
   const headerNav = document.querySelector('header.header .nav.cu-global-nav, header.header .nav');
   const brand = headerNav?.querySelector(':scope > .brand');
   const desktopLinks = headerNav?.querySelector(':scope > nav');
   const dropdown = headerNav?.querySelector(':scope > .nav-dropdown');
   if (!headerNav || !brand || headerNav.querySelector('.cu-nav-truck')) return;
-
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reducedMotion) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const truck = document.createElement('div');
   truck.className = 'cu-nav-truck';
@@ -394,41 +392,54 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const truckWidth = Math.min(112, Math.max(76, navRect.height * 1.48));
     const truckHeight = truckWidth * 58 / 132;
-    const startX = Math.max(0, brandRect.left - navRect.left + Math.min(18, brandRect.width * .08));
-    let finishX = linksRect.left - navRect.left - truckWidth - 10;
-    const travelSpace = finishX - startX;
-    // If the header has no clear lane (typically narrow screens), keep the animation:
-    // let the truck pass over the navigation area rather than suppressing it.
-    if (travelSpace < 72) {
-      finishX = Math.max(startX + 72, navRect.width - truckWidth * 0.6);
-    }
+    // Begin mostly underneath the logo so the truck appears to emerge from behind it.
+    const logoRight = brandRect.right - navRect.left;
+    const emergenceX = logoRight - truckWidth * .82;
+    const clearLogoX = logoRight + 10;
+    // The journey deliberately crosses the nav links and exits beyond the header's right edge.
+    const outsideRight = navRect.width + truckWidth + 24;
+    const outsideLeft = -truckWidth - 24;
+    const returnUnderLogoX = Math.max(0, brandRect.left - navRect.left + brandRect.width * .18);
 
     Object.assign(truck.style, {
       width: truckWidth + 'px',
       height: truckHeight + 'px',
       top: '50%',
       left: '0',
-      transform: 'translate3d(' + startX + 'px,-50%,0)',
-      opacity: '1'
+      transformOrigin: '50% 50%',
+      transform: 'translate3d(' + emergenceX + 'px,calc(-50% + 0px),0) scale(.34)',
+      opacity: '.22'
     });
 
-    const outsideLeft = -navRect.left - truckWidth - 8;
-    const travelDuration = Math.min(2100, Math.max(1050, travelSpace * 5.2));
-    const outward = truck.animate([
-      { transform: 'translate3d(' + startX + 'px,-50%,0)' },
-      { transform: 'translate3d(' + finishX + 'px,-50%,0)' }
-    ], { duration: travelDuration, easing: 'cubic-bezier(.42,0,.58,1)', fill: 'forwards' });
+    const transform = (x, y, scale) =>
+      'translate3d(' + x + 'px,calc(-50% + ' + y + 'px),0) scale(' + scale + ')';
 
-    outward.finished.then(() => new Promise(resolve => window.setTimeout(resolve, 220)))
+    const emerge = truck.animate([
+      { transform: transform(emergenceX, 0, .34), opacity: .22, offset: 0 },
+      { transform: transform(emergenceX + 12, -2, .48), opacity: .42, offset: .28 },
+      { transform: transform(clearLogoX - 8, 1, .82), opacity: .82, offset: .72 },
+      { transform: transform(clearLogoX, 0, 1), opacity: 1, offset: 1 }
+    ], { duration: 1050, easing: 'cubic-bezier(.2,.72,.25,1)', fill: 'forwards' });
+
+    emerge.finished
       .then(() => truck.animate([
-        { transform: 'translate3d(' + outsideLeft + 'px,-50%,0)' },
-        { transform: 'translate3d(' + startX + 'px,-50%,0)' }
-      ], { duration: travelDuration, easing: 'cubic-bezier(.42,0,.58,1)', fill: 'forwards' }).finished)
+        { transform: transform(clearLogoX, 0, 1) },
+        { transform: transform(linksRect.left - navRect.left, -2, 1) },
+        { transform: transform((linksRect.right - navRect.left) + truckWidth * .42, 2, 1) },
+        { transform: transform(outsideRight, 0, 1) }
+      ], { duration: 1900, easing: 'linear', fill: 'forwards' }).finished)
+      .then(() => new Promise(resolve => window.setTimeout(resolve, 180)))
+      .then(() => truck.animate([
+        { transform: transform(outsideLeft, 0, 1), opacity: 1, offset: 0 },
+        { transform: transform(outsideLeft * .52, -12, .98), opacity: 1, offset: .22 },
+        { transform: transform(returnUnderLogoX + truckWidth * .55, 10, .82), opacity: .96, offset: .58 },
+        { transform: transform(returnUnderLogoX + truckWidth * .2, -7, .58), opacity: .78, offset: .78 },
+        { transform: transform(returnUnderLogoX, 0, .3), opacity: .25, offset: 1 }
+      ], { duration: 2050, easing: 'cubic-bezier(.38,0,.25,1)', fill: 'forwards' }).finished)
       .then(() => truck.remove())
       .catch(() => truck.remove());
   };
 
-  // Wait for the logo and header fonts/assets to settle before measuring the clear travel lane.
   const logoImage = brand.querySelector('img');
   if (logoImage && !logoImage.complete) {
     logoImage.addEventListener('load', () => window.requestAnimationFrame(runJourney), { once: true });

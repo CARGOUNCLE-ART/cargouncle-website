@@ -411,15 +411,16 @@ body:not(.home-page) .header{background:rgba(255,248,245,.96)!important}
 @media(max-width:760px){#faq-page .faq-help-button{width:max-content;}}
 
 
-/* One-shot logistics-blue truck animation in the shared header's clear lane. */
+/* Shared header truck: stays behind the logo but rides above nav links. */
 header.header .nav.cu-global-nav{position:relative!important;overflow:visible!important}
+header.header .nav .brand{position:relative;z-index:12}
 header.header .nav .cu-nav-truck{
   position:absolute;
   display:block;
-  z-index:5;
+  z-index:10;
   pointer-events:none;
   line-height:0;
-  will-change:transform;
+  will-change:transform,opacity;
 }
 header.header .nav .cu-nav-truck svg{
   display:block;
