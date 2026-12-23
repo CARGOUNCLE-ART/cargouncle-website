@@ -841,3 +841,15 @@
     transform-origin:right bottom!important;
   }
 }
+
+
+/* Quote card: apply 50% transparency to the panel background only; keep all text and controls fully opaque. */
+@media(min-width:761px){
+  .home-page .quote-preview-card{
+    background-color:rgba(255,248,245,.5)!important;
+    opacity:1!important;
+  }
+  .home-page .quote-preview-card > *{
+    opacity:1!important;
+  }
+}
