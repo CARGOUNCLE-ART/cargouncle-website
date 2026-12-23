@@ -383,6 +383,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const runJourney = () => {
     const navRect = headerNav.getBoundingClientRect();
     const brandRect = brand.getBoundingClientRect();
+    const logoImage = brand.querySelector('img');
+    const logoRect = (logoImage || brand).getBoundingClientRect();
     const wordmarkRect = wordmark?.getBoundingClientRect();
     const linksRect = desktopLinks && getComputedStyle(desktopLinks).display !== 'none'
       ? desktopLinks.getBoundingClientRect()
@@ -403,7 +405,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const wordmarkPass = wordmarkCenter - truckWidth * .45;
     const rightExit = navRect.width + truckWidth + 30;
     const leftEntry = -truckWidth - 30;
-    const returnUnderLogo = Math.max(0, brandRect.left - navRect.left + brandRect.width * .2);
+    const returnUnderLogo = Math.max(0, logoRect.left - navRect.left + logoRect.width / 2 - truckWidth / 2);
 
     Object.assign(truck.style, {
       width: truckWidth + 'px',
@@ -436,9 +438,9 @@ document.addEventListener('DOMContentLoaded', () => {
       .then(() => new Promise(resolve => window.setTimeout(resolve, 160)))
       .then(() => truck.animate([
         { ...frame(leftEntry, 1, 1), offset: 0 },
-        { ...frame(returnUnderLogo - truckWidth * .2, 1, 1), offset: .72 },
-        { ...frame(returnUnderLogo + 4, .76, .78), offset: .88 },
-        { ...frame(returnUnderLogo, .38, .18), offset: 1 }
+        { ...frame(returnUnderLogo - truckWidth * .35, 1, 1), offset: .68 },
+        { ...frame(returnUnderLogo, .62, .72), offset: .84 },
+        { ...frame(returnUnderLogo, .24, .04), offset: 1 }
       ], { duration: 2850, easing: 'cubic-bezier(.42,0,.2,1)', fill: 'forwards' }).finished)
       .then(() => truck.remove())
       .catch(() => truck.remove());
