@@ -348,7 +348,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 /* Homepage FAQ interaction: hover on pointer devices, tap on touch devices. */
 document.addEventListener('DOMContentLoaded', () => {
-  const faqItems = Array.from(document.querySelectorAll('#homepage-faqs .homepage-faq-item'));
+  const faqItems = Array.from(document.querySelectorAll('#homepage-faqs .homepage-faq-item, #faq-page .homepage-faq-item'));
   const hoverDevice = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   faqItems.forEach(item => {
     if (hoverDevice) {
