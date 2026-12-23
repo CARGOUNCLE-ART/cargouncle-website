@@ -371,7 +371,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const wordmark = headerNav?.querySelector(':scope > .header-wordmark');
   const desktopLinks = headerNav?.querySelector(':scope > nav');
   const dropdown = headerNav?.querySelector(':scope > .nav-dropdown');
-  if (!headerNav || !brand || headerNav.querySelector('.cu-nav-truck')) return;
+  if (!headerNav || !brand || !wordmark || headerNav.querySelector('.cu-nav-truck')) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const truck = document.createElement('div');
@@ -383,63 +383,83 @@ document.addEventListener('DOMContentLoaded', () => {
   const runJourney = () => {
     const navRect = headerNav.getBoundingClientRect();
     const brandRect = brand.getBoundingClientRect();
-    const wordmarkRect = wordmark?.getBoundingClientRect();
+    const logoImage = brand.querySelector('img');
+    const logoRect = (logoImage || brand).getBoundingClientRect();
+    const wordmarkRect = wordmark.getBoundingClientRect();
     const linksRect = desktopLinks && getComputedStyle(desktopLinks).display !== 'none'
       ? desktopLinks.getBoundingClientRect()
       : dropdown?.getBoundingClientRect();
-    if (!linksRect || !navRect.width || !brandRect.width) {
+    if (!linksRect || !navRect.width || !logoRect.width || !wordmarkRect.width) {
       truck.remove();
       return;
     }
 
     const truckWidth = Math.min(112, Math.max(76, navRect.height * 1.48));
     const truckHeight = truckWidth * 58 / 132;
-    const logoRight = brandRect.right - navRect.left;
-    const logoStart = Math.max(0, brandRect.left - navRect.left + brandRect.width * .22);
-    const logoReveal = logoRight - truckWidth * .3;
-    const wordmarkCenter = wordmarkRect
-      ? wordmarkRect.left - navRect.left + wordmarkRect.width / 2
-      : (logoRight + linksRect.left - navRect.left) / 2;
-    const wordmarkPass = wordmarkCenter - truckWidth * .45;
-    const rightExit = navRect.width + truckWidth + 30;
-    const leftEntry = -truckWidth - 30;
-    const returnUnderLogo = Math.max(0, brandRect.left - navRect.left + brandRect.width * .2);
+    const logoStart = Math.max(0, logoRect.left - navRect.left + logoRect.width * .28);
+    const logoExit = logoRect.right - navRect.left + truckWidth * .48;
+    const wordmarkCenter = wordmarkRect.left - navRect.left + wordmarkRect.width / 2;
+    const wordmarkEntry = wordmarkRect.left - navRect.left - truckWidth * .82;
+    const rightExit = navRect.width + truckWidth + 32;
+    const leftEntry = -truckWidth - 32;
 
     Object.assign(truck.style, {
       width: truckWidth + 'px',
       height: truckHeight + 'px',
       top: '50%',
       left: '0',
+      zIndex: '5',
       transformOrigin: '50% 50%',
-      transform: 'translate3d(' + logoStart + 'px,-50%,0) scale(.38)',
-      opacity: '.18'
+      transform: 'translate3d(' + logoStart + 'px,-50%,0) scale(.36)',
+      opacity: '1'
     });
 
-    const frame = (x, scale, opacity) => ({
-      transform: 'translate3d(' + x + 'px,-50%,0) scale(' + scale + ')',
-      opacity
+    const frame = (x, scale) => ({
+      transform: 'translate3d(' + x + 'px,-50%,0) scale(' + scale + ')'
     });
 
-    // The logo and wordmark sit above the truck, creating a natural masked passage.
-    // A single continuous outbound animation avoids visible stops between segments.
-    const outbound = truck.animate([
-      { ...frame(logoStart, .38, .18), offset: 0 },
-      { ...frame(logoStart + 5, .46, .34), offset: .12 },
-      { ...frame(logoReveal - 18, .82, .88), offset: .32 },
-      { ...frame(logoReveal, 1, 1), offset: .39 },
-      { ...frame(wordmarkPass, 1, 1), offset: .68 },
-      { ...frame(navRect.width - truckWidth * .35, 1, 1), offset: .88 },
-      { ...frame(rightExit, 1, 1), offset: 1 }
-    ], { duration: 3300, easing: 'linear', fill: 'forwards' });
+    // Phase 1: emerge from behind the logo. The logo remains above the truck.
+    const emerge = truck.animate([
+      { ...frame(logoStart, .36) },
+      { ...frame(logoStart + 8, .52) },
+      { ...frame(logoExit, 1) }
+    ], { duration: 1250, easing: 'cubic-bezier(.22,.72,.24,1)', fill: 'forwards' });
 
-    outbound.finished
-      .then(() => new Promise(resolve => window.setTimeout(resolve, 160)))
-      .then(() => truck.animate([
-        { ...frame(leftEntry, 1, 1), offset: 0 },
-        { ...frame(returnUnderLogo - truckWidth * .2, 1, 1), offset: .72 },
-        { ...frame(returnUnderLogo + 4, .76, .78), offset: .88 },
-        { ...frame(returnUnderLogo, .38, .18), offset: 1 }
-      ], { duration: 2850, easing: 'cubic-bezier(.42,0,.2,1)', fill: 'forwards' }).finished)
+    // Phase 2: once clear of the logo, ride above every navigation element.
+    emerge.finished
+      .then(() => {
+        truck.style.zIndex = '40';
+        return truck.animate([
+          { ...frame(logoExit, 1) },
+          { ...frame(wordmarkCenter - truckWidth / 2, 1) },
+          { ...frame(linksRect.right - navRect.left + truckWidth * .25, 1) },
+          { ...frame(rightExit, 1) }
+        ], { duration: 2700, easing: 'linear', fill: 'forwards' }).finished;
+      })
+      .then(() => new Promise(resolve => window.setTimeout(resolve, 140)))
+      // Phase 3: return from the left above the logo and all navigation.
+      // Switch behind the wordmark as soon as the truck reaches its left edge,
+      // then move only far enough underneath it to become fully concealed.
+      .then(() => {
+        truck.style.zIndex = '40';
+        const wordmarkEdge = wordmarkRect.left - navRect.left;
+        const concealStart = wordmarkEdge - truckWidth;
+        return truck.animate([
+          { ...frame(leftEntry, 1) },
+          { ...frame(concealStart, 1) }
+        ], { duration: 2050, easing: 'linear', fill: 'forwards' }).finished;
+      })
+      .then(() => {
+        truck.style.zIndex = '5';
+        const concealedPosition = Math.min(
+          wordmarkRect.right - navRect.left - truckWidth,
+          wordmarkRect.left - navRect.left + truckWidth * 0.65
+        );
+        return truck.animate([
+          { ...frame(wordmarkRect.left - navRect.left - truckWidth, 1) },
+          { ...frame(concealedPosition, 1) }
+        ], { duration: 260, easing: 'linear', fill: 'forwards' }).finished;
+      })
       .then(() => truck.remove())
       .catch(() => truck.remove());
   };
@@ -452,7 +472,7 @@ document.addEventListener('DOMContentLoaded', () => {
           logoImage.addEventListener('error', resolve, { once: true });
         })
       : Promise.resolve(),
-    wordmark && !wordmark.complete
+    !wordmark.complete
       ? new Promise(resolve => {
           wordmark.addEventListener('load', resolve, { once: true });
           wordmark.addEventListener('error', resolve, { once: true });
