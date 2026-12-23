@@ -497,17 +497,19 @@
 }
 
 
-/* Homepage quote card transparency: one authoritative desktop rule; preserve the existing mobile appearance. */
+/* Homepage quote card: visible glass effect so the hero image shows through. */
 @media(min-width:761px){
   .home-page .quote-preview-card{
-    background-color:rgba(255,248,245,.5)!important;
+    background:rgba(255,248,245,.28)!important;
     background-image:none!important;
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
     opacity:1!important;
   }
 }
 @media(max-width:760px){
   .home-page .quote-preview-card{
-    background-color:rgba(255,248,245,.7)!important;
+    background:rgba(255,248,245,.7)!important;
   }
 }
 
