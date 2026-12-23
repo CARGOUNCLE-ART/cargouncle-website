@@ -421,7 +421,8 @@ document.addEventListener('DOMContentLoaded', () => {
       zIndex: isPhoneLayout ? '40' : '5',
       transformOrigin: '50% 50%',
       transform: 'translate3d(' + logoStart + 'px,-50%,0) scale(.36)',
-      opacity: '1'
+      opacity: '1',
+      visibility: 'visible'
     });
 
     const frame = (x, scale) => ({
