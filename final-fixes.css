@@ -497,15 +497,17 @@
 }
 
 
-/* Homepage quote card: 50% background opacity on desktop and laptop; retain 70% on mobile */
+/* Homepage quote card transparency: one authoritative desktop rule; preserve the existing mobile appearance. */
 @media(min-width:761px){
   .home-page .quote-preview-card{
-    background:rgba(255,248,245,.50)!important;
+    background-color:rgba(255,248,245,.5)!important;
+    background-image:none!important;
+    opacity:1!important;
   }
 }
 @media(max-width:760px){
   .home-page .quote-preview-card{
-    background:rgba(255,248,245,.70)!important;
+    background-color:rgba(255,248,245,.7)!important;
   }
 }
 
@@ -842,16 +844,3 @@
   }
 }
 
-
-/* Hero quote card: set 50% transparency on the card surface only. Keep all child content fully opaque. */
-@media(min-width:761px){
-  .home-page .quote-preview-card{
-    background:rgba(255,248,245,.5)!important;
-  }
-  .home-page .quote-preview-card h2,
-  .home-page .quote-preview-card p,
-  .home-page .quote-preview-card .quote-open-btn,
-  .home-page .quote-preview-card small{
-    opacity:1!important;
-  }
-}
