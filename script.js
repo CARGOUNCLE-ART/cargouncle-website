@@ -403,12 +403,22 @@ document.addEventListener('DOMContentLoaded', () => {
     const rightExit = navRect.width + truckWidth + 32;
     const leftEntry = -truckWidth - 32;
 
+    const isPhoneLayout = window.matchMedia('(max-width: 760px)').matches;
+    // On narrow headers, keep the logo above the truck but place the wordmark
+    // below it during emergence. The logo and wordmark can overlap horizontally
+    // on phones, so a single shared brand layer makes the truck appear to pop
+    // from behind the wordmark when its z-index changes after emergence.
+    if (isPhoneLayout) {
+      brand.style.zIndex = '50';
+      wordmark.style.zIndex = '30';
+    }
+
     Object.assign(truck.style, {
       width: truckWidth + 'px',
       height: truckHeight + 'px',
       top: '50%',
       left: '0',
-      zIndex: '5',
+      zIndex: isPhoneLayout ? '40' : '5',
       transformOrigin: '50% 50%',
       transform: 'translate3d(' + logoStart + 'px,-50%,0) scale(.36)',
       opacity: '1'
