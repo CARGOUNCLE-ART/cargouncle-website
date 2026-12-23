@@ -395,11 +395,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const truckWidth = Math.min(112, Math.max(76, navRect.height * 1.48));
     const truckHeight = truckWidth * 58 / 132;
     const startX = Math.max(0, brandRect.left - navRect.left + Math.min(18, brandRect.width * .08));
-    const finishX = linksRect.left - navRect.left - truckWidth - 10;
+    let finishX = linksRect.left - navRect.left - truckWidth - 10;
     const travelSpace = finishX - startX;
+    // If the header has no clear lane (typically narrow screens), keep the animation:
+    // let the truck pass over the navigation area rather than suppressing it.
     if (travelSpace < 72) {
-      truck.remove();
-      return;
+      finishX = Math.max(startX + 72, navRect.width - truckWidth * 0.6);
     }
 
     Object.assign(truck.style, {
