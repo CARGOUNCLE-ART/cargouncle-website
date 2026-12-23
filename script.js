@@ -437,23 +437,20 @@ document.addEventListener('DOMContentLoaded', () => {
         ], { duration: 2700, easing: 'linear', fill: 'forwards' }).finished;
       })
       .then(() => new Promise(resolve => window.setTimeout(resolve, 140)))
-      // Phase 3: return from the left, above the nav, then slip behind the central wordmark.
+      // Phase 3: return from the left and remain above every nav element,
+      // including the wordmark, until the truck reaches the wordmark's exact centre.
       .then(() => {
         truck.style.zIndex = '40';
         return truck.animate([
           { ...frame(leftEntry, 1) },
-          { ...frame(wordmarkEntry - 70, 1) }
+          { ...frame(wordmarkCenter - truckWidth / 2, 1) }
         ], { duration: 2050, easing: 'linear', fill: 'forwards' }).finished;
       })
       .then(() => {
-        // Drop below the wordmark before the truck reaches it; it is concealed, not faded.
+        // Conceal it only at the centre point. No fade and no further movement.
         truck.style.zIndex = '5';
-        return truck.animate([
-          { ...frame(wordmarkEntry - 70, 1) },
-          { ...frame(wordmarkCenter - truckWidth / 2, 1) }
-        ], { duration: 520, easing: 'cubic-bezier(.3,0,.2,1)', fill: 'forwards' }).finished;
+        truck.remove();
       })
-      .then(() => truck.remove())
       .catch(() => truck.remove());
   };
 
