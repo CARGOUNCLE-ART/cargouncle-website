@@ -434,7 +434,7 @@ document.addEventListener('DOMContentLoaded', () => {
           { ...frame(wordmarkCenter - truckWidth / 2, 1) },
           { ...frame(linksRect.right - navRect.left + truckWidth * .25, 1) },
           { ...frame(rightExit, 1) }
-        ], { duration: 2700, easing: 'linear', fill: 'forwards' }).finished;
+        ], { duration: 1900, easing: 'linear', fill: 'forwards' }).finished;
       })
       .then(() => new Promise(resolve => window.setTimeout(resolve, 140)))
       // Phase 3: return from the left above the logo and all navigation.
@@ -447,7 +447,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return truck.animate([
           { ...frame(leftEntry, 1) },
           { ...frame(concealStart, 1) }
-        ], { duration: 2050, easing: 'linear', fill: 'forwards' }).finished;
+        ], { duration: 1450, easing: 'linear', fill: 'forwards' }).finished;
       })
       .then(() => {
         truck.style.zIndex = '5';
@@ -458,7 +458,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return truck.animate([
           { ...frame(wordmarkRect.left - navRect.left - truckWidth, 1) },
           { ...frame(concealedPosition, 1) }
-        ], { duration: 260, easing: 'linear', fill: 'forwards' }).finished;
+        ], { duration: 180, easing: 'linear', fill: 'forwards' }).finished;
       })
       .then(() => truck.remove())
       .catch(() => truck.remove());
