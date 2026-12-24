@@ -117,7 +117,6 @@ if(navWrap){
     const a=document.createElement('a');
     a.href=url;
     a.textContent=label;
-    if(label==='Track Your Shipment')a.className='tracking-nav-link';
     panel.appendChild(a);
   });
   dropdown.append(menu,panel);
