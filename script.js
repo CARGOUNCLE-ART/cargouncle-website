@@ -505,7 +505,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const dialog = document.createElement('dialog');
   dialog.className = 'service-popover';
   dialog.setAttribute('aria-labelledby', 'service-popover-title');
-  dialog.innerHTML = '<button class="service-popover-close" type="button" aria-label="Close service details">×</button><div class="service-popover-content"><h2 id="service-popover-title"></h2><p class="service-popover-description"></p><a class="service-popover-link" href="/contact.html">Get a Quote →</a></div>';
+  dialog.innerHTML = '<button class="service-popover-close" type="button" aria-label="Close service details">×</button><div class="service-popover-content"><h2 id="service-popover-title"></h2><div class="service-popover-description"></div><a class="service-popover-link" href="/contact.html">Get a Quote →</a></div>';
   document.body.appendChild(dialog);
 
   const title = dialog.querySelector('#service-popover-title');
@@ -522,11 +522,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const openDialog = tile => {
     const heading = tile.querySelector('h2,h3');
-    const copy = tile.querySelector('p');
-    if (!heading) return;
+    const detailTemplate = tile.querySelector('template.service-card-detail');
+    if (!heading || !detailTemplate) return;
     activeTile = tile;
     title.textContent = heading.textContent.trim();
-    description.textContent = copy ? copy.textContent.trim() : '';
+    description.replaceChildren(detailTemplate.content.cloneNode(true));
     if (!dialog.open) dialog.showModal();
     closeButton.focus();
   };
