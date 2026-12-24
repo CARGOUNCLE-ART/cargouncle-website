@@ -361,7 +361,7 @@ body:not(.home-page) .header{background:rgba(255,248,245,.96)!important}
 .service-popover-description{font-size:14px;line-height:1.55;color:#5f3e51;margin:0 0 18px;}
 .service-popover-link{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 16px;border:1px solid #5f3e51;border-radius:7px;background:#5f3e51;color:#fbebe1;font-size:13px;font-weight:800;text-decoration:none;}
 .service-popover-link:hover,.service-popover-link:focus-visible{background:transparent;color:#5f3e51;}
-.service-popover-close{position:absolute;top:10px;right:12px;width:30px;height:30px;border:0;border-radius:50%;background:transparent;color:#5f3e51;font-size:25px;line-height:1;cursor:pointer;}
+.service-popover-close{position:absolute;top:10px;right:12px;width:30px;height:30px;border:0;border-radius:50%;background:transparent;color:#5f3e51;font-size:25px;line-height:1;cursor:pointer;}.service-popover-close-label{display:none;}
 .quick-service-grid>a{cursor:pointer;}
 @media(prefers-reduced-motion:reduce){.service-popover[open]{animation:none;}}
 
@@ -480,4 +480,11 @@ header.header .nav .cu-nav-truck svg{
  .service-popover.services-page-detail{width:calc(100vw - 28px);max-width:calc(100vw - 28px);max-height:calc(100dvh - 28px);padding:26px 20px 22px}
  .service-popover.services-page-detail .service-popover-description{column-count:1;column-rule:0;column-gap:0}
  .service-popover.services-page-detail .service-popover-description p{line-height:1.55}
+ /* Mobile-only dialog stability and a clearly visible close control. */
+ .service-popover.services-page-detail{padding:64px 20px 22px;transform:none;zoom:1}
+ .service-popover.services-page-detail[open]{animation:service-page-mobile-in .18s ease-out both}
+ .service-popover.services-page-detail .service-popover-close{position:absolute;top:12px;right:12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;width:auto;min-width:76px;height:38px;padding:0 12px;border:1px solid #5f3e51;border-radius:8px;background:#5f3e51;color:#fff8f5;font-size:14px;font-weight:700;line-height:1}
+ .service-popover.services-page-detail .service-popover-close-icon{font-size:19px;line-height:1}
+ .service-popover.services-page-detail .service-popover-close-label{display:inline}
 }
+@keyframes service-page-mobile-in{from{opacity:0}to{opacity:1}}
