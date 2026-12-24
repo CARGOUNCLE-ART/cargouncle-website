@@ -503,7 +503,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!tiles.length) return;
 
   const dialog = document.createElement('dialog');
-  dialog.className = 'service-popover';
+  dialog.className = 'service-popover services-page-detail';
   dialog.setAttribute('aria-labelledby', 'service-popover-title');
   dialog.innerHTML = '<button class="service-popover-close" type="button" aria-label="Close service details">×</button><div class="service-popover-content"><h2 id="service-popover-title"></h2><div class="service-popover-description"></div><a class="service-popover-link" href="/contact.html">Get a Quote →</a></div>';
   document.body.appendChild(dialog);
