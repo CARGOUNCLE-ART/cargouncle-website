@@ -463,3 +463,17 @@ header.header .nav .cu-nav-truck svg{
 .services-hub .service-card:hover,
 .services-hub .service-card:focus-visible{transform:translateY(-4px);border-color:rgba(95,62,81,.38);box-shadow:0 16px 32px rgba(95,62,81,.13);outline:none}
 
+
+
+/* Services page long-form detail content inside the existing animated service dialog. */
+.services-hub .service-popover{width:min(680px,calc(100vw - 32px));max-height:calc(100dvh - 32px);height:auto;overflow-y:auto;overscroll-behavior:contain}
+.services-hub .service-popover-content{height:auto;min-height:0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0}
+.services-hub .service-popover h2{margin:0 38px 18px 0}
+.services-hub .service-popover-description{display:block;margin:0 0 22px;overflow-wrap:anywhere}
+.services-hub .service-popover-description p{margin:0 0 14px;color:#5f3e51;line-height:1.65}
+.services-hub .service-popover-description h3{margin:20px 0 10px;color:#5f3e51;font-size:16px;line-height:1.35}
+.services-hub .service-popover-description ul{margin:0 0 18px;padding-left:22px;color:#5f3e51}
+.services-hub .service-popover-description li{margin:0 0 7px;line-height:1.55}
+.services-hub .service-popover-description p:last-child{margin-bottom:0}
+.services-hub .service-popover-link{align-self:flex-start;flex:none;margin-top:0}
+@media(max-width:600px){.services-hub .service-popover{padding:26px 20px 22px}.services-hub .service-popover-description p{line-height:1.55}}
