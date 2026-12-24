@@ -444,3 +444,27 @@ header.header .nav .cu-nav-truck svg{
 @media(prefers-reduced-motion:reduce){
   header.header .nav .cu-nav-truck{display:none!important}
 }
+
+
+/* Services hub redesign: warm neutral palette and content-sized interactive cards. */
+.services-hub{background:#fff8f5;color:#5f3e51}
+.services-hub .section-head h1,
+.services-hub .section-head p,
+.services-hub .service-card h2,
+.services-hub .service-card p,
+.services-hub .service-card a{color:#5f3e51}
+.services-hub .section-head span{display:none}
+.services-hub .services-grid{align-items:stretch}
+.services-hub .service-card{height:auto;min-height:0;align-self:stretch;display:flex;align-items:stretch;cursor:pointer;background:#fff8f5;border:1px solid rgba(95,62,81,.16);box-shadow:0 8px 22px rgba(95,62,81,.07);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.services-hub .service-card>div{display:flex;flex-direction:column;align-items:flex-start;width:100%;padding:20px}
+.services-hub .service-card h2{margin:0 0 14px}
+.services-hub .service-card p{min-height:0;margin:0 0 18px}
+.services-hub .service-card a{margin-top:auto}
+.services-hub .service-card:hover,
+.services-hub .service-card:focus-visible{transform:translateY(-4px);border-color:rgba(95,62,81,.38);box-shadow:0 16px 32px rgba(95,62,81,.13);outline:none}
+
+/* Reuse the homepage quick-service dialog; let its height follow its content. */
+.service-popover{width:min(420px,calc(100vw - 32px));height:auto;min-height:0;max-height:calc(100dvh - 32px);overflow-y:auto;box-sizing:border-box}
+.service-popover-content{height:auto;min-height:0;justify-content:flex-start}
+.service-popover-description{overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){.services-hub .service-card{transition:none}}
