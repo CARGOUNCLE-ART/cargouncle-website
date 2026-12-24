@@ -456,7 +456,8 @@ header.header .nav .cu-nav-truck svg{
 .services-hub .section-head span{display:none}
 .services-hub .services-grid{align-items:stretch}
 .services-hub .service-card,
-.services-hub .service-band-card{height:auto;min-height:0;align-self:stretch;display:flex;align-items:stretch;cursor:pointer;background:#fff8f5;border:1px solid rgba(95,62,81,.16);box-shadow:0 8px 22px rgba(95,62,81,.07);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.services-hub .service-band-card,
+.home-page .service-band-card{height:auto;min-height:0;align-self:stretch;display:flex;align-items:stretch;cursor:pointer;background:#fff8f5;border:1px solid rgba(95,62,81,.16);box-shadow:0 8px 22px rgba(95,62,81,.07);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
 .services-hub .service-card>div{display:flex;flex-direction:column;align-items:flex-start;width:100%;padding:20px}
 .services-hub .service-card h2{margin:0 0 14px}
 .services-hub .service-card p{min-height:0;margin:0 0 18px}
