@@ -845,23 +845,3 @@
     transform-origin:right bottom!important;
   }
 }
-
-
-
-/* Navigation dropdown: make shipment tracking easy to identify on every page. */
-.nav-dropdown-panel a.tracking-nav-link{
-  display:flex!important;
-  align-items:center!important;
-  gap:9px!important;
-  margin:4px 8px 8px!important;
-  padding:12px 15px!important;
-  border-radius:7px!important;
-  background:#381932!important;
-  color:#fff8f5!important;
-  font-weight:700!important;
-}
-.nav-dropdown-panel a.tracking-nav-link:hover,
-.nav-dropdown-panel a.tracking-nav-link:focus-visible{
-  background:#5f3e51!important;
-  color:#fff8f5!important;
-}
