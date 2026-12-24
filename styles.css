@@ -465,19 +465,19 @@ header.header .nav .cu-nav-truck svg{
 
 
 
-/* Services page detail dialog: wider landscape layout with compact two-column copy. */
-.services-hub .service-popover{width:min(960px,calc(100vw - 48px));max-width:calc(100vw - 48px);max-height:calc(100dvh - 64px);height:fit-content;padding:28px 34px;overflow-y:auto;overscroll-behavior:contain}
-.services-hub .service-popover-content{height:auto;min-height:0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0}
-.services-hub .service-popover h2{margin:0 42px 16px 0;font-size:25px}
-.services-hub .service-popover-description{display:block;margin:0 0 18px;overflow-wrap:anywhere;column-count:2;column-gap:36px;column-rule:1px solid rgba(95,62,81,.14)}
-.services-hub .service-popover-description p{margin:0 0 12px;color:#5f3e51;line-height:1.52;break-inside:avoid}
-.services-hub .service-popover-description h3{margin:14px 0 8px;color:#5f3e51;font-size:15px;line-height:1.3;break-after:avoid}
-.services-hub .service-popover-description ul{margin:0 0 14px;padding-left:20px;color:#5f3e51;break-inside:avoid}
-.services-hub .service-popover-description li{margin:0 0 5px;line-height:1.42}
-.services-hub .service-popover-description p:last-child{margin-bottom:0}
-.services-hub .service-popover-link{align-self:flex-start;flex:none;margin-top:0}
+/* Services-page dialog: explicit class because the dialog is appended directly to body. */
+.service-popover.services-page-detail{width:min(960px,calc(100vw - 48px));max-width:calc(100vw - 48px);max-height:calc(100dvh - 64px);height:fit-content;padding:28px 34px;overflow-y:auto;overscroll-behavior:contain}
+.service-popover.services-page-detail .service-popover-content{height:auto;min-height:0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0}
+.service-popover.services-page-detail h2{margin:0 42px 16px 0;font-size:25px}
+.service-popover.services-page-detail .service-popover-description{display:block;margin:0 0 18px;overflow-wrap:anywhere;column-count:2;column-gap:36px;column-rule:1px solid rgba(95,62,81,.14)}
+.service-popover.services-page-detail .service-popover-description p{margin:0 0 12px;color:#5f3e51;line-height:1.52;break-inside:avoid}
+.service-popover.services-page-detail .service-popover-description h3{margin:14px 0 8px;color:#5f3e51;font-size:15px;line-height:1.3;break-after:avoid}
+.service-popover.services-page-detail .service-popover-description ul{margin:0 0 14px;padding-left:20px;color:#5f3e51;break-inside:avoid}
+.service-popover.services-page-detail .service-popover-description li{margin:0 0 5px;line-height:1.42}
+.service-popover.services-page-detail .service-popover-description p:last-child{margin-bottom:0}
+.service-popover.services-page-detail .service-popover-link{align-self:flex-start;flex:none;margin-top:0}
 @media(max-width:700px){
- .services-hub .service-popover{width:calc(100vw - 28px);max-width:calc(100vw - 28px);max-height:calc(100dvh - 28px);padding:26px 20px 22px}
- .services-hub .service-popover-description{column-count:1;column-rule:0;column-gap:0}
- .services-hub .service-popover-description p{line-height:1.55}
+ .service-popover.services-page-detail{width:calc(100vw - 28px);max-width:calc(100vw - 28px);max-height:calc(100dvh - 28px);padding:26px 20px 22px}
+ .service-popover.services-page-detail .service-popover-description{column-count:1;column-rule:0;column-gap:0}
+ .service-popover.services-page-detail .service-popover-description p{line-height:1.55}
 }
