@@ -444,3 +444,32 @@ header.header .nav .cu-nav-truck svg{
 @media(prefers-reduced-motion:reduce){
   header.header .nav .cu-nav-truck{display:none!important}
 }
+
+
+/* Services hub redesign: warm neutral palette and content-sized interactive cards. */
+.services-hub{background:#fff8f5;color:#5f3e51}
+.services-hub .section-head h1,
+.services-hub .section-head p,
+.services-hub .service-card h2,
+.services-hub .service-card p,
+.services-hub .service-card a{color:#5f3e51}
+.services-hub .section-head span{display:none}
+.services-hub .services-grid{align-items:stretch}
+.services-hub .service-card,
+.services-hub .service-band-card{height:auto;min-height:0;align-self:stretch;display:flex;align-items:stretch;cursor:pointer;background:#fff8f5;border:1px solid rgba(95,62,81,.16);box-shadow:0 8px 22px rgba(95,62,81,.07);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.services-hub .service-card>div{display:flex;flex-direction:column;align-items:flex-start;width:100%;padding:20px}
+.services-hub .service-card h2{margin:0 0 14px}
+.services-hub .service-card p{min-height:0;margin:0 0 18px}
+.services-hub .service-card a{margin-top:auto}
+.services-hub .service-card:hover,
+.services-hub .service-card:focus-visible{transform:translateY(-4px);border-color:rgba(95,62,81,.38);box-shadow:0 16px 32px rgba(95,62,81,.13);outline:none}
+.service-detail-backdrop{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;background:rgba(31,20,29,.48);opacity:0;visibility:hidden;transition:opacity .24s ease,visibility .24s ease}
+.service-detail-backdrop.is-open{opacity:1;visibility:visible}
+.service-detail-card{position:relative;width:min(560px,100%);max-height:calc(100vh - 48px);overflow-y:auto;height:auto;padding:34px;border:1px solid rgba(95,62,81,.2);border-radius:18px;background:#fff8f5;color:#5f3e51;box-shadow:0 24px 70px rgba(24,12,22,.25);transform:translateY(18px) scale(.97);transition:transform .24s ease}
+.service-detail-backdrop.is-open .service-detail-card{transform:translateY(0) scale(1)}
+.service-detail-card h2,.service-detail-card p,.service-detail-card a{color:#5f3e51}
+.service-detail-card h2{margin:0 38px 14px 0;font-size:clamp(24px,4vw,32px);line-height:1.2}
+.service-detail-card p{margin:0 0 24px}
+.service-detail-close{position:absolute;top:12px;right:14px;width:38px;height:38px;border:0;border-radius:50%;background:rgba(95,62,81,.09);color:#5f3e51;font-size:26px;line-height:1;cursor:pointer}
+.service-detail-quote{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:8px;background:#5f3e51;color:#fff8f5!important;font-weight:800}
+@media(prefers-reduced-motion:reduce){.services-hub .service-card,.service-detail-backdrop,.service-detail-card{transition:none}}
