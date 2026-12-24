@@ -493,3 +493,149 @@ document.addEventListener('DOMContentLoaded', () => {
   ]);
   waitForImages.then(() => window.requestAnimationFrame(() => window.requestAnimationFrame(runJourney)));
 });
+
+
+/* Services hub tiles: preserve direct quote links while opening the same animated detail card on tile click. */
+document.addEventListener('DOMContentLoaded', () => {
+  const hub = document.querySelector('.services-hub');
+  if (!hub) return;
+  const tiles = Array.from(hub.querySelectorAll('.service-card'));
+  if (!tiles.length) return;
+
+  const dialog = document.createElement('dialog');
+  dialog.className = 'service-popover';
+  dialog.setAttribute('aria-labelledby', 'service-popover-title');
+  dialog.innerHTML = '<button class="service-popover-close" type="button" aria-label="Close service details">×</button><div class="service-popover-content"><h2 id="service-popover-title"></h2><p class="service-popover-description"></p><a class="service-popover-link" href="/contact.html">Get a Quote →</a></div>';
+  document.body.appendChild(dialog);
+
+  const title = dialog.querySelector('#service-popover-title');
+  const description = dialog.querySelector('.service-popover-description');
+  const closeButton = dialog.querySelector('.service-popover-close');
+  let activeTile = null;
+
+  const closeDialog = () => {
+    if (!dialog.open) return;
+    dialog.close();
+    if (activeTile) activeTile.focus();
+    activeTile = null;
+  };
+
+  const openDialog = tile => {
+    const heading = tile.querySelector('h2,h3');
+    const copy = tile.querySelector('p');
+    if (!heading) return;
+    activeTile = tile;
+    title.textContent = heading.textContent.trim();
+    description.textContent = copy ? copy.textContent.trim() : '';
+    if (!dialog.open) dialog.showModal();
+    closeButton.focus();
+  };
+
+  tiles.forEach(tile => {
+    tile.addEventListener('click', event => {
+      if (event.target.closest('a')) return;
+      openDialog(tile);
+    });
+    tile.addEventListener('keydown', event => {
+      if ((event.key === 'Enter' || event.key === ' ') && !event.target.closest('a')) {
+        event.preventDefault();
+        openDialog(tile);
+      }
+    });
+  });
+
+  closeButton.addEventListener('click', closeDialog);
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) closeDialog();
+  });
+  dialog.addEventListener('close', () => {
+    if (activeTile) activeTile.focus();
+    activeTile = null;
+  });
+});
+
+/* Global interaction palette: invert only the exact plum/cream colours already used by a link or button. */
+document.addEventListener('DOMContentLoaded', () => {
+  const plum = 'rgb(95, 62, 81)';
+  const cream = 'rgb(251, 235, 225)';
+  const palette = new WeakMap();
+  const active = new WeakMap();
+
+  const cache = element => {
+    if (!element || palette.has(element)) return;
+    const style = getComputedStyle(element);
+    palette.set(element, {
+      color: style.color,
+      backgroundColor: style.backgroundColor,
+      borderColor: style.borderTopColor,
+      inlineColor: element.style.getPropertyValue('color'),
+      inlineColorPriority: element.style.getPropertyPriority('color'),
+      inlineBackground: element.style.getPropertyValue('background-color'),
+      inlineBackgroundPriority: element.style.getPropertyPriority('background-color'),
+      inlineBorder: element.style.getPropertyValue('border-color'),
+      inlineBorderPriority: element.style.getPropertyPriority('border-color')
+    });
+  };
+
+  const restore = element => {
+    const base = palette.get(element);
+    if (!base) return;
+    const restoreProperty = (property, value, priority) => {
+      if (value) element.style.setProperty(property, value, priority);
+      else element.style.removeProperty(property);
+    };
+    restoreProperty('color', base.inlineColor, base.inlineColorPriority);
+    restoreProperty('background-color', base.inlineBackground, base.inlineBackgroundPriority);
+    restoreProperty('border-color', base.inlineBorder, base.inlineBorderPriority);
+  };
+
+  const invert = element => {
+    cache(element);
+    const base = palette.get(element);
+    if (!base) return;
+    const state = active.get(element) || { pointer: false, focus: false };
+    active.set(element, state);
+    const color = base.color === plum ? cream : base.color === cream ? plum : null;
+    const background = base.backgroundColor === plum ? cream : base.backgroundColor === cream ? plum : null;
+    if (color) element.style.setProperty('color', color, 'important');
+    if (background) element.style.setProperty('background-color', background, 'important');
+    if (base.borderColor === plum) element.style.setProperty('border-color', cream, 'important');
+    if (base.borderColor === cream) element.style.setProperty('border-color', plum, 'important');
+  };
+
+  const getTarget = target => target instanceof Element ? target.closest('a,button,[role="button"]') : null;
+  document.querySelectorAll('a,button,[role="button"]').forEach(cache);
+
+  document.addEventListener('pointerover', event => {
+    const element = getTarget(event.target);
+    if (!element || element.contains(event.relatedTarget)) return;
+    const state = active.get(element) || { pointer: false, focus: false };
+    state.pointer = true;
+    active.set(element, state);
+    invert(element);
+  });
+  document.addEventListener('pointerout', event => {
+    const element = getTarget(event.target);
+    if (!element || element.contains(event.relatedTarget)) return;
+    const state = active.get(element);
+    if (!state) return;
+    state.pointer = false;
+    if (!state.focus) restore(element);
+  });
+  document.addEventListener('focusin', event => {
+    const element = getTarget(event.target);
+    if (!element) return;
+    const state = active.get(element) || { pointer: false, focus: false };
+    state.focus = true;
+    active.set(element, state);
+    invert(element);
+  });
+  document.addEventListener('focusout', event => {
+    const element = getTarget(event.target);
+    if (!element || element.contains(event.relatedTarget)) return;
+    const state = active.get(element);
+    if (!state) return;
+    state.focus = false;
+    if (!state.pointer) restore(element);
+  });
+});
