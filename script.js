@@ -71,6 +71,7 @@ if(navWrap){
     ['Contact','/contact.html']
   ];
   const menuLinks=[
+    ['Track Your Shipment','/#tracking'],
     ['Services','/services'],
     ['Areas We Serve','/areas-we-serve.html'],
     ['Blog','/blog/'],
@@ -116,6 +117,7 @@ if(navWrap){
     const a=document.createElement('a');
     a.href=url;
     a.textContent=label;
+    if(label==='Track Your Shipment')a.className='tracking-nav-link';
     panel.appendChild(a);
   });
   dropdown.append(menu,panel);
