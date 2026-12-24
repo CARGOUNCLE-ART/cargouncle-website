@@ -505,7 +505,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const dialog = document.createElement('dialog');
   dialog.className = 'service-popover services-page-detail';
   dialog.setAttribute('aria-labelledby', 'service-popover-title');
-  dialog.innerHTML = '<button class="service-popover-close" type="button" aria-label="Close service details">×</button><div class="service-popover-content"><h2 id="service-popover-title"></h2><div class="service-popover-description"></div><a class="service-popover-link" href="/contact.html">Get a Quote →</a></div>';
+  dialog.innerHTML = '<button class="service-popover-close" type="button" aria-label="Close service details"><span class="service-popover-close-icon" aria-hidden="true">×</span><span class="service-popover-close-label">Close</span></button><div class="service-popover-content"><h2 id="service-popover-title"></h2><div class="service-popover-description"></div><a class="service-popover-link" href="/contact.html">Get a Quote →</a></div>';
   document.body.appendChild(dialog);
 
   const title = dialog.querySelector('#service-popover-title');
@@ -528,7 +528,8 @@ document.addEventListener('DOMContentLoaded', () => {
     title.textContent = heading.textContent.trim();
     description.replaceChildren(detailTemplate.content.cloneNode(true));
     if (!dialog.open) dialog.showModal();
-    closeButton.focus();
+    // Avoid forcing focus/scroll on mobile; this can trigger a transient visual-viewport zoom in some browsers.
+    if (window.matchMedia('(min-width: 701px)').matches) closeButton.focus({ preventScroll: true });
   };
 
   tiles.forEach(tile => {
