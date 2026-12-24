@@ -148,15 +148,15 @@ const f=$('#quoteForm');if(f)f.onsubmit=e=>{e.preventDefault();const d=new FormD
 // Service tiles open a focused detail card instead of navigating to individual service pages.
 if(document.body.classList.contains('home-page')){
   const serviceDescriptions={
-    'Full Truckload (FTL) Transport':'Dedicated truck capacity for large shipments that need a vehicle reserved for the load.',
-    'Part Truckload (PTL) Transport':'Cost-conscious shared-truck movement for consignments that do not need a full vehicle.',
-    'Transport Services':'Pan-India road freight coordination for commercial goods and general cargo.',
-    'Packers & Movers':'Packing, loading, transportation and delivery coordination for household and business relocations.',
-    'House Shifting':'Door-to-door household relocation support, planned around your pickup, destination and belongings.',
-    'Office Shifting':'Organised office relocation support for furniture, equipment, files and workplace assets.',
-    'Household Transportation':'Transportation for household goods and personal belongings between cities across India.',
-    'Bike Transport':'Two-wheeler transportation with suitable pickup, handling and delivery coordination.',
-    'Car Transport':'Car movement between cities using suitable vehicle carriers and planned pickup and delivery.'
+    'Full Truckload (FTL) Transport':'Access dedicated truck transportation through a network of logistics partners. Find suitable FTL solutions for bulk shipments, commercial freight and regular business requirements.',
+    'Part Truckload (PTL) Transport':'Move smaller consignments without booking an entire truck. Access PTL transportation options through our network of logistics partners for flexible and cost-effective freight movement.',
+    'Transport Services':'Explore a range of goods transportation options through one platform. Connect with suitable logistics partners for commercial freight, personal shipments and intercity transportation.',
+    'Packers & Movers':'Find suitable packing, moving and transportation solutions through our network of service partners. Simplify residential and commercial relocations with coordinated logistics support.',
+    'House Shifting':'Access house shifting solutions for local and intercity relocations. Connect with suitable service partners for transporting furniture, appliances and other household belongings.',
+    'Office Shifting':'Explore office relocation and transportation solutions through our service network. Find suitable arrangements for moving furniture, equipment and other commercial assets.',
+    'Household Transportation':'Need to move household goods without a complete relocation? Access suitable transportation options for furniture, appliances and personal belongings across destinations.',
+    'Bike Transport':'Find suitable bike transportation options for moving motorcycles and scooters between cities. Connect with logistics partners for convenient two-wheeler relocation.',
+    'Car Transport':'Explore car transportation options for intercity and interstate vehicle relocation. Access suitable transport arrangements through our network of logistics partners.'
   };
   const grid=document.querySelector('.quick-service-grid');
   if(grid){
