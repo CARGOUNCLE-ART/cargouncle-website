@@ -690,6 +690,7 @@ footer .footer-location a {
   color:#5f3e51;
 }
 .founders-inner{
+  background:#fff8f5;
   position:relative;
   width:100%;
   max-width:none;
@@ -713,7 +714,10 @@ footer .footer-location a {
   text-align:center;
   font-size:clamp(2.2rem,3.35vw,3.35rem);
   line-height:1.08;
-  max-width:none;
+  width:8ch;
+  max-width:100%;
+  margin-left:auto;
+  margin-right:auto;
 }
 .founders-section h2::before{
   content:"";
@@ -729,7 +733,7 @@ footer .footer-location a {
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:2px;
 }
-.founder-card{min-width:0;background:#fff;display:flex;flex-direction:column}
+.founder-card{min-width:0;background:#fff8f5;display:flex;flex-direction:column}
 .founder-photo{
   display:block;
   width:100%;
