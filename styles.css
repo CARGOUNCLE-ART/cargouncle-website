@@ -675,3 +675,67 @@ footer .footer-location a {
 .service-popover .service-popover-link:active {
   color: #fbebe1 !important;
 }
+
+
+/* Homepage founders section */
+.founders-section{
+  margin:4px 0;
+  padding:18px 20px;
+  border:1px solid #5f3e51;
+  background:#fff;
+  color:#5f3e51;
+}
+.founders-inner{max-width:1180px;margin:0 auto}
+.founders-section h2{
+  margin:0 0 14px;
+  color:#5f3e51;
+  text-align:left;
+}
+.founders-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:2px;
+}
+.founder-card{min-width:0;background:#fff}
+.founder-photo{
+  display:block;
+  width:100%;
+  aspect-ratio:1/1;
+  object-fit:cover;
+  border:0;
+  border-radius:0;
+}
+.founder-name{
+  margin:0;
+  padding:10px 12px;
+  background:#5f3e51;
+  color:#fbebe1;
+  font-size:1rem;
+  line-height:1.25;
+}
+.founder-details{
+  margin-top:1px;
+  padding:10px 12px;
+  background:#fbebe1;
+  color:#5f3e51;
+}
+.founder-details p{margin:0;color:#5f3e51}
+.founder-linkedin{
+  display:inline-flex;
+  width:25px;
+  height:25px;
+  margin-top:1px;
+  align-items:center;
+  justify-content:center;
+  color:#0a66c2!important;
+}
+.founder-linkedin svg{display:block;width:22px;height:22px}
+@media(max-width:760px){
+  .founders-section{padding:12px 10px}
+  .founders-section h2{font-size:1.15rem;margin-bottom:10px}
+  .founders-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
+  .founder-name{padding:8px 6px;font-size:.82rem}
+  .founder-details{padding:7px 6px;font-size:.72rem;line-height:1.35}
+  .founder-linkedin{width:22px;height:22px}
+  .founder-linkedin svg{width:19px;height:19px}
+}
