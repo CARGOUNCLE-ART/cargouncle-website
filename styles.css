@@ -664,3 +664,14 @@ footer .footer-location a {
  .site-footer .footer-location h5,footer .footer-location h5{font-size:13px!important;margin-bottom:3px!important}
  .site-footer .footer-location a,footer .footer-location a{font-size:12px!important;line-height:1.35!important}
 }
+
+/* Keep the CTA label readable on every service detail card, including visited links. */
+.service-popover .service-popover-link,
+.service-popover .service-popover-link:link,
+.service-popover .service-popover-link:visited,
+.service-popover .service-popover-link:hover,
+.service-popover .service-popover-link:focus,
+.service-popover .service-popover-link:focus-visible,
+.service-popover .service-popover-link:active {
+  color: #fbebe1 !important;
+}
