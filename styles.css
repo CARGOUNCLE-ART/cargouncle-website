@@ -488,3 +488,36 @@ header.header .nav .cu-nav-truck svg{
  .service-popover.services-page-detail .service-popover-close-label{display:inline}
 }
 @keyframes service-page-mobile-in{from{opacity:0}to{opacity:1}}
+
+/* Site-wide interaction text colours: visited and idle controls always return to plum. */
+a:link,
+a:visited {
+  color: #5f3e51 !important;
+}
+a:hover,
+a:focus-visible,
+a:active {
+  color: #fbebe1 !important;
+}
+button,
+button:visited,
+[role="button"],
+input[type="button"],
+input[type="submit"],
+input[type="reset"] {
+  color: #5f3e51 !important;
+}
+button:hover,
+button:focus-visible,
+button:active,
+[role="button"]:hover,
+[role="button"]:focus-visible,
+[role="button"]:active,
+input[type="button"]:hover,
+input[type="button"]:focus-visible,
+input[type="submit"]:hover,
+input[type="submit"]:focus-visible,
+input[type="reset"]:hover,
+input[type="reset"]:focus-visible {
+  color: #fbebe1 !important;
+}
