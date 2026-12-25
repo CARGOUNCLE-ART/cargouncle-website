@@ -707,7 +707,7 @@ footer .footer-location a {
 }
 .founder-name{
   margin:0;
-  padding:10px 12px;
+  padding:5px 12px;
   background:#5f3e51;
   color:#fbebe1;
   font-size:1rem;
@@ -734,7 +734,7 @@ footer .footer-location a {
   .founders-section{padding:12px 10px}
   .founders-section h2{font-size:1.15rem;margin-bottom:10px}
   .founders-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
-  .founder-name{padding:8px 6px;font-size:.82rem}
+  .founder-name{padding:4px 6px;font-size:.82rem}
   .founder-details{padding:7px 6px;font-size:.72rem;line-height:1.35}
   .founder-linkedin{width:22px;height:22px}
   .founder-linkedin svg{width:19px;height:19px}
