@@ -721,7 +721,7 @@ footer .footer-location a {
   z-index:-1;
   inset:8% 5%;
   background:url("/assets/cargo-uncle-logo.webp?v=20261222-logo-fix") center/contain no-repeat;
-  opacity:.25;
+  opacity:.15;
   pointer-events:none;
 }
 .founders-grid{
