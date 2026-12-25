@@ -713,7 +713,10 @@ footer .footer-location a {
   text-align:center;
   font-size:clamp(2.2rem,3.35vw,3.35rem);
   line-height:1.08;
-  max-width:none;
+  width:100%;
+  max-width:8ch;
+  margin-inline:auto;
+  align-self:center;
 }
 .founders-section h2::before{
   content:"";
@@ -721,7 +724,7 @@ footer .footer-location a {
   z-index:-1;
   inset:8% 5%;
   background:url("/assets/cargo-uncle-logo.webp?v=20261222-logo-fix") center/contain no-repeat;
-  opacity:.25;
+  opacity:.15;
   pointer-events:none;
 }
 .founders-grid{
@@ -794,6 +797,7 @@ footer .footer-location a {
   .founders-inner{grid-template-columns:1fr;gap:2px}
   .founders-section h2{
     min-height:0;
+    max-width:none;
     width:128%;
     margin:0 0 4px -14%;
     padding:12px 8px;
