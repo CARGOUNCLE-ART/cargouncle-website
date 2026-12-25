@@ -697,21 +697,25 @@ footer .footer-location a {
   margin:14px 0 0;
   color:#5f3e51;
   text-align:left;
+  font-size:2.35rem;
+  line-height:1.12;
+  max-width:9ch;
 }
 .founders-grid{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:8px;
 }
-.founder-card{min-width:0;background:#fff}
+.founder-card{min-width:0;background:#fff;display:flex;flex-direction:column}
 .founder-photo{
   display:block;
   width:100%;
   aspect-ratio:1.32/1;
   object-fit:cover;
   border:0;
-  border-radius:12px;
+  border-radius:0;
 }
+ .founder-photo-talha{object-fit:contain;object-position:center;background:#fff8f5}
 .founder-name{
   margin:7px 0 0;
   padding:5px 8px;
@@ -721,13 +725,21 @@ footer .footer-location a {
   line-height:1.25;
 }
 .founder-details{
+  position:relative;
+  display:flex;
+  flex:1 1 auto;
+  flex-direction:column;
+  min-height:76px;
   margin-top:4px;
-  padding:8px;
+  padding:8px 8px 38px;
   background:#fbebe1;
   color:#5f3e51;
 }
 .founder-details p{margin:0;color:#5f3e51}
 .founder-linkedin{
+  position:absolute;
+  right:8px;
+  bottom:6px;
   display:inline-flex;
   flex:0 0 26px;
   width:26px;
@@ -755,10 +767,11 @@ footer .footer-location a {
 @media(max-width:760px){
   .founders-section{padding:12px 10px}
   .founders-inner{grid-template-columns:1fr;gap:10px}
-  .founders-section h2{font-size:1.15rem;margin:0}
+  .founders-section h2{font-size:1.65rem;line-height:1.15;max-width:10ch;margin:0}
   .founders-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
   .founder-name{padding:4px 6px;font-size:.82rem;margin-top:5px}
-  .founder-details{padding:7px 6px;font-size:.72rem;line-height:1.35}
+  .founder-details{min-height:82px;padding:7px 6px 36px;font-size:.72rem;line-height:1.35}
+  .founder-linkedin{right:6px;bottom:5px}
   .founder-linkedin{flex-basis:24px;width:24px;min-width:24px;max-width:24px;height:24px;min-height:24px}
   .founder-linkedin svg{flex-basis:22px;width:22px!important;min-width:22px;max-width:22px;height:22px!important;min-height:22px;max-height:22px}
 }
