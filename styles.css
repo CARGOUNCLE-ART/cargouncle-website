@@ -677,34 +677,57 @@ footer .footer-location a {
 }
 
 
-/* Homepage founders section */
+/* Homepage founders section — compact horizontal rules, centered heading and logo watermark. */
 .founders-section{
-  margin:4px 0;
-  padding:8px 12px;
-  border:1px solid #5f3e51;
+  position:relative;
+  width:min(1220px,92%);
+  margin:4px auto;
+  padding:8px 0;
+  border:0;
+  border-top:1px solid #5f3e51;
+  border-bottom:1px solid #5f3e51;
   background:#fff8f5;
   color:#5f3e51;
 }
 .founders-inner{
-  max-width:1180px;
+  position:relative;
+  width:100%;
+  max-width:none;
   margin:0 auto;
   display:grid;
-  grid-template-columns:minmax(0, 2fr) minmax(0, 3fr);
-  align-items:start;
-  gap:14px;
+  grid-template-columns:minmax(0,2fr) minmax(0,3fr);
+  align-items:stretch;
+  gap:2px;
 }
 .founders-section h2{
-  margin:14px 0 0;
+  position:relative;
+  isolation:isolate;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-width:0;
+  min-height:100%;
+  margin:0;
+  padding:18px 12px;
   color:#5f3e51;
-  text-align:left;
-  font-size:3.35rem;
+  text-align:center;
+  font-size:clamp(2.2rem,3.35vw,3.35rem);
   line-height:1.08;
-  max-width:8ch;
+  max-width:none;
+}
+.founders-section h2::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:8% 5%;
+  background:url("/assets/cargo-uncle-logo.webp?v=20261222-logo-fix") center/contain no-repeat;
+  opacity:.25;
+  pointer-events:none;
 }
 .founders-grid{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:8px;
+  gap:2px;
 }
 .founder-card{min-width:0;background:#fff;display:flex;flex-direction:column}
 .founder-photo{
@@ -715,7 +738,7 @@ footer .footer-location a {
   border:0;
   border-radius:0;
 }
- .founder-photo-talha{object-fit:contain;object-position:center;background:#fff8f5;width:100%;margin-left:0;margin-right:0}
+.founder-photo-talha{object-fit:contain;object-position:center;background:#fff8f5;width:100%;margin-left:0;margin-right:0}
 .founder-card:first-child .founder-name,
 .founder-card:first-child .founder-details{width:76%;box-sizing:border-box;margin-left:auto;margin-right:auto}
 .founder-name{
@@ -767,13 +790,26 @@ footer .footer-location a {
   aspect-ratio:1/1;
 }
 @media(max-width:760px){
-  .founders-section{padding:12px 10px}
-  .founders-inner{grid-template-columns:1fr;gap:10px}
-  .founders-section h2{font-size:clamp(.95rem,3.6vw,1.2rem);line-height:1.2;max-width:none;margin:0;white-space:nowrap}
-  .founders-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .founders-section{padding:8px 0}
+  .founders-inner{grid-template-columns:1fr;gap:2px}
+  .founders-section h2{
+    min-height:0;
+    width:128%;
+    margin:0 0 4px -14%;
+    padding:12px 8px;
+    display:block;
+    text-align:center;
+    white-space:nowrap;
+    font-size:clamp(1.875rem,6.5vw,2.5rem);
+    line-height:1.15;
+    letter-spacing:-.055em;
+    transform:scaleX(.78);
+    transform-origin:center;
+  }
+  .founders-section h2::before{display:none}
+  .founders-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
   .founder-name{padding:4px 6px;font-size:.82rem;margin-top:5px}
   .founder-details{min-height:82px;padding:7px 6px 36px;font-size:.72rem;line-height:1.35}
-  .founder-linkedin{right:6px;bottom:5px}
-  .founder-linkedin{flex-basis:24px;width:24px;min-width:24px;max-width:24px;height:24px;min-height:24px}
+  .founder-linkedin{right:6px;bottom:5px;flex-basis:24px;width:24px;min-width:24px;max-width:24px;height:24px;min-height:24px}
   .founder-linkedin svg{flex-basis:22px;width:22px!important;min-width:22px;max-width:22px;height:22px!important;min-height:22px;max-height:22px}
 }
