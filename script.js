@@ -553,6 +553,25 @@ document.addEventListener('DOMContentLoaded', () => {
     if (activeTile) activeTile.focus();
     activeTile = null;
   });
+
+  const serviceSlugTitles = {
+    'full-truckload-ftl': 'Full Truckload (FTL) Transport',
+    'part-truckload-ptl': 'Part Truckload (PTL) Transport',
+    'transportation': 'Goods Transportation',
+    'packers-and-movers': 'Packers & Movers',
+    'house-shifting': 'House Shifting',
+    'office-shifting': 'Office Shifting',
+    'household-transportation': 'Household Transportation',
+    'intercity-shifting': 'Intercity Shifting',
+    'bike-transport': 'Bike Transport',
+    'car-transport': 'Car Transport'
+  };
+  const requestedService = new URLSearchParams(window.location.search).get('service');
+  const requestedTitle = serviceSlugTitles[requestedService];
+  if (requestedTitle) {
+    const requestedTile = tiles.find(tile => tile.querySelector('h2,h3')?.textContent.trim() === requestedTitle);
+    if (requestedTile) window.requestAnimationFrame(() => openDialog(requestedTile));
+  }
 });
 
 /* Global interaction palette: invert only the exact plum/cream colours already used by a link or button. */
@@ -638,5 +657,56 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!state) return;
     state.focus = false;
     if (!state.pointer) restore(element);
+  });
+});
+
+/* Site-wide footer service directory and responsive layout. */
+document.addEventListener('DOMContentLoaded', () => {
+  const serviceLinks = [
+    ['full-truckload-ftl', 'Full Truckload (FTL)'],
+    ['part-truckload-ptl', 'Part Truckload (PTL)'],
+    ['transportation', 'Goods Transportation'],
+    ['packers-and-movers', 'Packers & Movers'],
+    ['house-shifting', 'House Shifting'],
+    ['office-shifting', 'Office Shifting'],
+    ['household-transportation', 'Household Transportation'],
+    ['intercity-shifting', 'Intercity Shifting'],
+    ['bike-transport', 'Bike Transport'],
+    ['car-transport', 'Car Transport']
+  ];
+  const style = document.createElement('style');
+  style.id = 'cu-footer-services-layout';
+  style.textContent = `
+    .site-footer .footgrid{display:grid;grid-template-columns:minmax(150px,1fr) minmax(0,3fr) minmax(130px,1fr) minmax(150px,1fr);align-items:start;gap:24px}
+    .site-footer .footer-services-column{min-width:0}
+    .site-footer .footer-services-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px 14px}
+    .site-footer .footer-services-grid a{display:block;min-width:0;line-height:1.4;overflow-wrap:anywhere}
+    @media(max-width:760px){
+      .site-footer .footgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}
+      .site-footer .footer-services-column{grid-column:1/-1}
+      .site-footer .footer-services-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;text-align:left}
+      .site-footer .footer-brand-column,.site-footer .footer-connect{grid-column:1/-1}
+    }
+  `;
+  document.head.appendChild(style);
+  document.querySelectorAll('footer.site-footer, footer').forEach(footer => {
+    const heading = Array.from(footer.querySelectorAll('h4')).find(h => h.textContent.trim().toLowerCase() === 'services');
+    if (!heading) return;
+    const column = heading.parentElement;
+    column.classList.add('footer-services-column');
+    let grid = column.querySelector('.footer-services-grid');
+    if (!grid) {
+      grid = document.createElement('div');
+      grid.className = 'footer-services-grid';
+      column.querySelectorAll(':scope > a').forEach(link => link.remove());
+      column.appendChild(grid);
+    }
+    grid.replaceChildren(...serviceLinks.map(([slug,label]) => {
+      const link = document.createElement('a');
+      link.href = '/services/?service=' + encodeURIComponent(slug);
+      link.textContent = label;
+      link.setAttribute('data-footer-service',slug);
+      return link;
+    }));
   });
 });
