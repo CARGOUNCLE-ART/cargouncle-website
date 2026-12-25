@@ -681,6 +681,9 @@ document.addEventListener('DOMContentLoaded', () => {
     footer .footer-services-column{min-width:0}
     footer .footer-services-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px 14px}
     footer .footer-services-grid a{display:block;min-width:0;line-height:1.4;overflow-wrap:anywhere}
+    footer .footer-location{margin:0 0 16px}
+    footer .footer-location h5{margin:0 0 7px;color:inherit;font:inherit;font-weight:700}
+    footer .footer-location a{display:block;color:inherit;line-height:1.5;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
     @media(max-width:760px){
       footer .footgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}
       footer .footer-services-column{grid-column:1/-1}
@@ -708,5 +711,24 @@ document.addEventListener('DOMContentLoaded', () => {
       link.setAttribute('data-footer-service',slug);
       return link;
     }));
+
+    const connect = footer.querySelector('.footer-connect');
+    const socialLinks = connect?.querySelector('.footer-social-buttons');
+    if (connect && socialLinks) {
+      let locationSection = connect.querySelector('.footer-location');
+      if (!locationSection) {
+        locationSection = document.createElement('section');
+        locationSection.className = 'footer-location';
+        const locationHeading = document.createElement('h5');
+        locationHeading.textContent = '📍 Location';
+        const addressLink = document.createElement('a');
+        addressLink.href = 'https://business.google.com/n/8830388536444040420/profile?fid=8752424573070487823';
+        addressLink.textContent = 'Plot No 16, Shop No. 2, Lower Ground Floor, Jaswant Apartment, Okhla Head Road, New Delhi-110025';
+        addressLink.target = '_blank';
+        addressLink.rel = 'noopener noreferrer';
+        locationSection.append(locationHeading, addressLink);
+      }
+      connect.insertBefore(locationSection, socialLinks);
+    }
   });
 });
