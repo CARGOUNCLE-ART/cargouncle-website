@@ -715,7 +715,7 @@ footer .footer-location a {
   border:0;
   border-radius:0;
 }
- .founder-photo-talha{object-fit:contain;object-position:center;background:#fff8f5;width:76%;margin-left:auto;margin-right:auto}
+ .founder-photo-talha{object-fit:contain;object-position:center;background:#fff8f5;width:100%;margin-left:0;margin-right:0}
 .founder-card:first-child .founder-name,
 .founder-card:first-child .founder-details{width:76%;box-sizing:border-box;margin-left:auto;margin-right:auto}
 .founder-name{
