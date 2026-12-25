@@ -656,7 +656,7 @@ footer .footer-location a {
  .site-footer .footgrid>div:nth-child(2),footer .footgrid>div:nth-child(2){grid-column:1!important}
  .site-footer .footgrid>div:nth-child(3),footer .footgrid>div:nth-child(3){grid-column:2!important}
  .site-footer .footgrid>div:last-child,footer .footgrid>div:last-child{grid-column:1/-1!important}
- .site-footer .footbrand img,footer .footbrand img{width:230px!important;max-width:min(65vw,230px)!important}
+ .site-footer .footbrand img,footer .footbrand img{width:100px!important;max-width:100px!important}
  .site-footer .footgrid h4,footer .footgrid h4{font-size:14px!important;margin-bottom:5px!important}
  .site-footer .footgrid>div>a:not(.footbrand),footer .footgrid>div>a:not(.footbrand),.site-footer .footer-services-grid a,footer .footer-services-grid a{font-size:12px!important;line-height:1.2!important;margin:1px 0!important}
  .site-footer .footer-services-grid,footer .footer-services-grid{grid-template-columns:1fr!important;gap:1px!important}
