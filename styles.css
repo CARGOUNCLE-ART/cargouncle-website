@@ -792,8 +792,21 @@ footer .footer-location a {
 @media(max-width:760px){
   .founders-section{padding:8px 0}
   .founders-inner{grid-template-columns:1fr;gap:2px}
-  .founders-section h2{min-height:110px;font-size:clamp(1.5rem,5.2vw,2rem);line-height:1.15;max-width:none;margin:0;padding:12px 8px}
-  .founders-section h2::before{inset:4% 20%}
+  .founders-section h2{
+    min-height:0;
+    width:128%;
+    margin:0 0 4px -14%;
+    padding:12px 8px;
+    display:block;
+    text-align:center;
+    white-space:nowrap;
+    font-size:clamp(1.875rem,6.5vw,2.5rem);
+    line-height:1.15;
+    letter-spacing:-.055em;
+    transform:scaleX(.78);
+    transform-origin:center;
+  }
+  .founders-section h2::before{display:none}
   .founders-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
   .founder-name{padding:4px 6px;font-size:.82rem;margin-top:5px}
   .founder-details{min-height:82px;padding:7px 6px 36px;font-size:.72rem;line-height:1.35}
