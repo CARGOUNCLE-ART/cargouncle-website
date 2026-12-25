@@ -710,8 +710,8 @@ footer .footer-location a {
   margin:0;
   padding:18px 12px;
   color:#5f3e51;
-  text-align:center;
-  font-size:clamp(2.2rem,3.35vw,3.35rem);
+  text-align:left;
+  font-size:clamp(2.75rem,4.1875vw,4.1875rem);
   line-height:1.08;
   width:100%;
   max-width:8ch;
@@ -723,7 +723,7 @@ footer .footer-location a {
   position:absolute;
   z-index:-1;
   inset:8% 5%;
-  background:url("/assets/cargo-uncle-logo.webp?v=20261222-logo-fix") center/contain no-repeat;
+  background:url("/assets/cargo-uncle-logo.webp?v=20261222-logo-fix") center/150% auto no-repeat;
   opacity:.15;
   pointer-events:none;
 }
