@@ -591,18 +591,20 @@ document.addEventListener('DOMContentLoaded', () => {
   const style = document.createElement('style');
   style.id = 'cu-footer-services-layout';
   style.textContent = `
-    footer .footgrid{display:grid;grid-template-columns:minmax(150px,1fr) minmax(0,3fr) minmax(130px,1fr) minmax(150px,1fr);align-items:start;gap:24px}
+    footer .footgrid{display:grid;grid-template-columns:minmax(150px,1fr) minmax(0,2.5fr) minmax(130px,1fr) minmax(150px,1fr);align-items:center;gap:18px}
+    footer .footgrid>div,footer .footgrid h4,footer .footgrid>div>a{text-align:center}
     footer .footer-services-column{min-width:0}
-    footer .footer-services-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 14px}
-    footer .footer-services-grid a{display:block;min-width:0;line-height:1.4;overflow-wrap:anywhere}
-    footer .footer-location{margin:0 0 16px}
-    footer .footer-location h5{margin:0 0 7px;color:inherit;font:inherit;font-weight:700}
-    footer .footer-location a{display:block;color:inherit;line-height:1.5;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+    footer .footer-services-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.25px 12px;text-align:center}
+    footer .footer-services-grid a{display:block;min-width:0;line-height:1.3;margin:0;overflow-wrap:anywhere}
+    footer .footer-location{margin:0 0 8px;text-align:center}
+    footer .footer-location h5{margin:0 0 4px;color:inherit;font:inherit;font-weight:700}
+    footer .footer-location a{display:block;color:inherit;line-height:1.35;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
     @media(max-width:760px){
-      footer .footgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}
-      footer .footer-services-column{grid-column:1/-1}
-      footer .footer-services-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;text-align:left}
+      footer .footgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}
+      footer .footer-services-column{grid-column:1}
+      footer .footer-services-grid{grid-template-columns:1fr;gap:1px;text-align:center}
       footer .footgrid>div:first-child,footer .footgrid>div:last-child{grid-column:1/-1}
+      footer .footgrid>div:nth-child(3){grid-column:2}
     }
   `;
   document.head.appendChild(style);
@@ -642,7 +644,9 @@ document.addEventListener('DOMContentLoaded', () => {
         addressLink.rel = 'noopener noreferrer';
         locationSection.append(locationHeading, addressLink);
       }
-      connect.insertBefore(locationSection, socialLinks);
+      const connectHeading = connect.querySelector('h4');
+      if (connectHeading) connect.insertBefore(locationSection, connectHeading);
+      else connect.insertBefore(locationSection, socialLinks);
     }
   });
 });
