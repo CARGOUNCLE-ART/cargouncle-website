@@ -680,62 +680,85 @@ footer .footer-location a {
 /* Homepage founders section */
 .founders-section{
   margin:4px 0;
-  padding:18px 20px;
+  padding:8px 12px;
   border:1px solid #5f3e51;
-  background:#fff;
+  background:#fff8f5;
   color:#5f3e51;
 }
-.founders-inner{max-width:1180px;margin:0 auto}
+.founders-inner{
+  max-width:1180px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:minmax(0, 2fr) minmax(0, 3fr);
+  align-items:start;
+  gap:14px;
+}
 .founders-section h2{
-  margin:0 0 14px;
+  margin:14px 0 0;
   color:#5f3e51;
   text-align:left;
 }
 .founders-grid{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:2px;
+  gap:8px;
 }
 .founder-card{min-width:0;background:#fff}
 .founder-photo{
   display:block;
   width:100%;
-  aspect-ratio:1/1;
+  aspect-ratio:1.32/1;
   object-fit:cover;
   border:0;
-  border-radius:0;
+  border-radius:12px;
 }
 .founder-name{
-  margin:0;
-  padding:5px 12px;
-  background:#5f3e51;
+  margin:7px 0 0;
+  padding:5px 8px;
+  background:#381932;
   color:#fbebe1;
-  font-size:1rem;
+  font-size:.9rem;
   line-height:1.25;
 }
 .founder-details{
-  margin-top:1px;
-  padding:10px 12px;
+  margin-top:4px;
+  padding:8px;
   background:#fbebe1;
   color:#5f3e51;
 }
 .founder-details p{margin:0;color:#5f3e51}
 .founder-linkedin{
   display:inline-flex;
-  width:25px;
-  height:25px;
-  margin-top:1px;
+  flex:0 0 26px;
+  width:26px;
+  min-width:26px;
+  max-width:26px;
+  height:26px;
+  min-height:26px;
+  margin-top:2px;
   align-items:center;
   justify-content:center;
+  line-height:0;
   color:#0a66c2!important;
 }
-.founder-linkedin svg{display:block;width:22px;height:22px}
+.founder-linkedin svg{
+  display:block;
+  flex:0 0 24px;
+  width:24px!important;
+  min-width:24px;
+  max-width:24px;
+  height:24px!important;
+  min-height:24px;
+  max-height:24px;
+  aspect-ratio:1/1;
+}
 @media(max-width:760px){
   .founders-section{padding:12px 10px}
-  .founders-section h2{font-size:1.15rem;margin-bottom:10px}
-  .founders-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
-  .founder-name{padding:4px 6px;font-size:.82rem}
+  .founders-inner{grid-template-columns:1fr;gap:10px}
+  .founders-section h2{font-size:1.15rem;margin:0}
+  .founders-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .founder-name{padding:4px 6px;font-size:.82rem;margin-top:5px}
   .founder-details{padding:7px 6px;font-size:.72rem;line-height:1.35}
-  .founder-linkedin{width:22px;height:22px}
-  .founder-linkedin svg{width:19px;height:19px}
+  .founder-linkedin{flex-basis:24px;width:24px;min-width:24px;max-width:24px;height:24px;min-height:24px}
+  .founder-linkedin svg{flex-basis:22px;width:22px!important;min-width:22px;max-width:22px;height:22px!important;min-height:22px;max-height:22px}
 }
