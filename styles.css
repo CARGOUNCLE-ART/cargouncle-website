@@ -732,7 +732,7 @@ footer .footer-location a {
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:2px;
 }
-.founder-card{min-width:0;background:#fff;display:flex;flex-direction:column}
+.founder-card{min-width:0;background:#fff8f5;display:flex;flex-direction:column}
 .founder-photo{
   display:block;
   width:100%;
