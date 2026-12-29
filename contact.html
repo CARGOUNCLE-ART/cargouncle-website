@@ -32,13 +32,20 @@ src="https://www.facebook.com/tr?id=2161040667851238&ev=PageView&noscript=1"
 .contact-socials{text-align:center;margin:0 auto 28px;max-width:1000px}
 .contact-socials h1{margin:0 0 10px;color:#5f3e51;font-size:clamp(28px,3vw,38px);line-height:1.2}
 .contact-socials p{max-width:760px;margin:0 auto;color:#655762;font-size:16px;line-height:1.65}
-.contact-socials .footer-social-buttons{justify-content:center;gap:22px;margin-top:22px}
-.contact-socials .footer-social{width:64px;height:64px;border-radius:15px}
-.contact-socials .footer-social svg{width:34px;height:34px}
-.contact-quote-band{width:calc(100% - 152px);max-width:1240px;min-height:250px;margin:0 auto;padding:36px 48px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:28px;background:#fbebe1;color:#5f3e51}
-.contact-quote-band h2{margin:0;color:#5f3e51;font-size:clamp(32px,4vw,48px);line-height:1.12;font-weight:800}
-.contact-quote-band .btn{display:inline-flex;align-items:center;justify-content:center;min-width:190px;min-height:58px;padding:0 28px;border:0;border-radius:7px;background:#ff6b0a;color:#fff8f5!important;font-size:17px;font-weight:800;text-decoration:none;cursor:pointer;transition:transform .2s ease,background .2s ease}
-.contact-quote-band .btn:hover,.contact-quote-band .btn:focus-visible{background:#e95b00;color:#fff8f5!important;transform:translateY(-2px)}
+.contact-socials .footer-social-buttons{display:flex!important;justify-content:center!important;align-items:center;gap:36px!important;margin-top:26px!important}
+.contact-socials .footer-social{width:82px!important;height:82px!important;border-radius:18px!important;display:grid!important;place-items:center;box-shadow:0 9px 0 rgba(56,25,50,.12),0 15px 28px rgba(56,25,50,.16)!important;transform:translateY(0);transition:transform .2s ease,box-shadow .2s ease!important}
+.contact-socials .footer-social:hover,.contact-socials .footer-social:focus-visible{transform:translateY(-5px)!important;box-shadow:0 13px 0 rgba(56,25,50,.10),0 22px 34px rgba(56,25,50,.2)!important}
+.contact-socials .footer-social svg{width:48px!important;height:48px!important;display:block}
+.contact-socials .footer-gmail{background:#fff!important;border:1px solid #e3e3e3!important}
+.contact-socials .footer-instagram{background:#fff!important;border:1px solid #e3e3e3!important}
+.contact-socials .footer-whatsapp{background:#25d366!important;border:1px solid #20b85a!important}
+.contact-socials .footer-linkedin{background:#0a66c2!important;border:1px solid #0958a8!important}
+.contact-quote-band{width:calc(100% - 152px);max-width:1240px;min-height:125px;margin:0 auto;padding:18px 48px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:28px;background:#fbebe1;color:#5f3e51;border-radius:18px;box-shadow:0 9px 0 rgba(95,62,81,.12),0 18px 34px rgba(95,62,81,.16);transition:transform .22s ease,box-shadow .22s ease}
+.contact-quote-band:hover{transform:translateY(-3px);box-shadow:0 12px 0 rgba(95,62,81,.10),0 24px 40px rgba(95,62,81,.2)}
+.contact-quote-band h2{margin:0;color:#5f3e51;font-size:clamp(28px,3.2vw,40px);line-height:1.12;font-weight:800}
+.contact-quote-band .btn{display:inline-flex;align-items:center;justify-content:center;min-width:190px;min-height:54px;padding:0 28px;border:0;border-radius:10px;background:#ff6b0a;color:#fff8f5!important;font-size:17px;font-weight:800;text-decoration:none;cursor:pointer;box-shadow:0 6px 0 #c94e00,0 12px 22px rgba(201,78,0,.22);transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.contact-quote-band .btn:hover,.contact-quote-band .btn:focus-visible{background:#f45e00;color:#fff8f5!important;transform:translateY(-3px);box-shadow:0 9px 0 #c94e00,0 17px 26px rgba(201,78,0,.28)}
+.contact-quote-band .btn:active{transform:translateY(3px);box-shadow:0 2px 0 #c94e00,0 5px 10px rgba(201,78,0,.2)}
 .contact-page .quote-modal[open]{animation:contact-quote-modal-in .24s ease-out both}
 @keyframes contact-quote-modal-in{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:760px){
@@ -46,12 +53,12 @@ src="https://www.facebook.com/tr?id=2161040667851238&ev=PageView&noscript=1"
  .contact-socials{margin-bottom:24px}
  .contact-socials h1{font-size:28px}
  .contact-socials p{font-size:14px}
- .contact-socials .footer-social-buttons{gap:14px;margin-top:18px}
- .contact-socials .footer-social{width:54px;height:54px}
- .contact-socials .footer-social svg{width:29px;height:29px}
- .contact-quote-band{width:calc(100% - 24px);min-height:250px;padding:28px 22px;flex-direction:column;justify-content:center;text-align:center;gap:22px}
- .contact-quote-band h2{font-size:32px}
- .contact-quote-band .btn{width:100%;max-width:260px}
+ .contact-socials .footer-social-buttons{gap:22px!important;margin-top:20px!important}
+ .contact-socials .footer-social{width:68px!important;height:68px!important;border-radius:15px!important}
+ .contact-socials .footer-social svg{width:40px!important;height:40px!important}
+ .contact-quote-band{width:calc(100% - 24px);min-height:125px;padding:18px 20px;flex-direction:row;justify-content:space-between;text-align:left;gap:14px}
+ .contact-quote-band h2{font-size:clamp(22px,5vw,30px)}
+ .contact-quote-band .btn{width:auto;max-width:none;min-width:140px;min-height:48px;padding:0 14px;font-size:14px}
 }
 </style><header class="header"><div class="wrap nav"><a class="brand" href="/"><img src="assets/logo.svg" alt="CargoUncle Logo"><span class="brand-copy"><strong>CargoUncle</strong><small>Logistics at Your Fingertips</small></span></a><nav><a href="/">Home</a><a href="about.html">About Us</a><a href="faq.html">FAQ</a><a href="blog/">Blog</a><a href="contact.html">Contact</a><a href="privacy-policy.html">Privacy Policy</a></nav></div></header>
 <main class="contact-page">
