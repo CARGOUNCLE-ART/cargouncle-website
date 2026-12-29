@@ -27,17 +27,17 @@ src="https://www.facebook.com/tr?id=2161040667851238&ev=PageView&noscript=1"
 <script src="/seo-schema.js" defer></script>
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png?v=5"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png?v=5"><link rel="apple-touch-icon" sizes="192x192" href="/assets/cargo-uncle-favicon.png?v=20261226-mobile-logo"><link rel="shortcut icon" type="image/png" href="/assets/cargo-uncle-favicon.png?v=20261226-mobile-logo" media="(max-width: 767px)"><link rel="apple-touch-icon" sizes="192x192" href="/assets/cargo-uncle-favicon.png?v=20261226-mobile-logo"><style>
 /* About Us hero — isolated to this page. */
-.about-hero{position:relative;width:100%;margin:0;aspect-ratio:16/9;min-height:0;max-height:none;height:auto;overflow:hidden;background:#172536;color:#fff}
+.about-hero{position:relative;width:calc(100% - 48px);margin:24px auto;aspect-ratio:16/9;min-height:0;max-height:none;height:auto;overflow:hidden;background:#172536;color:#fff}
 .about-hero__track{position:absolute;inset:0;display:flex;width:100%;height:100%;transition:transform .65s cubic-bezier(.22,.61,.36,1);will-change:transform}
 .about-hero__image{position:relative;inset:auto;flex:0 0 100%;width:100%;height:100%;display:block;object-fit:contain;object-position:center}
-.about-hero__arrow{position:absolute;z-index:3;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:30px;height:30px;border:1px solid rgba(255,255,255,.65);border-radius:50%;background:rgba(20,24,31,.38);color:#fff;font-size:22px;line-height:1;cursor:pointer;transition:background .2s ease}
-.about-hero__arrow:hover{background:rgba(20,24,31,.72)}
+.about-hero__arrow{position:absolute;z-index:3;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:auto;height:auto;padding:4px;border:0;border-radius:0;background:transparent;color:#fbebe1;font-size:26px;line-height:1;cursor:pointer;transition:opacity .2s ease}
+.about-hero__arrow:hover{background:transparent;opacity:.78}
 .about-hero__arrow--prev{left:18px}
 .about-hero__arrow--next{right:18px}
 .about-hero__arrow:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .about-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,17,29,.62) 0%,rgba(8,17,29,.28) 48%,rgba(8,17,29,.04) 100%),linear-gradient(180deg,rgba(8,17,29,.16),transparent 42%,rgba(8,17,29,.12));pointer-events:none}
 @media(max-width:760px){
- .about-hero{width:100%;margin:0;aspect-ratio:16/9;min-height:0;max-height:none;height:auto}
+ .about-hero{width:calc(100% - 48px);margin:24px auto;aspect-ratio:16/9;min-height:0;max-height:none;height:auto}
  .about-hero__image{object-fit:contain;object-position:center}
  .about-hero__arrow{width:26px;height:26px;font-size:19px}
  .about-hero__arrow--prev{left:8px}
