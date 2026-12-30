@@ -840,7 +840,7 @@ footer .footer-location a {
 .google-review-text{margin:0 0 18px;font-size:15px;line-height:1.5;color:#292929;min-height:0}
 .google-owner-reply{border-top:1px solid #eee;padding-top:14px;margin-top:0}
 .google-owner-heading{display:flex;align-items:center;gap:10px}
-.google-owner-heading img{width:38px;height:38px;border-radius:50%;object-fit:cover;background:#381932}
+.google-owner-heading img{display:block;width:38px;height:38px;flex:0 0 38px;border-radius:50%;object-fit:contain;padding:3px;background:#fff8f5;border:1px solid #e9dfe5}
 .google-owner-heading div{display:flex;flex-direction:column;line-height:1.25}
 .google-owner-heading strong{font-size:13px;color:#333}
 .google-owner-date{display:block;margin-top:10px;color:#777;font-size:12px}
