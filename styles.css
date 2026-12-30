@@ -819,8 +819,7 @@ footer .footer-location a {
 .google-reviews-section{padding:64px 0;background:#fff8f5;color:#5f3e51}
 .google-reviews-inner{max-width:1220px}
 .google-reviews-heading{text-align:center;margin:0 auto 30px}
-.google-reviews-kicker{display:block;font-size:12px;font-weight:800;letter-spacing:2px;color:#8b6a7e;margin-bottom:8px}
-.google-reviews-heading h2{margin:0;color:#381932;font-size:clamp(27px,3vw,38px);line-height:1.2}
+.google-reviews-heading h2{margin:0;color:#5f3e51;font-size:clamp(27px,3vw,38px);line-height:1.2}
 .google-reviews-heading p{margin:10px 0 0;color:#655762}
 .google-reviews-viewport{overflow:hidden}
 .google-reviews-track{display:flex;gap:16px;transition:transform .48s cubic-bezier(.22,.7,.25,1);will-change:transform}
