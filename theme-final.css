@@ -168,3 +168,18 @@
 #why-us.band .whygrid p{
  color:#FBEBE1!important;
 }
+
+
+/* Homepage clients: single-line, seamless right-to-left marquee */
+.client-strip{background:#FFF8F5!important;padding:36px 0 42px!important;overflow:hidden!important}
+.client-title{color:#5F3E51!important}
+.client-title:before,.client-title:after{background:#5F3E51!important}
+.client-marquee{width:100%;overflow:hidden;position:relative}
+.client-marquee-track{display:flex;width:max-content;animation:client-marquee-scroll 34s linear infinite;will-change:transform}
+.client-grid{display:flex!important;flex:0 0 auto;flex-wrap:nowrap!important;align-items:stretch;gap:12px!important;width:max-content!important;padding-right:12px;grid-template-columns:none!important}
+.client-logo{box-sizing:border-box!important;flex:0 0 clamp(180px,calc((100vw - 50px)/5),320px)!important;width:clamp(180px,calc((100vw - 50px)/5),320px)!important;height:92px!important;min-height:92px!important;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;flex-direction:row!important;padding:12px 16px!important;margin:0!important;white-space:normal!important;background:#FFF8F5!important;border:1px solid #5F3E51!important;border-radius:9px!important;color:#5F3E51!important;box-shadow:0 3px 12px rgba(95,62,81,.07)!important;transform:none!important}
+.client-logo b{display:block!important;flex:0 1 auto!important;text-align:center!important;color:#5F3E51!important;font-size:16px!important;line-height:1.2!important;font-weight:800!important;overflow-wrap:anywhere!important}
+.client-marquee:hover .client-marquee-track{animation-play-state:paused}
+@keyframes client-marquee-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:760px){.client-logo{flex-basis:clamp(180px,72vw,260px)!important;width:clamp(180px,72vw,260px)!important;height:92px!important;min-height:92px!important}.client-logo b{font-size:16px!important}.client-title:before,.client-title:after{width:35px!important}}
+@media(prefers-reduced-motion:reduce){.client-marquee{overflow-x:auto}.client-marquee-track{animation:none;transform:none}.client-grid[aria-hidden="true"]{display:none!important}}
